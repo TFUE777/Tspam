@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>GameMarket - Premium Game Accounts Marketplace</title>
+    <meta name="description" content="Buy and sell premium gaming accounts for Valorant, League of Legends, Fortnite, CS:GO and Overwatch with escrow protection and verified sellers.">
+    <meta name="theme-color" content="#0a0a12">
+    <meta property="og:title" content="GameMarket - Premium Game Accounts Marketplace">
+    <meta property="og:description" content="Escrow-protected trading of verified gaming accounts.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- Sentry error monitoring (project: gamemarket-web) -->
+    <script src="https://browser.sentry-cdn.com/11.24.0/bundle.tracing.min.js" crossorigin="anonymous"></script>
+    <script>
+        if (window.Sentry) {
+            Sentry.init({
+                dsn: 'https://486ab3e31bea9a94c6508ade22cc397c@o4512566392782848.ingest.de.sentry.io/4512566437281872',
+                environment: location.hostname === 'localhost' || location.protocol === 'file:' ? 'development' : 'production',
+                release: 'gamemarket-web@1.1.0',
+                integrations: [Sentry.browserTracingIntegration()],
+                tracesSampleRate: 0.2,
+                sendDefaultPii: false
+            });
+            Sentry.setTag('page', 'home');
+        }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+         /* CSS Variables - Gaming Theme */
+         :root {
+               --primary: #00ff88;
+               --primary-dark: #00cc6a;
+               --primary-light: rgba(0, 255, 136, 0.1);
+               --accent: #ff00aa;
+               --accent-dark: #cc0088;
+               --background: #0a0a12;
+               --surface: #1a1a2e;
+               --surface-light: #252545;
+               --text: #ffffff;
+               --text-secondary: #b0b0ff;
+               --border: rgba(255, 255, 255, 0.1);
+               --radius: 16px;
+               --radius-sm: 8px;
+               --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+               --glow: 0 0 15px rgba(0, 255, 136, 0.7);
+               --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+               --pixel-font: 'Press Start 2P', cursive;
+               --main-font: 'Oxanium', sans-serif;
+               --game-color: var(--primary);
+         }
+
+         * {
+               margin: 0;
+               padding: 0;
+               box-sizing: border-box;
+         }
+
+         html { scroll-behavior: smooth; }
+
+         body {
+               font-family: var(--main-font);
+               background: var(--background);
+               color: var(--text);
+               min-height: 100vh;
+               position: relative;
+               overflow-x: hidden;
+               line-height: 1.6;
+         }
+
+         ::-webkit-scrollbar { width: 5px; }
+         ::-webkit-scrollbar-track { background: var(--background); }
+         ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+
+         :focus-visible {
+               outline: 2px solid var(--primary);
+               outline-offset: 3px;
+         }
+
+         .skip-link {
+               position: absolute;
+               left: -9999px;
+               top: 0;
+               background: var(--primary);
+               color: var(--background);
+               padding: 0.6rem 1rem;
+               z-index: 10000;
+               font-weight: 700;
+               border-radius: 0 0 var(--radius-sm) 0;
+         }
+         .skip-link:focus { left: 0; }
+
+         /* Page Transition */
+         .page-transition {
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background: #000;
+               z-index: 9999;
+               transform: translateY(100%);
+               pointer-events: none;
+               display: flex;
+               flex-direction: column;
+               justify-content: center;
+               align-items: center;
+               gap: 2rem;
+               overflow: hidden;
+         }
+
+         .transition-content {
+               position: relative;
+               text-align: center;
+               z-index: 2;
+               width: 100%;
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               justify-content: center;
+               padding: 0 20px;
+         }
+
+         .transition-icons {
+               display: flex;
+               gap: 1rem;
+               flex-wrap: wrap;
+               justify-content: center;
+               margin-bottom: 2rem;
+         }
+
+         .transition-icon {
+               font-size: 2rem;
+               color: var(--primary);
+               opacity: 0;
+               transform: translateY(20px);
+               animation: iconPulse 2s infinite ease-in-out;
+               text-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
+               width: 50px;
+               height: 50px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+         }
+
+         @keyframes iconPulse {
+               0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+               50% { transform: translateY(-5px) scale(1.05); opacity: 0.9; }
+         }
+
+         .transition-text {
+               color: var(--primary);
+               font-size: 1rem;
+               font-weight: 600;
+               opacity: 0;
+               transform: translateY(20px);
+               text-align: center;
+               font-family: var(--pixel-font);
+               text-transform: uppercase;
+               letter-spacing: 1px;
+         }
+
+         .transition-bg-effect {
+               position: absolute;
+               width: 200%;
+               height: 200%;
+               background: radial-gradient(circle at center, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+               animation: rotateEffect 15s linear infinite;
+               opacity: 0.5;
+         }
+
+         .transition-grid {
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background-image: linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+               background-size: 30px 30px;
+               opacity: 0.3;
+               z-index: 1;
+         }
+
+         @keyframes rotateEffect {
+               0% { transform: rotate(0deg); }
+               100% { transform: rotate(360deg); }
+         }
+
+         /* Background */
+         body::before {
+               content: '';
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background: radial-gradient(circle at 20% 30%, rgba(0, 255, 136, 0.03) 0%, transparent 20%),
+                           radial-gradient(circle at 80% 70%, rgba(255, 0, 170, 0.03) 0%, transparent 20%);
+               z-index: -2;
+         }
+
+         .particles {
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               z-index: -1;
+               overflow: hidden;
+               pointer-events: none;
+         }
+
+         .particle {
+               position: absolute;
+               background: rgba(0, 255, 136, 0.2);
+               border-radius: 50%;
+               animation: float linear infinite;
+         }
+
+         @keyframes float {
+               0% { transform: translateY(0) translateX(0); opacity: 0; }
+               10% { opacity: 0.5; }
+               90% { opacity: 0.5; }
+               100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+         }
+
+         .noise {
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABOSURBVGhD7c6xCQAgDERR772C+5+0QoKQ4hMfBQf3QpJz7jEzJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEnSX3sBQhcRERF5h2QAAAAASUVORK5CYII=');
+               opacity: 0.02;
+               pointer-events: none;
+               z-index: -1;
+         }
+
+         /* Navbar - Mobile First */
+         .navbar {
+               background: rgba(26, 26, 46, 0.95);
+               padding: 0.8rem 1rem;
+               position: sticky;
+               top: 0;
+               z-index: 1000;
+               backdrop-filter: blur(10px);
+               border-bottom: 1px solid var(--primary);
+               box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+               transition: var(--transition);
+         }
+
+         .navbar.scrolled {
+               background: rgba(16, 16, 30, 0.98);
+               box-shadow: 0 0 20px rgba(0, 255, 136, 0.15);
+         }
+
+         .nav-container {
+               max-width: 1200px;
+               margin: 0 auto;
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+         }
+
+         .logo {
+               display: flex;
+               align-items: center;
+               gap: 0.5rem;
+               font-weight: 700;
+               color: var(--primary);
+               font-size: 1.1rem;
+               text-decoration: none;
+               font-family: var(--pixel-font);
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+         }
+
+         .logo i { font-size: 1.2rem; }
+         .logo span { font-size: 0.9rem; }
+
+         .nav-links {
+               display: none;
+               position: fixed;
+               top: 60px;
+               right: 0;
+               width: 250px;
+               height: auto;
+               background: var(--surface-light);
+               flex-direction: column;
+               padding: 1.5rem;
+               gap: 1rem;
+               border-left: 2px solid var(--primary);
+               border-bottom: 2px solid var(--primary);
+               border-radius: 0 0 0 var(--radius);
+               z-index: 999;
+         }
+
+         .nav-links.active { display: flex; }
+
+         .nav-link {
+               color: var(--text-secondary);
+               text-decoration: none;
+               display: flex;
+               align-items: center;
+               gap: 0.8rem;
+               transition: var(--transition);
+               padding: 0.6rem 0;
+               font-weight: 500;
+               font-size: 0.9rem;
+         }
+
+         .nav-link:hover { color: var(--primary); }
+         .nav-link.active { color: var(--primary); }
+
+         /* Auth Button */
+         .auth-btn {
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               gap: 0.5rem;
+               padding: 0.6rem 1rem;
+               background: transparent;
+               color: var(--primary);
+               border: 1px solid var(--primary);
+               border-radius: var(--radius-sm);
+               cursor: pointer;
+               transition: var(--transition);
+               font-family: var(--main-font);
+               font-weight: 600;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               text-decoration: none;
+               font-size: 0.8rem;
+               margin-top: 0.5rem;
+         }
+
+         .auth-btn:hover {
+               background: var(--primary-light);
+               transform: translateY(-2px);
+         }
+
+         .mobile-menu-btn {
+               display: block;
+               background: none;
+               border: none;
+               color: var(--text);
+               font-size: 1.5rem;
+               cursor: pointer;
+               transition: var(--transition);
+         }
+
+         /* Hero Section */
+         .hero {
+               text-align: center;
+               padding: 4rem 1.5rem 3rem;
+               max-width: 1200px;
+               margin: 0 auto;
+               position: relative;
+         }
+
+         .hero-logo {
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               gap: 0.8rem;
+               font-weight: 800;
+               font-size: 2rem;
+               text-decoration: none;
+               font-family: var(--pixel-font);
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               margin-bottom: 1.5rem;
+               background: linear-gradient(90deg, #00ff88, #ff00aa, #00aaff);
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+               background-size: 200% 200%;
+               animation: gradientShift 4s ease infinite;
+               flex-wrap: wrap;
+         }
+
+         .hero-logo i {
+               font-size: 2rem;
+               background: linear-gradient(90deg, #00ff88, #ff00aa, #00aaff);
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+               background-size: 200% 200%;
+               animation: gradientShift 4s ease infinite;
+         }
+
+         @keyframes gradientShift {
+               0% { background-position: 0% 50%; }
+               50% { background-position: 100% 50%; }
+               100% { background-position: 0% 50%; }
+         }
+
+         .hero-subtitle {
+               color: var(--text-secondary);
+               font-size: 1rem;
+               max-width: 600px;
+               margin: 0 auto 2rem;
+               line-height: 1.5;
+               padding: 0 0.5rem;
+         }
+
+         .cta-button {
+               display: inline-flex;
+               align-items: center;
+               gap: 0.5rem;
+               padding: 0.8rem 1.8rem;
+               background: var(--primary);
+               color: var(--background);
+               border: none;
+               border-radius: var(--radius-sm);
+               font-weight: 700;
+               cursor: pointer;
+               transition: var(--transition);
+               text-decoration: none;
+               font-family: var(--main-font);
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+               font-size: 0.9rem;
+         }
+
+         .cta-button:hover {
+               background: var(--primary-dark);
+               transform: translateY(-3px);
+         }
+
+         /* NEW: trust badges under the hero CTA */
+         .hero-trust {
+               display: flex;
+               flex-wrap: wrap;
+               justify-content: center;
+               gap: 0.6rem 1.4rem;
+               margin-top: 2rem;
+               color: var(--text-secondary);
+               font-size: 0.85rem;
+         }
+
+         .hero-trust span {
+               display: inline-flex;
+               align-items: center;
+               gap: 0.45rem;
+         }
+
+         .hero-trust i { color: var(--primary); }
+
+         /* NEW: hero logo row */
+         .hero-games {
+               display: flex;
+               justify-content: center;
+               flex-wrap: wrap;
+               gap: 0.9rem;
+               margin-top: 1.8rem;
+         }
+
+         .hero-games a {
+               width: 46px;
+               height: 46px;
+               border-radius: 12px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               background: var(--surface);
+               border: 1px solid var(--border);
+               transition: var(--transition);
+         }
+
+         .hero-games a:hover {
+               transform: translateY(-4px);
+               border-color: var(--logo-color, var(--primary));
+               box-shadow: 0 0 14px color-mix(in srgb, var(--logo-color, var(--primary)) 45%, transparent);
+         }
+
+         .hero-games svg {
+               width: 24px;
+               height: 24px;
+               fill: var(--logo-color, var(--primary));
+         }
+
+         /* Value Props */
+         .value-props { padding: 3rem 1.5rem; }
+
+         .props-container {
+               max-width: 1200px;
+               margin: 0 auto;
+         }
+
+         .section-title {
+               text-align: center;
+               font-size: 1.5rem;
+               margin-bottom: 2rem;
+               background: linear-gradient(90deg, var(--primary), var(--accent));
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+               font-family: var(--pixel-font);
+               letter-spacing: 1px;
+               line-height: 1.5;
+         }
+
+         .props-grid {
+               display: grid;
+               grid-template-columns: 1fr;
+               gap: 1.5rem;
+         }
+
+         .prop-card {
+               background: var(--surface);
+               border-radius: var(--radius);
+               padding: 1.8rem 1.5rem;
+               text-align: center;
+               border: 1px solid var(--border);
+               transition: var(--transition);
+         }
+
+         .prop-card:hover {
+               transform: translateY(-5px);
+               border-color: var(--primary);
+         }
+
+         .prop-icon {
+               font-size: 2.5rem;
+               color: var(--primary);
+               margin-bottom: 1rem;
+         }
+
+         .prop-title {
+               font-size: 1.2rem;
+               margin-bottom: 0.8rem;
+               color: var(--primary);
+         }
+
+         .prop-desc {
+               color: var(--text-secondary);
+               font-size: 0.9rem;
+               line-height: 1.5;
+         }
+
+         /* How It Works */
+         .how-it-works {
+               padding: 3rem 1.5rem;
+               max-width: 1200px;
+               margin: 0 auto;
+         }
+
+         .steps {
+               display: flex;
+               flex-direction: column;
+               gap: 1.5rem;
+         }
+
+         .step {
+               text-align: center;
+               background: rgba(26, 26, 46, 0.5);
+               padding: 1.5rem;
+               border-radius: var(--radius);
+               border: 1px solid transparent;
+               transition: var(--transition);
+         }
+
+         .step:hover { border-color: var(--border); }
+
+         .step-number {
+               width: 50px;
+               height: 50px;
+               background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+               color: var(--background);
+               border-radius: 50%;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               font-weight: bold;
+               font-size: 1.3rem;
+               margin: 0 auto 1rem;
+               box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+         }
+
+         .step-title {
+               font-size: 1.1rem;
+               margin-bottom: 0.5rem;
+               color: var(--primary);
+         }
+
+         .step-desc {
+               color: var(--text-secondary);
+               font-size: 0.9rem;
+               line-height: 1.5;
+         }
+
+         /* Game Showcase */
+         .game-showcase { padding: 3rem 1.5rem; }
+
+         .games-container {
+               max-width: 1200px;
+               margin: 0 auto;
+               text-align: center;
+         }
+
+         .game-tabs {
+               display: flex;
+               justify-content: center;
+               gap: 0.8rem;
+               flex-wrap: wrap;
+         }
+
+         .game-tab {
+               padding: 0.5rem 1.2rem;
+               border-radius: 50px;
+               background: transparent;
+               border: 1px solid var(--border);
+               color: var(--text-secondary);
+               cursor: pointer;
+               font-weight: 600;
+               transition: var(--transition);
+               font-size: 0.8rem;
+               display: flex;
+               align-items: center;
+               gap: 0.5rem;
+               font-family: var(--main-font);
+         }
+
+         .game-tab i { font-size: 0.9rem; }
+
+         .game-tab.active, .game-tab:hover {
+               background: var(--primary);
+               color: var(--background);
+               border-color: var(--primary);
+         }
+
+         /* NEW: game logo inside each tab */
+         .game-logo {
+               width: 22px;
+               height: 22px;
+               flex-shrink: 0;
+               border-radius: 6px;
+               display: inline-flex;
+               align-items: center;
+               justify-content: center;
+               background: rgba(0, 0, 0, 0.35);
+               padding: 3px;
+               transition: var(--transition);
+         }
+
+         .game-logo svg {
+               width: 100%;
+               height: 100%;
+               fill: var(--logo-color);
+         }
+
+         .game-tab.active .game-logo,
+         .game-tab:hover .game-logo {
+               background: var(--background);
+         }
+
+         /* NEW: game detail panel */
+         .game-panel {
+               margin: 2rem auto 0;
+               max-width: 820px;
+               background: var(--surface);
+               border: 1px solid var(--border);
+               border-radius: var(--radius);
+               padding: 1.8rem 1.5rem;
+               display: grid;
+               grid-template-columns: 1fr;
+               gap: 1.5rem;
+               align-items: center;
+               text-align: center;
+               position: relative;
+               overflow: hidden;
+               transition: border-color 0.4s ease, box-shadow 0.4s ease;
+               border-color: color-mix(in srgb, var(--game-color) 40%, transparent);
+               box-shadow: 0 0 30px color-mix(in srgb, var(--game-color) 12%, transparent);
+         }
+
+         .game-panel::before {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 4px;
+               background: linear-gradient(90deg, var(--game-color), var(--accent));
+               transition: background 0.4s ease;
+         }
+
+         .game-panel-logo {
+               width: 110px;
+               height: 110px;
+               margin: 0 auto;
+               border-radius: 24px;
+               background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--game-color) 25%, transparent), rgba(0,0,0,0.4));
+               border: 1px solid color-mix(in srgb, var(--game-color) 50%, transparent);
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               box-shadow: 0 0 25px color-mix(in srgb, var(--game-color) 30%, transparent);
+         }
+
+         .game-panel-logo svg {
+               width: 60px;
+               height: 60px;
+               fill: var(--game-color);
+               filter: drop-shadow(0 0 8px color-mix(in srgb, var(--game-color) 60%, transparent));
+         }
+
+         .game-panel-body h3 {
+               font-size: 1.4rem;
+               color: var(--game-color);
+               margin-bottom: 0.4rem;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+         }
+
+         .game-panel-body .genre {
+               display: inline-block;
+               font-size: 0.75rem;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               color: var(--text-secondary);
+               border: 1px solid var(--border);
+               border-radius: 50px;
+               padding: 0.15rem 0.7rem;
+               margin-bottom: 0.8rem;
+         }
+
+         .game-panel-body p {
+               color: var(--text-secondary);
+               font-size: 0.95rem;
+               margin-bottom: 1rem;
+         }
+
+         .game-tags {
+               display: flex;
+               flex-wrap: wrap;
+               gap: 0.5rem;
+               justify-content: center;
+               margin-bottom: 1.3rem;
+               list-style: none;
+         }
+
+         .game-tags li {
+               font-size: 0.8rem;
+               padding: 0.3rem 0.8rem;
+               border-radius: 50px;
+               background: var(--surface-light);
+               color: var(--text);
+               display: inline-flex;
+               align-items: center;
+               gap: 0.4rem;
+         }
+
+         .game-tags li i { color: var(--game-color); font-size: 0.7rem; }
+
+         .game-panel-actions {
+               display: flex;
+               gap: 0.8rem;
+               flex-wrap: wrap;
+               justify-content: center;
+         }
+
+         .ghost-button {
+               display: inline-flex;
+               align-items: center;
+               gap: 0.5rem;
+               padding: 0.8rem 1.4rem;
+               border-radius: var(--radius-sm);
+               border: 1px solid var(--primary);
+               color: var(--primary);
+               text-decoration: none;
+               font-weight: 700;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               font-size: 0.85rem;
+               transition: var(--transition);
+         }
+
+         .ghost-button:hover {
+               background: var(--primary-light);
+               transform: translateY(-3px);
+         }
+
+         .game-panel.switching .game-panel-logo,
+         .game-panel.switching .game-panel-body {
+               opacity: 0;
+               transform: translateY(8px);
+         }
+
+         .game-panel-logo,
+         .game-panel-body {
+               transition: opacity 0.25s ease, transform 0.25s ease;
+         }
+
+         /* NEW: logo strip at the very bottom */
+         .games-strip {
+               margin-top: 3rem;
+               padding: 2rem 0 1rem;
+               border-top: 1px solid var(--border);
+         }
+
+         .games-strip-title {
+               font-family: var(--pixel-font);
+               font-size: 0.7rem;
+               color: var(--text-secondary);
+               letter-spacing: 2px;
+               text-transform: uppercase;
+               text-align: center;
+               margin-bottom: 1.4rem;
+         }
+
+         .marquee {
+               overflow: hidden;
+               -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+               mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+         }
+
+         .marquee-track {
+               display: flex;
+               gap: 1rem;
+               width: max-content;
+               animation: marquee 28s linear infinite;
+         }
+
+         .marquee:hover .marquee-track { animation-play-state: paused; }
+
+         @keyframes marquee {
+               from { transform: translateX(0); }
+               to { transform: translateX(calc(-50% - 0.5rem)); }
+         }
+
+         .strip-item {
+               display: flex;
+               align-items: center;
+               gap: 0.8rem;
+               padding: 0.8rem 1.3rem;
+               background: var(--surface);
+               border: 1px solid var(--border);
+               border-radius: 14px;
+               text-decoration: none;
+               color: var(--text);
+               font-weight: 600;
+               white-space: nowrap;
+               transition: var(--transition);
+         }
+
+         .strip-item:hover {
+               border-color: var(--logo-color);
+               box-shadow: 0 0 16px color-mix(in srgb, var(--logo-color) 35%, transparent);
+         }
+
+         .strip-item svg {
+               width: 28px;
+               height: 28px;
+               fill: var(--logo-color);
+         }
+
+         /* NEW: footer */
+         .site-footer {
+               border-top: 1px solid var(--primary);
+               background: rgba(26, 26, 46, 0.6);
+               padding: 2.5rem 1.5rem 1.5rem;
+               margin-top: 2rem;
+         }
+
+         .footer-inner {
+               max-width: 1200px;
+               margin: 0 auto;
+               display: grid;
+               grid-template-columns: 1fr;
+               gap: 2rem;
+         }
+
+         .footer-brand p {
+               color: var(--text-secondary);
+               font-size: 0.9rem;
+               margin-top: 0.8rem;
+               max-width: 340px;
+         }
+
+         .footer-col h4 {
+               color: var(--primary);
+               font-size: 0.9rem;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               margin-bottom: 0.8rem;
+         }
+
+         .footer-col ul { list-style: none; }
+
+         .footer-col a {
+               color: var(--text-secondary);
+               text-decoration: none;
+               font-size: 0.9rem;
+               display: inline-flex;
+               align-items: center;
+               gap: 0.5rem;
+               padding: 0.25rem 0;
+               transition: var(--transition);
+         }
+
+         .footer-col a:hover { color: var(--primary); }
+
+         .footer-col a svg {
+               width: 16px;
+               height: 16px;
+               fill: var(--logo-color);
+         }
+
+         .footer-bottom {
+               max-width: 1200px;
+               margin: 2rem auto 0;
+               padding-top: 1.2rem;
+               border-top: 1px solid var(--border);
+               color: var(--text-secondary);
+               font-size: 0.75rem;
+               text-align: center;
+               line-height: 1.6;
+         }
+
+         /* Back to top */
+         .back-to-top {
+               position: fixed;
+               right: 1.2rem;
+               bottom: 1.2rem;
+               width: 46px;
+               height: 46px;
+               border-radius: 50%;
+               border: 1px solid var(--primary);
+               background: var(--surface);
+               color: var(--primary);
+               font-size: 1.1rem;
+               cursor: pointer;
+               opacity: 0;
+               visibility: hidden;
+               transform: translateY(10px);
+               transition: var(--transition);
+               z-index: 900;
+         }
+
+         .back-to-top.visible {
+               opacity: 1;
+               visibility: visible;
+               transform: translateY(0);
+         }
+
+         .back-to-top:hover { box-shadow: var(--glow); }
+
+         /* Scroll reveal (only when JS is running) */
+         .js .reveal {
+               opacity: 0;
+               transform: translateY(24px);
+               transition: opacity 0.6s ease, transform 0.6s ease;
+         }
+
+         .js .reveal.in-view {
+               opacity: 1;
+               transform: none;
+         }
+
+         /* Responsive - Tablet and Desktop */
+         @media (min-width: 768px) {
+               .navbar { padding: 1rem 2rem; }
+               .logo { font-size: 1.3rem; }
+               .logo i { font-size: 1.5rem; }
+               .logo span { font-size: 1.1rem; }
+               .mobile-menu-btn { display: none; }
+
+               .nav-links {
+                   display: flex;
+                   position: static;
+                   width: auto;
+                   background: transparent;
+                   flex-direction: row;
+                   padding: 0;
+                   gap: 1.5rem;
+                   border: none;
+               }
+
+               .nav-link { padding: 0.5rem 0; font-size: 1rem; }
+
+               .auth-btn {
+                   margin-top: 0;
+                   padding: 0.5rem 1.2rem;
+                   font-size: 0.9rem;
+               }
+
+               .hero { padding: 6rem 2rem 5rem; }
+               .hero-logo { font-size: 3rem; }
+               .hero-logo i { font-size: 3rem; }
+               .hero-subtitle { font-size: 1.1rem; }
+
+               .section-title { font-size: 2rem; margin-bottom: 3rem; }
+
+               .props-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+               .steps { flex-direction: row; gap: 2rem; }
+               .step { flex: 1; padding: 2rem; }
+
+               .game-tab { padding: 0.7rem 1.8rem; font-size: 0.9rem; }
+
+               .game-panel {
+                   grid-template-columns: 160px 1fr;
+                   text-align: left;
+                   padding: 2.2rem;
+               }
+
+               .game-panel-logo { width: 140px; height: 140px; }
+               .game-panel-logo svg { width: 76px; height: 76px; }
+               .game-tags, .game-panel-actions { justify-content: flex-start; }
+
+               .footer-inner { grid-template-columns: 2fr 1fr 1fr; }
+         }
+
+         @media (min-width: 1024px) {
+               .hero-logo { font-size: 3.5rem; }
+               .hero-logo i { font-size: 3.5rem; }
+               .hero-subtitle { font-size: 1.2rem; }
+               .section-title { font-size: 2.2rem; }
+         }
+
+         @media (prefers-reduced-motion: reduce) {
+               *, *::before, *::after {
+                   animation-duration: 0.01ms !important;
+                   animation-iteration-count: 1 !important;
+                   transition-duration: 0.01ms !important;
+                   scroll-behavior: auto !important;
+               }
+               .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+               .marquee { -webkit-mask-image: none; mask-image: none; }
+               .marquee-track [aria-hidden="true"] { display: none; }
+         }
+    </style>
+</head>
+<body>
+    <!-- Game logo sprite: each logo is defined once and reused with <use href="#logo-..."> -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="logo-valorant" viewBox="0 0 24 24"><path d="M23.792 2.152a.252.252 0 0 0-.098.083c-3.384 4.23-6.769 8.46-10.15 12.69-.107.093-.025.288.119.265 2.439.003 4.877 0 7.316.001a.66.66 0 0 0 .552-.25c.774-.967 1.55-1.934 2.324-2.903a.72.72 0 0 0 .144-.49c-.002-3.077 0-6.153-.003-9.23.016-.11-.1-.206-.204-.167zM.077 2.166c-.077.038-.074.132-.076.205.002 3.074.001 6.15.001 9.225a.679.679 0 0 0 .158.463l7.64 9.55c.12.152.308.25.505.247 2.455 0 4.91.003 7.365 0 .142.02.222-.174.116-.265C10.661 15.176 5.526 8.766.4 2.35c-.08-.094-.174-.272-.322-.184z"/></symbol>
+        <symbol id="logo-lol" viewBox="0 0 24 24"><path d="m1.912 0 1.212 2.474v19.053L1.912 24h14.73l1.337-4.682H8.33V0ZM12 1.516c-.913 0-1.798.112-2.648.312v1.74a9.738 9.738 0 0 1 2.648-.368c5.267 0 9.536 4.184 9.536 9.348a9.203 9.203 0 0 1-2.3 6.086l-.273.954-.602 2.112c2.952-1.993 4.89-5.335 4.89-9.122C23.25 6.468 18.213 1.516 12 1.516Zm0 2.673c-.924 0-1.814.148-2.648.414v13.713h8.817a8.246 8.246 0 0 0 2.36-5.768c0-4.617-3.818-8.359-8.529-8.359zM2.104 7.312A10.858 10.858 0 0 0 .75 12.576c0 1.906.492 3.7 1.355 5.266z"/></symbol>
+        <symbol id="logo-fortnite" viewBox="0 0 24 24"><path d="m15.767 14.171.097-5.05H12.4V5.197h3.99L16.872 0H7.128v24l5.271-.985V14.17z"/></symbol>
+        <symbol id="logo-csgo" viewBox="0 0 24 24"><path d="M21.7101 3.2348a.0218.0218 0 0 1-.0216-.0215c.001-.0815.003-.3698.004-.424 0-.1292-.1428-.1831-.2117-.0829-.0113.016-.1457.212-.2287.3323a.0244.0244 0 0 1-.0198.0103h-6.5508a.0473.0473 0 0 1-.0473-.0463l-.0131-.177a.0477.0477 0 0 1 .056-.0477l.335.0319a.059.059 0 0 0 .0624-.0445l.2441-.989a.0475.0475 0 0 0-.0295-.0542l-.2268-.0848a.0427.0427 0 0 1-.0263-.0295c-.0412-.1722-.3766-1.3235-1.9935-1.581-.7867-.125-1.302.2107-1.577.4784a1.594 1.594 0 0 0-.3018.4095l-.0965.2125c-.008.0164-.046.2157-.046.234l.0513.9815a.109.109 0 0 0 .0422.0856l.3546.153-.1958.3244a.055.055 0 0 1-.053.0402s-.417.0108-.6227.0192c-.3856.0155-1.2444.4858-1.8773 1.8385-.6219 1.3282-.724 1.5496-.724 1.5496a.0736.0736 0 0 1-.0684.0398l-.5776.0019c-.0356 0-.0736.0285-.0886.0608l-.8982 2.5428c-.0149.0323-.006.081.0173.1081l.627.3918a.059.059 0 0 1 .0195.059l-.3274.9664a.1916.1916 0 0 1-.0235.0618l-.4343.3824a.1056.1056 0 0 0-.0356.059l-.5978 1.5308a.0632.0632 0 0 1-.0608.0455l-.3355.0018a.1633.1633 0 0 0-.162.1488l-.2007 2.2883a1.7194 1.7194 0 0 1-.0159.1207l-.1583.908a.128.128 0 0 1-.0333.0553l-.5584.4263c-.2559.2443-.5988.6903-.7665 1.0015l-1.86 3.9235c-.045.0833-.0811.227-.0788.3221l.1321.2354c.002.0842-.0319.4559-.0707.5307L.817 23.6545a.0985.0985 0 0 0-.003.0856l.0309.0706.0932.1859 1.8913.0029c.1173.0106.247-.1396.2507-.3005l.1027-1.2965-.0268-.1952 3.6063-4.232c.0942-.1146.222-.3168.2861-.4506l1.7186-3.7892a.1712.1712 0 0 1 .1004-.088l.1086-.035a.1694.1694 0 0 1 .1827.0528c.1505.1807.5042.781.6765 1.0315.1425.2079.8495 1.2304 1.1582 1.5675.0853.0926.3481.198.4658.2696a.083.083 0 0 1 .029.1119l-1.0298 1.8083-.4549 2.1357a.9542.9542 0 0 0-.0356.1526l-.4118 1.4831c.003.1873-.141.2856-.1527.5064l-.15 1.084a.0581.0581 0 0 0 .0582.0614l2.5445.014c.0951-.0003.1902-.0045.2854-.0067a1.1049 1.1049 0 0 0 .0755-.0069c.1242-.0158.5629-.0754.75-.1503.1097-.0388.1809-.0819.2268-.1295.1855-.1935.2002-.278.2034-.3975.001-.0212-.011-.0726-.0283-.1049-.0053-.0117-.0316-.0382-.059-.0477l-1.1815-.3562a.3693.3693 0 0 1-.1889-.1338l-.3172-.469a.0865.0865 0 0 1 .0173-.0973l.618-.609a.2017.2017 0 0 0 .0483-.072l1.9036-4.488c.089-.285.0595-.6056 0-.9445-.044-.2504-.6854-1.3264-.8532-1.6236-.1476-.262-1.0677-1.8707-1.286-2.2517-.0793-.1376-.1894-.1328-.2287-.276l-.0726-1.1173a.0398.0398 0 0 1 .0356-.0505l.3312-.0276a.093.093 0 0 0 .0741-.0487l1.147-2.1544a.0958.0958 0 0 0-.002-.094l-.2349-.2907a.0874.0874 0 0 1-.001-.0875l.3515-.3796a.054.054 0 0 1 .0736-.0206l.9343.5266a.3819.3819 0 0 0 .186.0505c.259-.0019.6858-.1549.908-.2906a.3833.3833 0 0 0 .1386-.148l.4583-1.0703c.006-.0136.0262-.0117.029.0028l.1278.5953a.0635.0635 0 0 0 .0788.0501l1.3494-.3a.0662.0662 0 0 0 .05-.0786l-.318-1.3437a.0716.0716 0 0 1 .009-.0534l.1313-.2036a.281.281 0 0 0 .036-.0814l.1589-.725a.0408.0408 0 0 1 .0397-.0323l3.7327.0047a.0916.0916 0 0 0 .0932-.0931v-.6336a.022.022 0 0 1 .0216-.0216h1.4393a.0465.0465 0 0 0 .0464-.0463v-.2855a.0465.0465 0 0 0-.0464-.0463h-1.4398z"/></symbol>
+        <!-- Overwatch: placeholder emblem (no open-licensed official logo available). Swap in an official asset if you have one. -->
+        <symbol id="logo-overwatch" viewBox="0 0 24 24"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 3a8 8 0 0 1 6.93 12l-3.2-5.53L12 17l-3.73-6.53L5.07 16A8 8 0 0 1 12 4Zm0 4.2 1.6 2.8L12 13.8 10.4 11Z"/></symbol>
+    </svg>
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <div class="page-transition" id="page-transition" aria-hidden="true">
+          <div class="transition-bg-effect"></div>
+          <div class="transition-grid"></div>
+          <div class="transition-content">
+               <div class="transition-icons">
+                    <i class="fas fa-gamepad transition-icon"></i>
+                    <i class="fas fa-exchange-alt transition-icon"></i>
+                    <i class="fas fa-wallet transition-icon"></i>
+                    <i class="fas fa-shield-alt transition-icon"></i>
+               </div>
+               <div class="transition-text">GameMarket</div>
+          </div>
+    </div>
+
+    <div class="particles" id="particles"></div>
+    <div class="noise"></div>
+
+    <nav class="navbar" id="navbar" aria-label="Main">
+        <div class="nav-container">
+             <a href="index.html" class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>GAMEMARKET</span>
+             </a>
+             <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fas fa-bars"></i>
+             </button>
+             <div class="nav-links" id="nav-links">
+                    <a href="index.html" class="nav-link active" aria-current="page"><i class="fas fa-home"></i><span>Home</span></a>
+                    <a href="buy-sell.html" class="nav-link"><i class="fas fa-exchange-alt"></i><span>Buy/Sell</span></a>
+                    <a href="wallet.html" class="nav-link"><i class="fas fa-wallet"></i><span>Wallet</span></a>
+                    <a href="contact.html" class="nav-link"><i class="fas fa-headset"></i><span>Support</span></a>
+                    <a href="login.html" class="auth-btn" id="auth-btn">
+                           <i class="fas fa-user-plus"></i>
+                           <span>Sign Up / Login</span>
+                    </a>
+             </div>
+        </div>
+    </nav>
+
+    <main class="page-content" id="main">
+        <section class="hero">
+             <div class="hero-logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>GAMEMARKET</span>
+             </div>
+             <p class="hero-subtitle">Buy and sell premium gaming accounts with escrow protection, verified sellers, and guaranteed security for worry-free transactions</p>
+             <a href="buy-sell.html" class="cta-button">
+                    <i class="fas fa-exchange-alt"></i> Start Trading Now
+             </a>
+             <div class="hero-trust">
+                    <span><i class="fas fa-shield-alt"></i> Escrow on every order</span>
+                    <span><i class="fas fa-check-double"></i> Manually verified listings</span>
+                    <span><i class="fas fa-headset"></i> 24/7 support</span>
+             </div>
+             <div class="hero-games" aria-label="Supported games">
+                    <a href="#games" data-jump="valorant" style="--logo-color:#FA4454" title="Valorant" aria-label="Valorant"><svg><use href="#logo-valorant"/></svg></a>
+                    <a href="#games" data-jump="lol" style="--logo-color:#C28F2C" title="League of Legends" aria-label="League of Legends"><svg><use href="#logo-lol"/></svg></a>
+                    <a href="#games" data-jump="fortnite" style="--logo-color:#FFFFFF" title="Fortnite" aria-label="Fortnite"><svg><use href="#logo-fortnite"/></svg></a>
+                    <a href="#games" data-jump="csgo" style="--logo-color:#DE9B35" title="CS:GO" aria-label="CS:GO"><svg><use href="#logo-csgo"/></svg></a>
+                    <a href="#games" data-jump="overwatch" style="--logo-color:#F99E1A" title="Overwatch" aria-label="Overwatch"><svg><use href="#logo-overwatch"/></svg></a>
+             </div>
+        </section>
+
+        <section class="value-props">
+             <div class="props-container">
+                    <h2 class="section-title reveal">Why Choose GameMarket</h2>
+                    <div class="props-grid">
+                        <div class="prop-card reveal">
+                             <div class="prop-icon"><i class="fas fa-shield-alt"></i></div>
+                             <h3 class="prop-title">Escrow Protection</h3>
+                             <p class="prop-desc">Your payment is held securely until you confirm you've received the account exactly as described</p>
+                        </div>
+                        <div class="prop-card reveal">
+                             <div class="prop-icon"><i class="fas fa-check-double"></i></div>
+                             <h3 class="prop-title">Verified Accounts</h3>
+                             <p class="prop-desc">Every account is manually verified by our team before being listed for sale</p>
+                        </div>
+                        <div class="prop-card reveal">
+                             <div class="prop-icon"><i class="fas fa-gamepad"></i></div>
+                             <h3 class="prop-title">Premium Games</h3>
+                             <p class="prop-desc">Access high-value accounts for all the most popular gaming titles</p>
+                        </div>
+                    </div>
+             </div>
+        </section>
+
+        <section class="how-it-works">
+             <h2 class="section-title reveal">How It Works</h2>
+             <div class="steps">
+                    <div class="step reveal">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Browse or List</h3>
+                        <p class="step-desc">Find your perfect account or easily list one for sale with our step-by-step process</p>
+                    </div>
+                    <div class="step reveal">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Secure Transaction</h3>
+                        <p class="step-desc">Funds are held in escrow until delivery is confirmed by both parties</p>
+                    </div>
+                    <div class="step reveal">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Instant Transfer</h3>
+                        <p class="step-desc">Get immediate access to purchased accounts or receive payment for sold ones</p>
+                    </div>
+             </div>
+        </section>
+
+        <section class="game-showcase" id="games">
+             <div class="games-container">
+                    <h2 class="section-title reveal">Popular Games</h2>
+                    <div class="game-tabs" role="tablist" aria-label="Popular games">
+                        <button class="game-tab active" role="tab" aria-selected="true" aria-controls="game-panel" data-game="valorant" style="--logo-color:#FA4454">
+                             <span class="game-logo"><svg aria-hidden="true"><use href="#logo-valorant"/></svg></span> Valorant
+                        </button>
+                        <button class="game-tab" role="tab" aria-selected="false" aria-controls="game-panel" tabindex="-1" data-game="lol" style="--logo-color:#C28F2C">
+                             <span class="game-logo"><svg aria-hidden="true"><use href="#logo-lol"/></svg></span> LoL
+                        </button>
+                        <button class="game-tab" role="tab" aria-selected="false" aria-controls="game-panel" tabindex="-1" data-game="fortnite" style="--logo-color:#FFFFFF">
+                             <span class="game-logo"><svg aria-hidden="true"><use href="#logo-fortnite"/></svg></span> Fortnite
+                        </button>
+                        <button class="game-tab" role="tab" aria-selected="false" aria-controls="game-panel" tabindex="-1" data-game="csgo" style="--logo-color:#DE9B35">
+                             <span class="game-logo"><svg aria-hidden="true"><use href="#logo-csgo"/></svg></span> CS:GO
+                        </button>
+                        <button class="game-tab" role="tab" aria-selected="false" aria-controls="game-panel" tabindex="-1" data-game="overwatch" style="--logo-color:#F99E1A">
+                             <span class="game-logo"><svg aria-hidden="true"><use href="#logo-overwatch"/></svg></span> Overwatch
+                        </button>
+                    </div>
+
+                    <div class="game-panel reveal" id="game-panel" role="tabpanel" aria-live="polite">
+                        <div class="game-panel-logo"><svg aria-hidden="true"><use id="game-panel-use" href="#logo-valorant"/></svg></div>
+                        <div class="game-panel-body">
+                             <h3 id="game-panel-title">Valorant</h3>
+                             <span class="genre" id="game-panel-genre">Tactical FPS</span>
+                             <p id="game-panel-desc"></p>
+                             <ul class="game-tags" id="game-panel-tags"></ul>
+                             <div class="game-panel-actions">
+                                  <a href="buy-sell.html?game=valorant" class="cta-button" id="game-panel-buy"><i class="fas fa-shopping-cart"></i> <span>Browse Accounts</span></a>
+                                  <a href="buy-sell.html?mode=sell&amp;game=valorant" class="ghost-button" id="game-panel-sell"><i class="fas fa-tag"></i> Sell Yours</a>
+                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Logo strip at the bottom of the games section -->
+                    <div class="games-strip">
+                        <p class="games-strip-title">Supported Games</p>
+                        <div class="marquee">
+                             <div class="marquee-track" id="marquee-track"></div>
+                        </div>
+                    </div>
+             </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+             <div class="footer-brand">
+                  <a href="index.html" class="logo"><i class="fas fa-gamepad"></i><span>GAMEMARKET</span></a>
+                  <p>Buy and sell premium gaming accounts with escrow protection and verified sellers.</p>
+             </div>
+             <div class="footer-col">
+                  <h4>Games</h4>
+                  <ul id="footer-games"></ul>
+             </div>
+             <div class="footer-col">
+                  <h4>Marketplace</h4>
+                  <ul>
+                       <li><a href="buy-sell.html"><i class="fas fa-exchange-alt"></i> Buy/Sell</a></li>
+                       <li><a href="wallet.html"><i class="fas fa-wallet"></i> Wallet</a></li>
+                       <li><a href="contact.html"><i class="fas fa-headset"></i> Support</a></li>
+                       <li><a href="login.html"><i class="fas fa-user-plus"></i> Sign Up / Login</a></li>
+                  </ul>
+             </div>
+        </div>
+        <div class="footer-bottom">
+             &copy; <span id="year"></span> GameMarket. All rights reserved.<br>
+             Game names and logos are trademarks of their respective owners. GameMarket is not affiliated with or endorsed by any game publisher.
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // Game catalogue used by the tabs, the detail panel, the logo strip and the footer
+        const GAMES = {
+            valorant: {
+                name: 'Valorant', color: '#FA4454', genre: 'Tactical FPS',
+                desc: 'Skip the grind with ranked-ready accounts, rare weapon skin collections and unlocked agents.',
+                tags: ['Ranked accounts', 'Rare skins', 'Agents unlocked']
+            },
+            lol: {
+                name: 'League of Legends', short: 'LoL', color: '#C28F2C', genre: 'MOBA',
+                desc: 'High-rank and hand-levelled accounts with big champion and skin collections across regions.',
+                tags: ['High-rank accounts', 'Champion collections', 'Hand-levelled']
+            },
+            fortnite: {
+                name: 'Fortnite', color: '#FFFFFF', genre: 'Battle Royale',
+                desc: 'Stacked lockers with rare and OG cosmetics, emotes and Battle Pass progress.',
+                tags: ['OG skins', 'Rare cosmetics', 'Battle Pass progress']
+            },
+            csgo: {
+                name: 'CS:GO', color: '#DE9B35', genre: 'Tactical FPS',
+                desc: 'Prime-enabled accounts with competitive ranks and valuable skin inventories.',
+                tags: ['Prime accounts', 'Competitive ranks', 'Skin inventories']
+            },
+            overwatch: {
+                name: 'Overwatch', color: '#F99E1A', genre: 'Hero Shooter',
+                desc: 'Competitive-ranked accounts with heroes unlocked and legendary skins.',
+                tags: ['Competitive ranks', 'Heroes unlocked', 'Legendary skins']
+            }
+        };
+
+        const logoSvg = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#logo-${id}"/></svg>`;
+
+        function createParticles() {
+               const container = document.getElementById('particles');
+               const particleCount = window.innerWidth < 768 ? 15 : 25;
+               for (let i = 0; i < particleCount; i++) {
+                   const particle = document.createElement('div');
+                   particle.classList.add('particle');
+                   const size = Math.random() * 4 + 2;
+                   particle.style.width = `${size}px`;
+                   particle.style.height = `${size}px`;
+                   particle.style.left = `${Math.random() * 100}%`;
+                   particle.style.bottom = `-${size}px`;
+                   particle.style.animationDuration = `${Math.random() * 12 + 8}s`;
+                   particle.style.animationDelay = `${Math.random() * 10}s`;
+                   container.appendChild(particle);
+               }
+        }
+
+        function animatePageTransition(href) {
+              const transition = document.getElementById('page-transition');
+              transition.style.transform = 'translateY(0)';
+              transition.style.transition = 'transform 0.5s ease';
+              setTimeout(() => { window.location.href = href; }, 800);
+        }
+
+        window.addEventListener('load', () => {
+              const transition = document.getElementById('page-transition');
+              transition.style.transform = 'translateY(0)';
+              setTimeout(() => {
+                    transition.style.transform = 'translateY(-100%)';
+                    transition.style.transition = 'transform 0.5s ease 0.2s';
+              }, 800);
+              createParticles();
+        });
+
+        // Coming back with the browser's back button restores the page from cache: hide the overlay again
+        window.addEventListener('pageshow', (e) => {
+              if (e.persisted) {
+                    const transition = document.getElementById('page-transition');
+                    transition.style.transition = 'none';
+                    transition.style.transform = 'translateY(-100%)';
+              }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        function setMenu(open) {
+              navLinks.classList.toggle('active', open);
+              mobileBtn.setAttribute('aria-expanded', String(open));
+              mobileBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+              const icon = mobileBtn.querySelector('i');
+              icon.classList.toggle('fa-bars', !open);
+              icon.classList.toggle('fa-times', open);
+        }
+
+        if (mobileBtn) {
+              mobileBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    setMenu(!navLinks.classList.contains('active'));
+              });
+        }
+
+        // Close mobile menu when clicking outside or pressing Escape
+        document.addEventListener('click', (e) => {
+              if (window.innerWidth <= 768 && navLinks && navLinks.classList.contains('active')) {
+                    if (!navLinks.contains(e.target) && !mobileBtn.contains(e.target)) setMenu(false);
+              }
+        });
+        document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape' && navLinks.classList.contains('active')) setMenu(false);
+        });
+
+        // Auth Button
+        const authBtn = document.getElementById('auth-btn');
+        if (authBtn) {
+              authBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    animatePageTransition('login.html');
+              });
+        }
+
+        // Game Tabs + detail panel
+        const tabs = Array.from(document.querySelectorAll('.game-tab'));
+        const panel = document.getElementById('game-panel');
+
+        function renderPanel(key) {
+              const g = GAMES[key];
+              if (!g) return;
+              panel.style.setProperty('--game-color', g.color);
+              document.getElementById('game-panel-use').setAttribute('href', `#logo-${key}`);
+              document.getElementById('game-panel-title').textContent = g.name;
+              document.getElementById('game-panel-genre').textContent = g.genre;
+              document.getElementById('game-panel-desc').textContent = g.desc;
+              document.getElementById('game-panel-tags').innerHTML =
+                    g.tags.map(t => `<li><i class="fas fa-check"></i>${t}</li>`).join('');
+              const buy = document.getElementById('game-panel-buy');
+              buy.href = `buy-sell.html?game=${key}`;
+              buy.querySelector('span').textContent = `Browse ${g.short || g.name} Accounts`;
+              document.getElementById('game-panel-sell').href = `buy-sell.html?mode=sell&game=${key}`;
+        }
+
+        function selectGame(key, { focus = false, animate = true } = {}) {
+              const tab = tabs.find(t => t.dataset.game === key);
+              if (!tab) return;
+              tabs.forEach(t => {
+                    const on = t === tab;
+                    t.classList.toggle('active', on);
+                    t.setAttribute('aria-selected', String(on));
+                    t.tabIndex = on ? 0 : -1;
+              });
+              if (focus) tab.focus();
+              if (animate) {
+                    panel.classList.add('switching');
+                    setTimeout(() => { renderPanel(key); panel.classList.remove('switching'); }, 200);
+              } else {
+                    renderPanel(key);
+              }
+              if (history.replaceState) history.replaceState(null, '', `#${key}`);
+              if (window.Sentry) Sentry.addBreadcrumb({ category: 'ui.game', message: `selected ${key}` });
+        }
+
+        tabs.forEach((tab, i) => {
+              tab.addEventListener('click', function() { selectGame(this.dataset.game); });
+              tab.addEventListener('keydown', (e) => {
+                    let next = null;
+                    if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+                    if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+                    if (e.key === 'Home') next = tabs[0];
+                    if (e.key === 'End') next = tabs[tabs.length - 1];
+                    if (next) { e.preventDefault(); selectGame(next.dataset.game, { focus: true }); }
+              });
+        });
+
+        // Logo strip (duplicated once so the marquee loops seamlessly) and footer game list
+        function buildStrip() {
+              const items = Object.entries(GAMES).map(([key, g]) =>
+                    `<a href="#games" class="strip-item" data-jump="${key}" style="--logo-color:${g.color}">${logoSvg(key)}<span>${g.name}</span></a>`
+              ).join('');
+              document.getElementById('marquee-track').innerHTML =
+                    `<div style="display:flex;gap:1rem">${items}</div><div style="display:flex;gap:1rem" aria-hidden="true">${items.replace(/<a /g, '<a tabindex="-1" ')}</div>`;
+              document.getElementById('footer-games').innerHTML = Object.entries(GAMES).map(([key, g]) =>
+                    `<li><a href="buy-sell.html?game=${key}" style="--logo-color:${g.color}">${logoSvg(key)} ${g.name}</a></li>`
+              ).join('');
+        }
+        buildStrip();
+
+        // Any logo with data-jump selects that game and scrolls to the showcase
+        document.addEventListener('click', (e) => {
+              const jump = e.target.closest('[data-jump]');
+              if (!jump) return;
+              e.preventDefault();
+              selectGame(jump.dataset.jump);
+              document.getElementById('games').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Deep link: index.html#fortnite opens that game
+        const initial = location.hash.slice(1);
+        selectGame(GAMES[initial] ? initial : 'valorant', { animate: false });
+
+        // Navigation links (page transition)
+        document.addEventListener('click', function(e) {
+              const link = e.target.closest('.nav-link:not(.active), .cta-button, .ghost-button, .footer-col a');
+              if (!link || !link.href || !link.href.includes('.html')) return;
+              if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; // let "open in new tab" work
+              e.preventDefault();
+              animatePageTransition(link.href);
+        });
+
+        // Navbar shadow, back-to-top button
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+              navbar.classList.toggle('scrolled', window.scrollY > 10);
+              backToTop.classList.toggle('visible', window.scrollY > 600);
+        }, { passive: true });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Scroll reveal
+        if ('IntersectionObserver' in window) {
+              const io = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                          if (entry.isIntersecting) {
+                                entry.target.classList.add('in-view');
+                                io.unobserve(entry.target);
+                          }
+                    });
+              }, { threshold: 0.15 });
+              document.querySelectorAll('.reveal').forEach((el, i) => {
+                    el.style.transitionDelay = `${(i % 3) * 80}ms`;
+                    io.observe(el);
+              });
+        } else {
+              document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

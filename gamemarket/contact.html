@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Support | GameMarket</title>
+    <meta name="description" content="24/7 GameMarket support: instant answers from our help bot, email support, FAQs and direct contact.">
+    <meta name="theme-color" content="#0a0a12">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- Sentry error monitoring (project: gamemarket-web) -->
+    <script src="https://browser.sentry-cdn.com/11.24.0/bundle.tracing.min.js" crossorigin="anonymous"></script>
+    <script>
+        if (window.Sentry) {
+            Sentry.init({
+                dsn: 'https://486ab3e31bea9a94c6508ade22cc397c@o4512566392782848.ingest.de.sentry.io/4512566437281872',
+                environment: location.hostname === 'localhost' || location.protocol === 'file:' ? 'development' : 'production',
+                release: 'gamemarket-web@1.1.0',
+                integrations: [Sentry.browserTracingIntegration()],
+                tracesSampleRate: 0.2,
+                sendDefaultPii: false
+            });
+            Sentry.setTag('page', 'support');
+        }
+    </script>
+    <style>
+         /* CSS Variables - Gaming Theme */
+         :root {
+               --primary: #00ff88;
+               --primary-dark: #00cc6a;
+               --primary-light: rgba(0, 255, 136, 0.1);
+               --accent: #ff00aa;
+               --accent-dark: #cc0088;
+               --background: #0a0a12;
+               --surface: #1a1a2e;
+               --surface-light: #252545;
+               --text: #ffffff;
+               --text-secondary: #b0b0ff;
+               --border: rgba(255, 255, 255, 0.1);
+               --radius: 16px;
+               --radius-sm: 8px;
+               --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+               --glow: 0 0 15px rgba(0, 255, 136, 0.7);
+               --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+               --pixel-font: 'Press Start 2P', cursive;
+               --main-font: 'Oxanium', sans-serif;
+               --danger: #ff4d6d;
+         }
+
+         /* Base Styles */
+         * {
+               margin: 0;
+               padding: 0;
+               box-sizing: border-box;
+         }
+
+         body {
+               font-family: var(--main-font);
+               background: var(--background);
+               color: var(--text);
+               min-height: 100vh;
+               position: relative;
+               overflow-x: hidden;
+               line-height: 1.6;
+         }
+
+         :focus-visible {
+               outline: 2px solid var(--primary);
+               outline-offset: 3px;
+         }
+
+         /* Cyberpunk-style Scrollbar */
+         ::-webkit-scrollbar { width: 10px; }
+         ::-webkit-scrollbar-track { background: var(--background); }
+         ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+         ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+
+         /* Enhanced Cyberpunk Page Transition */
+         .page-transition {
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background: #000;
+               z-index: 9999;
+               transform: translateY(100%);
+               pointer-events: none;
+               display: flex;
+               flex-direction: column;
+               justify-content: center;
+               align-items: center;
+               gap: 2rem;
+               overflow: hidden;
+         }
+
+         .transition-content {
+               position: relative;
+               text-align: center;
+               z-index: 2;
+               width: 100%;
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               justify-content: center;
+         }
+
+         .transition-icons {
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               gap: 2rem;
+               margin-bottom: 2rem;
+               position: relative;
+               z-index: 2;
+               width: 100%;
+         }
+
+         .transition-icon {
+               font-size: 3rem;
+               color: var(--primary);
+               opacity: 0;
+               transform: translateY(20px);
+               animation: iconPulse 2s infinite ease-in-out;
+               text-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
+               width: 60px;
+               height: 60px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+         }
+
+         @keyframes iconPulse {
+               0%, 100% {
+                   transform: translateY(0) scale(1);
+                   opacity: 1;
+                   text-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
+               }
+               50% {
+                   transform: translateY(-10px) scale(1.1);
+                   opacity: 0.9;
+                   text-shadow: 0 0 20px rgba(0, 255, 136, 1);
+               }
+         }
+
+         .transition-icon:nth-child(1) { animation-delay: 0.1s; }
+         .transition-icon:nth-child(2) { animation-delay: 0.3s; }
+         .transition-icon:nth-child(3) { animation-delay: 0.5s; }
+         .transition-icon:nth-child(4) { animation-delay: 0.7s; }
+
+         .transition-text {
+               color: var(--primary);
+               font-size: 1.5rem;
+               font-weight: 600;
+               opacity: 0;
+               transform: translateY(20px);
+               text-align: center;
+               max-width: 80%;
+               margin: 0 auto;
+               text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+               font-family: var(--pixel-font);
+               text-transform: uppercase;
+               letter-spacing: 2px;
+         }
+
+         .transition-bg-effect {
+               position: absolute;
+               width: 200%;
+               height: 200%;
+               background: radial-gradient(circle at center, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+               animation: rotateEffect 15s linear infinite;
+               opacity: 0.5;
+         }
+
+         .transition-grid {
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background-image:
+                   linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+               background-size: 40px 40px;
+               opacity: 0.3;
+               z-index: 1;
+         }
+
+         @keyframes rotateEffect {
+               0% { transform: rotate(0deg); }
+               100% { transform: rotate(360deg); }
+         }
+
+         /* Cyberpunk Animated Background */
+         body::before {
+               content: '';
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background:
+                   radial-gradient(circle at 20% 30%, rgba(0, 255, 136, 0.05) 0%, transparent 20%),
+                   radial-gradient(circle at 80% 70%, rgba(255, 0, 170, 0.05) 0%, transparent 20%),
+                   linear-gradient(to bottom, rgba(10, 10, 18, 0.9), rgba(10, 10, 18, 1));
+               z-index: -2;
+         }
+
+         /* Floating particles animation */
+         .particles {
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               z-index: -1;
+               overflow: hidden;
+               pointer-events: none;
+         }
+
+         .particle {
+               position: absolute;
+               background: rgba(0, 255, 136, 0.3);
+               border-radius: 50%;
+               animation: float linear infinite;
+         }
+
+         .particle:nth-child(3n) { background: rgba(255, 0, 170, 0.3); }
+
+         @keyframes float {
+               0% { transform: translateY(0) translateX(0); opacity: 0; }
+               10% { opacity: 1; }
+               90% { opacity: 1; }
+               100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+         }
+
+         /* Digital Noise Effect */
+         .noise {
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABOSURBVGhD7c6xCQAgDERR772C+5+0QoKQ4hMfBQf3QpJz7jEzJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEnSX3sBQhcRERF5h2QAAAAASUVORK5CYII=');
+               opacity: 0.03;
+               pointer-events: none;
+               z-index: -1;
+         }
+
+         /* Navigation Bar - Cyberpunk Style */
+         .navbar {
+               background: rgba(26, 26, 46, 0.9);
+               padding: 1rem 2rem;
+               position: sticky;
+               top: 0;
+               z-index: 1000;
+               backdrop-filter: blur(10px);
+               border-bottom: 1px solid var(--primary);
+               box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+               transition: var(--transition);
+         }
+
+         .nav-container {
+               max-width: 1200px;
+               margin: 0 auto;
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+         }
+
+         .logo {
+               display: flex;
+               align-items: center;
+               gap: 0.5rem;
+               font-weight: 700;
+               color: var(--primary);
+               font-size: 1.5rem;
+               text-decoration: none;
+               transition: var(--transition);
+               font-family: var(--pixel-font);
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+         }
+
+         .logo:hover {
+               transform: scale(1.05);
+               text-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+         }
+
+         .nav-links {
+               display: flex;
+               align-items: center;
+               gap: 1.5rem;
+         }
+
+         .nav-link {
+               color: var(--text-secondary);
+               text-decoration: none;
+               display: flex;
+               align-items: center;
+               gap: 0.5rem;
+               transition: var(--transition);
+               padding: 0.5rem 0;
+               position: relative;
+               font-weight: 500;
+         }
+
+         .nav-link:hover {
+               color: var(--primary);
+               text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+         }
+
+         .nav-link.active {
+               color: var(--primary);
+               text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+         }
+
+         .nav-link.active::after {
+               content: '';
+               position: absolute;
+               bottom: 0;
+               left: 0;
+               width: 100%;
+               height: 2px;
+               background: var(--primary);
+               border-radius: 2px;
+               box-shadow: var(--glow);
+         }
+
+         .logout-btn {
+               display: flex;
+               align-items: center;
+               gap: 0.5rem;
+               padding: 0.5rem 1rem;
+               background: transparent;
+               color: var(--primary);
+               border: 1px solid var(--primary);
+               border-radius: var(--radius-sm);
+               cursor: pointer;
+               transition: var(--transition);
+               font-family: var(--main-font);
+               font-weight: 600;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+         }
+
+         .logout-btn:hover {
+               background: var(--primary-light);
+               transform: translateY(-2px);
+               box-shadow: var(--glow);
+         }
+
+         .mobile-menu-btn {
+               display: none;
+               background: none;
+               border: none;
+               color: var(--text);
+               font-size: 1.5rem;
+               cursor: pointer;
+               transition: var(--transition);
+         }
+
+         .mobile-menu-btn:hover { color: var(--primary); }
+
+         /* Main Content */
+         .container {
+               max-width: 1200px;
+               margin: 0 auto;
+               padding: 2rem;
+               position: relative;
+         }
+
+         /* Header */
+         .support-header {
+               text-align: center;
+               margin-bottom: 3rem;
+               position: relative;
+               padding-top: 4rem;
+         }
+
+         .support-header h1 {
+               font-size: 3rem;
+               margin-bottom: 1.5rem;
+               background: linear-gradient(90deg, #00ff88, #ff00aa, #00aaff);
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+               line-height: 1.2;
+               font-weight: 800;
+               text-transform: uppercase;
+               letter-spacing: 2px;
+               font-family: var(--pixel-font);
+               background-size: 200% 200%;
+               animation: gradientShift 4s ease infinite;
+               position: relative;
+         }
+
+         .support-header h1::after {
+               content: '';
+               position: absolute;
+               left: 0;
+               right: 0;
+               bottom: -5px;
+               height: 2px;
+               background: linear-gradient(90deg, #00ff88, #ff00aa, #00aaff);
+               border-radius: 2px;
+               animation: gradientShift 4s ease infinite;
+         }
+
+         @keyframes gradientShift {
+               0% { background-position: 0% 50%; }
+               50% { background-position: 100% 50%; }
+               100% { background-position: 0% 50%; }
+         }
+
+         .support-header p {
+               color: var(--text-secondary);
+               font-size: 1.25rem;
+               max-width: 700px;
+               margin: 0 auto;
+               line-height: 1.6;
+               text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+         }
+
+         /* Status Bar */
+         .status-bar {
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               gap: 1.5rem;
+               background: var(--surface);
+               padding: 1rem 2rem;
+               border-radius: var(--radius);
+               margin: 3rem auto;
+               border: 1px solid var(--border);
+               box-shadow: var(--shadow);
+               max-width: 600px;
+         }
+
+         .status-indicator {
+               display: flex;
+               align-items: center;
+               gap: 0.75rem;
+         }
+
+         .status-dot {
+               width: 12px;
+               height: 12px;
+               border-radius: 50%;
+               background: var(--primary);
+               box-shadow: 0 0 10px var(--primary);
+               animation: pulse 2s infinite;
+         }
+
+         @keyframes pulse {
+               0% { transform: scale(1); opacity: 1; }
+               50% { transform: scale(1.2); opacity: 0.8; }
+               100% { transform: scale(1); opacity: 1; }
+         }
+
+         /* Support Options */
+         .support-options {
+               display: grid;
+               grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+               gap: 2rem;
+               margin: 4rem 0;
+         }
+
+         .support-card {
+               background: var(--surface);
+               border-radius: var(--radius);
+               padding: 2.5rem 2rem;
+               text-align: center;
+               transition: var(--transition);
+               position: relative;
+               overflow: hidden;
+               min-height: 380px;
+               display: flex;
+               flex-direction: column;
+               border: 1px solid var(--border);
+               box-shadow: var(--shadow);
+         }
+
+         .support-card:hover {
+               transform: translateY(-10px);
+               box-shadow: var(--shadow), 0 0 20px rgba(0, 255, 136, 0.3);
+               border-color: var(--primary);
+         }
+
+         .support-card::before {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 4px;
+               background: linear-gradient(90deg, var(--primary), var(--accent));
+         }
+
+         .support-icon {
+               font-size: 3rem;
+               color: var(--primary);
+               margin-bottom: 1.5rem;
+               transition: var(--transition);
+               text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+         }
+
+         .support-card:hover .support-icon {
+               transform: scale(1.1);
+               filter: drop-shadow(0 0 15px rgba(0, 255, 136, 0.7));
+         }
+
+         .support-card h3 {
+               font-size: 1.5rem;
+               margin-bottom: 1rem;
+               font-weight: 700;
+               color: var(--primary);
+               text-transform: uppercase;
+               letter-spacing: 1px;
+         }
+
+         .support-card p {
+               color: var(--text-secondary);
+               margin-bottom: 1.5rem;
+               flex-grow: 1;
+               line-height: 1.6;
+         }
+
+         /* CTA Button - Cyberpunk Style */
+         .support-btn {
+               display: inline-flex;
+               align-items: center;
+               justify-content: center;
+               gap: 0.5rem;
+               padding: 1rem 2rem;
+               background: var(--primary);
+               color: var(--background);
+               border-radius: var(--radius-sm);
+               font-weight: 700;
+               cursor: pointer;
+               transition: var(--transition);
+               text-decoration: none;
+               font-family: var(--main-font);
+               position: relative;
+               overflow: hidden;
+               z-index: 1;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+               border: 1px solid rgba(255, 255, 255, 0.2);
+               margin-top: auto;
+         }
+
+         .support-btn:hover {
+               background: var(--primary-dark);
+               transform: translateY(-5px);
+               box-shadow: 0 10px 20px rgba(0, 255, 136, 0.4);
+         }
+
+         .support-btn:disabled {
+               opacity: 0.7;
+               cursor: wait;
+               transform: none;
+         }
+
+         .support-btn::before {
+               content: '';
+               position: absolute;
+               top: -50%;
+               left: -50%;
+               width: 200%;
+               height: 200%;
+               background: linear-gradient(to bottom right, transparent 45%, rgba(255, 255, 255, 0.3) 50%, transparent 55%);
+               transform: rotate(45deg);
+               animation: buttonShine 3s infinite;
+               z-index: -1;
+         }
+
+         @keyframes buttonShine {
+               0% { left: -50%; top: -50%; }
+               100% { left: 150%; top: 150%; }
+         }
+
+         /* FAQ Section */
+         .faq-section {
+               margin: 6rem 0;
+               position: relative;
+         }
+
+         .faq-section h2 {
+               text-align: center;
+               font-size: 2.5rem;
+               margin-bottom: 3rem;
+               background: linear-gradient(90deg, var(--primary), var(--accent));
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+               font-weight: 800;
+               text-transform: uppercase;
+               letter-spacing: 2px;
+               font-family: var(--pixel-font);
+               text-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+               line-height: 1.4;
+         }
+
+         .faq-item {
+               background: var(--surface);
+               border-radius: var(--radius-sm);
+               margin-bottom: 1rem;
+               overflow: hidden;
+               border: 1px solid var(--border);
+               transition: var(--transition);
+               box-shadow: var(--shadow);
+         }
+
+         .faq-item:hover {
+               border-color: var(--primary);
+               box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+         }
+
+         .faq-question {
+               padding: 1.5rem;
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               cursor: pointer;
+               transition: var(--transition);
+               width: 100%;
+               background: none;
+               border: none;
+               color: inherit;
+               font-family: inherit;
+               text-align: left;
+               gap: 1rem;
+         }
+
+         .faq-question:hover { background: var(--surface-light); }
+
+         .faq-question h3 {
+               font-weight: 600;
+               color: var(--text);
+               font-size: 1.1rem;
+         }
+
+         .faq-question i {
+               color: var(--primary);
+               transition: var(--transition);
+         }
+
+         .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+         .faq-answer {
+               padding: 0 1.5rem;
+               max-height: 0;
+               overflow: hidden;
+               transition: var(--transition);
+               color: var(--text-secondary);
+         }
+
+         .faq-item.active .faq-answer {
+               padding: 0 1.5rem 1.5rem;
+               max-height: 500px;
+         }
+
+         .faq-ask-bot {
+               display: inline-flex;
+               align-items: center;
+               gap: 0.4rem;
+               margin-top: 0.8rem;
+               background: none;
+               border: none;
+               color: var(--primary);
+               font-family: var(--main-font);
+               font-weight: 600;
+               cursor: pointer;
+               padding: 0;
+         }
+
+         .faq-ask-bot:hover { text-decoration: underline; }
+
+         /* Contact Form Section */
+         .connect-section {
+               margin: 6rem 0;
+               padding: 3rem;
+               background: var(--surface);
+               border-radius: var(--radius);
+               position: relative;
+               overflow: hidden;
+               border: 1px solid var(--border);
+               box-shadow: var(--shadow);
+         }
+
+         .connect-section::before {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 5px;
+               background: linear-gradient(90deg, var(--primary), var(--accent));
+         }
+
+         .connect-header {
+               text-align: center;
+               margin-bottom: 3rem;
+         }
+
+         .connect-header h2 {
+               font-size: 2.5rem;
+               margin-bottom: 1.5rem;
+               background: linear-gradient(90deg, var(--primary), var(--accent));
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+               font-weight: 800;
+               text-transform: uppercase;
+               letter-spacing: 2px;
+               font-family: var(--pixel-font);
+               text-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+               line-height: 1.4;
+         }
+
+         .connect-header p {
+               color: var(--text-secondary);
+               max-width: 600px;
+               margin: 0 auto;
+               line-height: 1.6;
+         }
+
+         /* Contact Form */
+         .contact-form {
+               max-width: 600px;
+               margin: 0 auto;
+         }
+
+         .form-group { margin-bottom: 1.5rem; }
+
+         .form-group label {
+               display: block;
+               margin-bottom: 0.75rem;
+               color: var(--primary);
+               font-weight: 600;
+         }
+
+         .form-group input,
+         .form-group select,
+         .form-group textarea {
+               width: 100%;
+               padding: 1rem;
+               background: var(--surface-light);
+               border: 1px solid var(--border);
+               border-radius: var(--radius-sm);
+               color: var(--text);
+               font-family: var(--main-font);
+               font-size: 1rem;
+               transition: var(--transition);
+         }
+
+         .form-group input:focus,
+         .form-group select:focus,
+         .form-group textarea:focus {
+               outline: none;
+               border-color: var(--primary);
+               box-shadow: 0 0 0 3px var(--primary-light);
+         }
+
+         .form-group textarea {
+               resize: vertical;
+               min-height: 150px;
+         }
+
+         .char-count {
+               display: block;
+               text-align: right;
+               font-size: 0.8rem;
+               color: var(--text-secondary);
+               margin-top: 0.4rem;
+         }
+
+         /* Spam trap: hidden from people, bots fill it in */
+         .hp-field {
+               position: absolute !important;
+               left: -9999px !important;
+               width: 1px;
+               height: 1px;
+               overflow: hidden;
+         }
+
+         /* Connect With Us Section - Original Styling */
+         .connect-section-original {
+               margin: 6rem 0 3rem;
+               padding: 3rem 2rem;
+               background: var(--surface);
+               border-radius: var(--radius);
+               position: relative;
+               overflow: hidden;
+               border: 1px solid var(--border);
+         }
+
+         .connect-section-original::before {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 5px;
+               background: linear-gradient(90deg, var(--primary), #00cc6a);
+               opacity: 0.7;
+         }
+
+         .connect-header-original {
+               text-align: center;
+               margin-bottom: 3rem;
+         }
+
+         .connect-header-original h2 {
+               font-size: 2rem;
+               margin-bottom: 1rem;
+               color: var(--primary);
+               text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+         }
+
+         .connect-header-original p {
+               color: var(--text-secondary);
+               max-width: 600px;
+               margin: 0 auto;
+         }
+
+         .social-links {
+               display: grid;
+               grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+               gap: 1.5rem;
+               max-width: 800px;
+               margin: 0 auto;
+         }
+
+         .social-link { text-decoration: none; }
+
+         .social-card {
+               background: var(--surface-light);
+               padding: 2rem 1.5rem;
+               border-radius: var(--radius);
+               transition: var(--transition);
+               text-align: center;
+               position: relative;
+               overflow: hidden;
+               min-height: 160px;
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               justify-content: center;
+               border: 1px solid var(--border);
+         }
+
+         .social-card:hover {
+               transform: translateY(-5px);
+               box-shadow: var(--shadow);
+               border-color: var(--primary);
+         }
+
+         .social-icon {
+               font-size: 2.5rem;
+               margin-bottom: 1rem;
+               transition: var(--transition);
+               width: 48px;
+               height: 48px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+         }
+
+         /* Instagram - natural color */
+         .fa-instagram {
+               background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+         }
+
+         /* Facebook - natural color */
+         .fa-facebook-f { color: #1877F2; }
+
+         /* Discord - natural color */
+         .fa-discord { color: #5865F2; }
+
+         /* Twitter/X - natural color */
+         .twitter-x-icon {
+               width: 40px;
+               height: 40px;
+               margin-bottom: 1rem;
+               fill: currentColor;
+               color: var(--text);
+         }
+
+         .social-card:hover .social-icon { transform: scale(1.1); }
+
+         .social-name {
+               font-weight: 500;
+               font-size: 1.1rem;
+               transition: var(--transition);
+               color: var(--primary);
+         }
+
+         /* Custom Alert Modal */
+         .custom-alert {
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background: rgba(0, 0, 0, 0.8);
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               z-index: 2000;
+               opacity: 0;
+               visibility: hidden;
+               transition: var(--transition);
+               backdrop-filter: blur(5px);
+         }
+
+         .custom-alert.active {
+               opacity: 1;
+               visibility: visible;
+         }
+
+         .custom-alert-content {
+               background: var(--surface-light);
+               border-radius: var(--radius);
+               padding: 2.5rem;
+               width: 90%;
+               max-width: 450px;
+               box-shadow: var(--shadow), 0 0 30px rgba(0, 255, 136, 0.3);
+               text-align: center;
+               border: 1px solid var(--primary);
+               transform: scale(0.9);
+               transition: var(--transition);
+               position: relative;
+               overflow: hidden;
+               z-index: 0;
+         }
+
+         .custom-alert-content::before {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 5px;
+               background: linear-gradient(90deg, var(--primary), var(--accent));
+         }
+
+         .custom-alert-content::after {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background: linear-gradient(90deg, transparent 45%, rgba(255, 255, 255, 0.1) 50%, transparent 55%);
+               animation: modalShine 3s infinite;
+               z-index: -1;
+         }
+
+         @keyframes modalShine {
+               0% { transform: translateX(-100%); }
+               100% { transform: translateX(100%); }
+         }
+
+         .custom-alert.active .custom-alert-content { transform: scale(1); }
+
+         .custom-alert-icon {
+               font-size: 3rem;
+               color: var(--primary);
+               margin-bottom: 1.5rem;
+               filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.5));
+         }
+
+         .custom-alert.error .custom-alert-content { border-color: var(--danger); }
+         .custom-alert.error .custom-alert-icon,
+         .custom-alert.error h3 { color: var(--danger); }
+
+         .custom-alert h3 {
+               color: var(--primary);
+               font-size: 1.5rem;
+               margin-bottom: 1rem;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+         }
+
+         .custom-alert p {
+               color: var(--text-secondary);
+               margin-bottom: 2rem;
+               line-height: 1.6;
+         }
+
+         .custom-alert p a { color: var(--primary); }
+
+         .ticket-ref {
+               display: inline-block;
+               font-family: var(--pixel-font);
+               font-size: 0.8rem;
+               color: var(--primary);
+               background: var(--primary-light);
+               border: 1px dashed var(--primary);
+               padding: 0.4rem 0.7rem;
+               border-radius: var(--radius-sm);
+               margin-top: 0.6rem;
+               letter-spacing: 1px;
+         }
+
+         .custom-alert-btn {
+               padding: 0.75rem 2rem;
+               background: var(--primary);
+               color: var(--background);
+               border: none;
+               border-radius: var(--radius-sm);
+               font-weight: 600;
+               cursor: pointer;
+               transition: var(--transition);
+               font-family: var(--main-font);
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+         }
+
+         .custom-alert-btn:hover {
+               background: var(--primary-dark);
+               transform: translateY(-3px);
+               box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+         }
+
+         /* ================= Chatbot ================= */
+         .chatbot-container {
+               position: fixed;
+               bottom: 2rem;
+               right: 2rem;
+               width: 380px;
+               background: var(--surface);
+               border-radius: var(--radius);
+               box-shadow: var(--shadow), 0 0 20px rgba(0, 255, 136, 0.3);
+               z-index: 1000;
+               transform: translateY(20px);
+               opacity: 0;
+               visibility: hidden;
+               transition: all 0.3s ease;
+               border: 1px solid var(--primary);
+               display: flex;
+               flex-direction: column;
+               max-height: calc(100vh - 4rem);
+         }
+
+         .chatbot-container.active {
+               transform: translateY(0);
+               opacity: 1;
+               visibility: visible;
+         }
+
+         .chatbot-header {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               padding: 1rem 1.25rem;
+               background: var(--surface-light);
+               border-top-left-radius: var(--radius);
+               border-top-right-radius: var(--radius);
+               border-bottom: 1px solid var(--border);
+         }
+
+         .chatbot-title {
+               display: flex;
+               align-items: center;
+               gap: 0.75rem;
+               color: var(--primary);
+               font-weight: 600;
+         }
+
+         .chatbot-title i { font-size: 1.5rem; }
+
+         .chatbot-title h3 {
+               font-size: 1rem;
+               line-height: 1.2;
+         }
+
+         .bot-avatar {
+               position: relative;
+               width: 40px;
+               height: 40px;
+               border-radius: 50%;
+               background: var(--primary-light);
+               border: 1px solid var(--primary);
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               flex-shrink: 0;
+         }
+
+         .bot-avatar i { font-size: 1.1rem; }
+
+         .bot-avatar::after {
+               content: '';
+               position: absolute;
+               right: -1px;
+               bottom: -1px;
+               width: 11px;
+               height: 11px;
+               border-radius: 50%;
+               background: var(--primary);
+               border: 2px solid var(--surface-light);
+               box-shadow: 0 0 6px var(--primary);
+         }
+
+         .bot-status {
+               display: block;
+               font-size: 0.75rem;
+               color: var(--text-secondary);
+               font-weight: 400;
+         }
+
+         .chatbot-actions {
+               display: flex;
+               align-items: center;
+               gap: 0.3rem;
+         }
+
+         .close-chatbot,
+         .chat-icon-btn {
+               background: none;
+               border: none;
+               color: var(--text-secondary);
+               font-size: 1.5rem;
+               cursor: pointer;
+               transition: var(--transition);
+               width: 36px;
+               height: 36px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               border-radius: 50%;
+         }
+
+         .chat-icon-btn { font-size: 1rem; }
+
+         .chat-icon-btn:hover {
+               color: var(--primary);
+               background: var(--primary-light);
+         }
+
+         .close-chatbot:hover {
+               color: var(--primary);
+               transform: rotate(90deg);
+         }
+
+         .chatbot-body {
+               padding: 1.25rem;
+               height: 380px;
+               max-height: calc(100vh - 16rem);
+               overflow-y: auto;
+               background: var(--surface);
+               display: flex;
+               flex-direction: column;
+               scroll-behavior: smooth;
+         }
+
+         .chat-row {
+               display: flex;
+               flex-direction: column;
+               margin-bottom: 1rem;
+         }
+
+         .chat-row.user { align-items: flex-end; }
+         .chat-row.bot { align-items: flex-start; }
+
+         .chat-message {
+               max-width: 85%;
+               padding: 0.75rem 1rem;
+               border-radius: var(--radius-sm);
+               line-height: 1.5;
+               transition: var(--transition);
+               opacity: 0;
+               transform: translateY(10px);
+               animation: fadeIn 0.3s forwards;
+               word-wrap: break-word;
+               overflow-wrap: anywhere;
+               font-size: 0.95rem;
+         }
+
+         @keyframes fadeIn {
+               to { opacity: 1; transform: translateY(0); }
+         }
+
+         .bot-message {
+               background: var(--surface-light);
+               align-self: flex-start;
+               border-bottom-left-radius: 0;
+               color: var(--text);
+         }
+
+         .bot-message a { color: var(--primary); }
+
+         .bot-message ol, .bot-message ul { padding-left: 1.2rem; margin: 0.4rem 0; }
+
+         .user-message {
+               background: var(--primary);
+               color: var(--background);
+               margin-left: auto;
+               border-bottom-right-radius: 0;
+         }
+
+         .chat-meta {
+               display: flex;
+               align-items: center;
+               gap: 0.5rem;
+               font-size: 0.7rem;
+               color: var(--text-secondary);
+               margin-top: 0.3rem;
+               opacity: 0.8;
+         }
+
+         .feedback-btn {
+               background: none;
+               border: none;
+               color: var(--text-secondary);
+               cursor: pointer;
+               font-size: 0.75rem;
+               padding: 0.1rem 0.25rem;
+               border-radius: 4px;
+               transition: var(--transition);
+         }
+
+         .feedback-btn:hover { color: var(--primary); }
+         .feedback-btn.chosen { color: var(--primary); }
+         .feedback-btn:disabled { cursor: default; }
+
+         .quick-replies {
+               display: flex;
+               flex-wrap: wrap;
+               gap: 0.45rem;
+               margin: -0.3rem 0 1rem;
+               animation: fadeIn 0.3s forwards;
+               opacity: 0;
+         }
+
+         .quick-reply {
+               background: transparent;
+               border: 1px solid var(--primary);
+               color: var(--primary);
+               border-radius: 50px;
+               padding: 0.35rem 0.8rem;
+               font-size: 0.8rem;
+               font-family: var(--main-font);
+               font-weight: 600;
+               cursor: pointer;
+               transition: var(--transition);
+         }
+
+         .quick-reply:hover {
+               background: var(--primary);
+               color: var(--background);
+         }
+
+         .typing-indicator {
+               display: inline-flex;
+               gap: 4px;
+               padding: 0.9rem 1rem;
+               background: var(--surface-light);
+               border-radius: var(--radius-sm);
+               border-bottom-left-radius: 0;
+               margin-bottom: 1rem;
+               align-self: flex-start;
+         }
+
+         .typing-indicator span {
+               width: 7px;
+               height: 7px;
+               background: var(--primary);
+               border-radius: 50%;
+               animation: typingBounce 1.2s infinite ease-in-out;
+         }
+
+         .typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+         .typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+
+         @keyframes typingBounce {
+               0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+               30% { transform: translateY(-5px); opacity: 1; }
+         }
+
+         .chat-divider {
+               text-align: center;
+               font-size: 0.7rem;
+               color: var(--text-secondary);
+               margin: 0.3rem 0 1rem;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               opacity: 0.7;
+         }
+
+         .chatbot-input {
+               display: flex;
+               padding: 1rem 1rem 0.5rem;
+               background: var(--surface-light);
+               border-top: 1px solid var(--border);
+         }
+
+         .chatbot-input input {
+               flex: 1;
+               padding: 0.75rem 1rem;
+               background: var(--surface);
+               color: var(--text);
+               border: 1px solid var(--border);
+               border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+               transition: var(--transition);
+               font-family: var(--main-font);
+               font-size: 0.95rem;
+               min-width: 0;
+         }
+
+         .chatbot-input input:focus {
+               outline: none;
+               border-color: var(--primary);
+               box-shadow: 0 0 0 2px var(--primary-light);
+         }
+
+         .chatbot-input button {
+               padding: 0 1.5rem;
+               background: var(--primary);
+               color: var(--background);
+               border: none;
+               border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+               cursor: pointer;
+               transition: var(--transition);
+               font-size: 1.2rem;
+         }
+
+         .chatbot-input button:hover { background: var(--primary-dark); }
+         .chatbot-input button:disabled { opacity: 0.6; cursor: default; }
+
+         .chatbot-footer {
+               background: var(--surface-light);
+               color: var(--text-secondary);
+               font-size: 0.7rem;
+               text-align: center;
+               padding: 0 1rem 0.7rem;
+               border-bottom-left-radius: var(--radius);
+               border-bottom-right-radius: var(--radius);
+         }
+
+         .chatbot-toggle {
+               position: fixed;
+               bottom: 2rem;
+               right: 2rem;
+               width: 60px;
+               height: 60px;
+               background: var(--primary);
+               color: var(--background);
+               border-radius: 50%;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               font-size: 1.5rem;
+               cursor: pointer;
+               box-shadow: var(--shadow), 0 0 20px rgba(0, 255, 136, 0.5);
+               z-index: 999;
+               transition: var(--transition);
+               border: none;
+         }
+
+         .chatbot-toggle:hover {
+               transform: scale(1.1);
+               box-shadow: 0 8px 25px rgba(0, 255, 136, 0.6);
+         }
+
+         .chatbot-toggle::before {
+               content: '';
+               position: absolute;
+               inset: -6px;
+               border-radius: 50%;
+               border: 2px solid var(--primary);
+               opacity: 0;
+               animation: ring 2.4s infinite;
+         }
+
+         @keyframes ring {
+               0% { transform: scale(0.85); opacity: 0.7; }
+               100% { transform: scale(1.35); opacity: 0; }
+         }
+
+         .unread-badge {
+               position: absolute;
+               top: -4px;
+               right: -4px;
+               min-width: 22px;
+               height: 22px;
+               padding: 0 6px;
+               border-radius: 11px;
+               background: var(--accent);
+               color: #fff;
+               font-size: 0.75rem;
+               font-weight: 700;
+               display: none;
+               align-items: center;
+               justify-content: center;
+               box-shadow: 0 0 10px rgba(255, 0, 170, 0.6);
+         }
+
+         .unread-badge.show { display: flex; }
+
+         .sr-only {
+               position: absolute;
+               width: 1px;
+               height: 1px;
+               padding: 0;
+               margin: -1px;
+               overflow: hidden;
+               clip: rect(0, 0, 0, 0);
+               border: 0;
+         }
+
+         /* Logout Confirmation Modal */
+         .logout-modal {
+               position: fixed;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background: rgba(0, 0, 0, 0.8);
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               z-index: 2000;
+               opacity: 0;
+               visibility: hidden;
+               transition: var(--transition);
+               backdrop-filter: blur(5px);
+         }
+
+         .logout-modal.active {
+               opacity: 1;
+               visibility: visible;
+         }
+
+         .logout-modal-content {
+               background: var(--surface-light);
+               border-radius: var(--radius);
+               padding: 2.5rem;
+               width: 90%;
+               max-width: 450px;
+               box-shadow: var(--shadow), 0 0 30px rgba(0, 255, 136, 0.3);
+               text-align: center;
+               border: 1px solid var(--primary);
+               transform: scale(0.9);
+               transition: var(--transition);
+               position: relative;
+               overflow: hidden;
+               z-index: 0;
+         }
+
+         .logout-modal-content::before {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 5px;
+               background: linear-gradient(90deg, var(--primary), var(--accent));
+         }
+
+         .logout-modal-content::after {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 0;
+               width: 100%;
+               height: 100%;
+               background: linear-gradient(90deg, transparent 45%, rgba(255, 255, 255, 0.1) 50%, transparent 55%);
+               animation: modalShine 3s infinite;
+               z-index: -1;
+         }
+
+         .logout-modal.active .logout-modal-content { transform: scale(1); }
+
+         .logout-modal-content h3 {
+               margin-bottom: 1.5rem;
+               color: var(--primary);
+               font-size: 1.5rem;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+         }
+
+         .logout-modal-content p {
+               color: var(--text-secondary);
+               margin-bottom: 2rem;
+               line-height: 1.6;
+         }
+
+         .logout-modal-buttons {
+               display: flex;
+               justify-content: center;
+               gap: 1.5rem;
+               margin-top: 1.5rem;
+         }
+
+         .logout-modal-btn {
+               padding: 0.75rem 2rem;
+               border-radius: var(--radius-sm);
+               font-weight: 600;
+               cursor: pointer;
+               transition: var(--transition);
+               border: none;
+               font-family: var(--main-font);
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               flex: 1;
+               max-width: 150px;
+         }
+
+         .logout-modal-btn.confirm {
+               background: var(--primary);
+               color: var(--background);
+               box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+         }
+
+         .logout-modal-btn.cancel {
+               background: transparent;
+               color: var(--text);
+               border: 1px solid var(--primary);
+         }
+
+         .logout-modal-btn.confirm:hover {
+               background: var(--primary-dark);
+               transform: translateY(-3px);
+               box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+         }
+
+         .logout-modal-btn.cancel:hover {
+               background: var(--primary-light);
+               transform: translateY(-3px);
+               box-shadow: 0 5px 15px rgba(0, 255, 136, 0.2);
+         }
+
+         /* Responsive Design */
+         @media (max-width: 1024px) {
+               .support-header h1 { font-size: 2.5rem; }
+         }
+
+         @media (max-width: 768px) {
+               .support-header h1 { font-size: 2rem; }
+               .support-header p { font-size: 1.1rem; }
+
+               .nav-links {
+                   display: flex;
+                   visibility: hidden;
+                   position: fixed;
+                   top: 80px;
+                   right: 0;
+                   width: 300px;
+                   max-width: 85vw;
+                   height: calc(100vh - 80px);
+                   background: var(--surface-light);
+                   flex-direction: column;
+                   align-items: flex-start;
+                   padding: 2rem;
+                   transform: translateX(100%);
+                   transition: var(--transition);
+                   border-left: 1px solid var(--primary);
+                   box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+               }
+
+               .nav-links.active {
+                   transform: translateX(0);
+                   visibility: visible;
+               }
+
+               .nav-link {
+                   width: 100%;
+                   padding: 1rem 0;
+                   border-bottom: 1px solid var(--border);
+               }
+
+               .mobile-menu-btn { display: block; }
+
+               .connect-section { padding: 2rem; }
+
+               .chatbot-container {
+                   width: 92%;
+                   right: 4%;
+                   bottom: 1rem;
+               }
+
+               .chatbot-toggle { right: 1.2rem; bottom: 1.2rem; }
+         }
+
+         @media (max-width: 480px) {
+               .support-header h1 { font-size: 1.8rem; }
+               .support-options { grid-template-columns: 1fr; }
+               .support-card { min-height: auto; }
+
+               .status-bar {
+                   flex-direction: column;
+                   gap: 1rem;
+                   padding: 1rem;
+               }
+
+               .connect-section { padding: 1.5rem; }
+               .social-links { grid-template-columns: 1fr; }
+
+               .logout-modal-buttons {
+                   flex-direction: column;
+                   gap: 1rem;
+               }
+
+               .logout-modal-btn { max-width: 100%; }
+
+               .chatbot-container {
+                   width: 100%;
+                   right: 0;
+                   bottom: 0;
+                   border-radius: var(--radius) var(--radius) 0 0;
+                   max-height: 100vh;
+               }
+
+               .chatbot-body { height: calc(100vh - 13rem); max-height: none; }
+               .chatbot-footer { border-radius: 0; }
+         }
+
+         @media (prefers-reduced-motion: reduce) {
+               *, *::before, *::after {
+                   animation-duration: 0.01ms !important;
+                   animation-iteration-count: 1 !important;
+                   transition-duration: 0.01ms !important;
+                   scroll-behavior: auto !important;
+               }
+         }
+    </style>
+</head>
+<body>
+    <!-- Cyberpunk Page Transition -->
+    <div class="page-transition" id="page-transition" aria-hidden="true">
+          <div class="transition-bg-effect"></div>
+          <div class="transition-grid"></div>
+          <div class="transition-content">
+               <div class="transition-icons">
+                   <i class="fas fa-gamepad transition-icon"></i>
+                   <i class="fas fa-headset transition-icon"></i>
+                   <i class="fas fa-robot transition-icon"></i>
+                   <i class="fas fa-comments transition-icon"></i>
+               </div>
+               <div class="transition-text">Loading GameMarket</div>
+          </div>
+    </div>
+
+    <!-- Floating Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Digital Noise Effect -->
+    <div class="noise"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="nav-container">
+             <a href="index.html" class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>GAMEMARKET</span>
+             </a>
+
+             <div class="nav-links" id="nav-links">
+                    <a href="index.html" class="nav-link">
+                           <i class="fas fa-home"></i>
+                           <span>Home</span>
+                    </a>
+                    <a href="buy-sell.html" class="nav-link">
+                           <i class="fas fa-exchange-alt"></i>
+                           <span>Buy/Sell</span>
+                    </a>
+                    <a href="wallet.html" class="nav-link">
+                           <i class="fas fa-wallet"></i>
+                           <span>Wallet</span>
+                    </a>
+                    <a href="contact.html" class="nav-link active" aria-current="page">
+                           <i class="fas fa-headset"></i>
+                           <span>Support</span>
+                    </a>
+                    <button class="logout-btn" id="logout-btn">
+                           <i class="fas fa-sign-out-alt"></i>
+                           <span>Logout</span>
+                    </button>
+             </div>
+
+             <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fas fa-bars"></i>
+             </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Header -->
+        <header class="support-header">
+            <h1>24/7 GAMEMARKET SUPPORT</h1>
+            <p>Instant help whenever you need it. Our automated systems and support team are always available to assist you with any issues or questions.</p>
+
+            <div class="status-bar">
+                <div class="status-indicator">
+                     <div class="status-dot"></div>
+                     <span>All Systems Operational</span>
+                </div>
+                <div class="status-indicator">
+                     <i class="fas fa-headset"></i>
+                     <span>Support Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Support Options -->
+        <div class="support-options">
+            <div class="support-card">
+                <div class="support-icon">
+                     <i class="fas fa-robot"></i>
+                </div>
+                <h3>Instant Help Bot</h3>
+                <p>Get immediate answers to common questions about your account, transactions, and more with our AI-powered assistant available 24/7.</p>
+                <button class="support-btn" id="open-chatbot">
+                     <i class="fas fa-comment-dots"></i> Chat Now
+                </button>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">
+                     <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Support</h3>
+                <p>Contact our dedicated support team directly for personalized assistance. Average response time under 24 hours.</p>
+                <button class="support-btn" onclick="location.href='mailto:support@gamemarket.com?subject=Support Request'">
+                     <i class="fas fa-paper-plane"></i> Send Email
+                </button>
+            </div>
+
+            <div class="support-card">
+                 <div class="support-icon">
+                     <i class="fas fa-book"></i>
+                 </div>
+                 <h3>Help Center</h3>
+                 <p>Browse our comprehensive knowledge base with detailed guides and troubleshooting articles.</p>
+                 <button class="support-btn" onclick="window.open('help-center.html', '_blank')">
+                     <i class="fas fa-search"></i> Browse Articles
+                 </button>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>FREQUENTLY ASKED QUESTIONS</h2>
+
+            <div class="faq-item">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>Is it safe to buy/sell accounts?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Yes! We use a secure escrow system where payment is held until the buyer confirms they've successfully received the account. All transactions are protected by our GameMarket Guarantee.</p>
+                     <button class="faq-ask-bot" data-ask="How does escrow work?"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>Why is my transaction pending?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Most transactions complete within 1-2 hours. If pending longer than 24 hours, it may be undergoing additional verification for security purposes.</p>
+                     <button class="faq-ask-bot" data-ask="My transaction is pending"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>Is my payment information secure?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Absolutely. We use bank-level 256-bit encryption and never store your full payment details. All transactions are processed through PCI-compliant payment gateways.</p>
+                     <button class="faq-ask-bot" data-ask="Is my payment info secure?"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section class="connect-section">
+              <div class="connect-header">
+                  <h2>DIRECT CONTACT</h2>
+                  <p>Send us a message and we'll get back to you within 24 hours</p>
+              </div>
+
+              <form id="contact-form" class="contact-form" novalidate>
+                  <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" maxlength="100" autocomplete="name" required>
+                  </div>
+                  <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required>
+                  </div>
+                  <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a topic</option>
+                            <option value="account">Account Issues</option>
+                            <option value="transaction">Transaction Help</option>
+                            <option value="security">Security Concerns</option>
+                            <option value="other">Other Questions</option>
+                        </select>
+                  </div>
+                  <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" maxlength="5000" required></textarea>
+                        <span class="char-count" id="char-count">0 / 5000</span>
+                  </div>
+                  <div class="hp-field" aria-hidden="true">
+                        <label for="website">Leave this empty</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                  </div>
+                  <button type="submit" class="support-btn" id="contact-submit">
+                        <i class="fas fa-paper-plane"></i> <span>Send Message</span>
+                  </button>
+              </form>
+        </section>
+
+        <!-- Connect With Us Section - Original Styling -->
+        <section class="connect-section-original">
+             <div class="connect-header-original">
+                 <h2 style="color: var(--primary); text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);">Connect With Us</h2>
+                 <p>Follow us on social media for updates and announcements</p>
+             </div>
+
+             <div class="social-links">
+                 <a href="https://instagram.com/gamemarket" target="_blank" rel="noopener" class="social-link">
+                        <div class="social-card">
+                            <i class="fab fa-instagram social-icon"></i>
+                            <h4 class="social-name">Instagram</h4>
+                        </div>
+                 </a>
+
+                 <a href="https://facebook.com/gamemarket" target="_blank" rel="noopener" class="social-link">
+                        <div class="social-card">
+                            <i class="fab fa-facebook-f social-icon"></i>
+                            <h4 class="social-name">Facebook</h4>
+                        </div>
+                 </a>
+
+                 <a href="https://x.com/gamemarket" target="_blank" rel="noopener" class="social-link">
+                        <div class="social-card">
+                            <svg class="twitter-x-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            <h4 class="social-name">Twitter/X</h4>
+                        </div>
+                 </a>
+
+                 <a href="https://discord.gg/gamemarket" target="_blank" rel="noopener" class="social-link">
+                        <div class="social-card">
+                            <i class="fab fa-discord social-icon"></i>
+                            <h4 class="social-name">Discord</h4>
+                        </div>
+                 </a>
+             </div>
+        </section>
+    </main>
+
+    <!-- Chatbot Toggle -->
+    <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Open support chat" aria-controls="chatbot-container" aria-expanded="false">
+        <i class="fas fa-comment-dots"></i>
+        <span class="unread-badge" id="unread-badge" aria-hidden="true"></span>
+    </button>
+
+    <!-- Chatbot Container -->
+    <section class="chatbot-container" id="chatbot-container" role="dialog" aria-label="GameMarket Support Bot">
+        <div class="chatbot-header">
+             <div class="chatbot-title">
+                 <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                 <div>
+                      <h3>GameMarket Support Bot</h3>
+                      <span class="bot-status" id="bot-status">Online &middot; replies instantly</span>
+                 </div>
+             </div>
+             <div class="chatbot-actions">
+                 <button class="chat-icon-btn" id="restart-chat" title="Start a new chat" aria-label="Start a new chat">
+                     <i class="fas fa-rotate-right"></i>
+                 </button>
+                 <button class="close-chatbot" id="close-chatbot" aria-label="Close chat">
+                     <i class="fas fa-times"></i>
+                 </button>
+             </div>
+        </div>
+        <div class="chatbot-body" id="chatbot-body" aria-live="polite" aria-relevant="additions"></div>
+        <form class="chatbot-input" id="chat-form" autocomplete="off">
+             <label for="user-input" class="sr-only">Type your question</label>
+             <input type="text" id="user-input" placeholder="Type your question..." maxlength="500">
+             <button id="send-message" type="submit" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+        </form>
+        <div class="chatbot-footer">Chats are saved to help our support team assist you.</div>
+    </section>
+
+    <!-- Custom Alert Modal -->
+    <div class="custom-alert" id="custom-alert" role="alertdialog" aria-modal="true" aria-labelledby="alert-title">
+        <div class="custom-alert-content">
+             <div class="custom-alert-icon">
+                 <i class="fas fa-check-circle" id="alert-icon"></i>
+             </div>
+             <h3 id="alert-title">Thank You!</h3>
+             <p id="alert-text">Your message has been sent successfully. We'll respond within 24 hours.</p>
+             <button class="custom-alert-btn" id="alert-ok-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="logout-modal" id="logout-modal" role="alertdialog" aria-modal="true" aria-labelledby="logout-title">
+        <div class="logout-modal-content">
+               <h3 id="logout-title">CONFIRM LOGOUT</h3>
+               <p>You'll need to sign in again to access your account. Any unsaved changes will be lost.</p>
+               <div class="logout-modal-buttons">
+                   <button class="logout-modal-btn confirm" id="confirm-logout">Yes, Logout</button>
+                   <button class="logout-modal-btn cancel" id="cancel-logout">Cancel</button>
+               </div>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================
+           Backend config (Supabase). The publishable key is safe to ship
+           in the browser: row level security only lets visitors INSERT
+           into the support tables; nobody can read them via the API.
+           ============================================================ */
+        const SUPABASE_URL = 'https://bbfjacbexevmnirzauhj.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_vYJ6svKO0PUjN5EWc_itfg_CXXXda1g';
+        const SUPPORT_EMAIL = 'support@gamemarket.com';
+
+        async function dbInsert(table, row) {
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': SUPABASE_KEY,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify(row)
+                });
+                if (!res.ok) throw new Error(`Supabase insert into ${table} failed: ${res.status} ${await res.text()}`);
+                return true;
+            } catch (err) {
+                console.warn(err);
+                if (window.Sentry) Sentry.captureException(err, { tags: { feature: 'supabase', table } });
+                return false;
+            }
+        }
+
+        function makeRef() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            const bytes = crypto.getRandomValues(new Uint8Array(6));
+            return 'GM-' + Array.from(bytes, b => chars[b % chars.length]).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        const isEmail = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s) && s.length <= 254;
+
+        // Create animated particles
+        function createParticles() {
+               const container = document.getElementById('particles');
+               const particleCount = window.innerWidth < 768 ? 15 : 30;
+
+               for (let i = 0; i < particleCount; i++) {
+                   const particle = document.createElement('div');
+                   particle.classList.add('particle');
+
+                   // Random size between 2px and 6px
+                   const size = Math.random() * 4 + 2;
+                   particle.style.width = `${size}px`;
+                   particle.style.height = `${size}px`;
+
+                   // Random position
+                   particle.style.left = `${Math.random() * 100}%`;
+                   particle.style.bottom = `-${size}px`;
+
+                   // Random animation duration between 10s and 20s
+                   const duration = Math.random() * 10 + 10;
+                   particle.style.animationDuration = `${duration}s`;
+
+                   // Random delay
+                   particle.style.animationDelay = `${Math.random() * 10}s`;
+                   container.appendChild(particle);
+               }
+        }
+
+        // Enhanced Cyberpunk Transition
+        function animatePageTransition(href) {
+             const transition = document.getElementById('page-transition');
+             const icons = document.querySelectorAll('.transition-icon');
+             const text = document.querySelector('.transition-text');
+
+             // Show transition
+             transition.style.transform = 'translateY(0)';
+             transition.style.transition = 'transform 0.6s cubic-bezier(0.65, 0, 0.35, 1)';
+
+             // Animate icons and text
+             setTimeout(() => {
+                   icons.forEach((icon, index) => {
+                         setTimeout(() => {
+                              icon.style.opacity = '1';
+                              icon.style.transform = 'translateY(0)';
+                              icon.style.transition = 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                         }, index * 150);
+                   });
+
+                   setTimeout(() => {
+                         text.style.opacity = '1';
+                         text.style.transform = 'translateY(0)';
+                         text.style.transition = 'all 0.5s ease';
+                   }, 600);
+             }, 50);
+
+             // Navigate after animation completes
+             setTimeout(() => {
+                   window.location.href = href;
+             }, 1200);
+        }
+
+        // When page loads, animate the transition out
+        window.addEventListener('load', () => {
+             const transition = document.getElementById('page-transition');
+             const icons = document.querySelectorAll('.transition-icon');
+             const text = document.querySelector('.transition-text');
+
+             // Initial state
+             transition.style.transform = 'translateY(0)';
+
+             // Animate out
+             setTimeout(() => {
+                   icons.forEach(icon => {
+                         icon.style.opacity = '0';
+                         icon.style.transform = 'translateY(20px)';
+                   });
+                   text.style.opacity = '0';
+                   text.style.transform = 'translateY(20px)';
+
+                   setTimeout(() => {
+                         transition.style.transform = 'translateY(-100%)';
+                         transition.style.transition = 'transform 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s';
+                   }, 300);
+             }, 300);
+        });
+
+        // Restored from the back/forward cache: make sure the overlay is not left covering the page
+        window.addEventListener('pageshow', (e) => {
+             if (e.persisted) {
+                   const transition = document.getElementById('page-transition');
+                   transition.style.transition = 'none';
+                   transition.style.transform = 'translateY(-100%)';
+             }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+             createParticles();
+
+             // Handle navigation links
+             document.querySelectorAll('.nav-link:not(.active), .navbar .logo').forEach(link => {
+                   link.addEventListener('click', function(e) {
+                         if (this.href && this.href.includes('.html') && !e.ctrlKey && !e.metaKey) {
+                              e.preventDefault();
+                              animatePageTransition(this.href);
+                         }
+                   });
+             });
+
+             // Logout functionality
+             document.getElementById('logout-btn').addEventListener('click', (e) => {
+                   e.preventDefault();
+                   document.getElementById('logout-modal').classList.add('active');
+                   document.getElementById('cancel-logout').focus();
+             });
+
+             document.getElementById('confirm-logout').addEventListener('click', () => {
+                   document.getElementById('logout-modal').classList.remove('active');
+                   animatePageTransition('login.html');
+             });
+
+             document.getElementById('cancel-logout').addEventListener('click', () => {
+                   document.getElementById('logout-modal').classList.remove('active');
+             });
+
+             document.getElementById('logout-modal').addEventListener('click', function(e) {
+                   if (e.target === this) this.classList.remove('active');
+             });
+
+             /* ===================================================
+                SUPPORT BOT
+                =================================================== */
+             const chatbotToggle = document.getElementById('chatbot-toggle');
+             const chatbotContainer = document.getElementById('chatbot-container');
+             const closeChatbotBtn = document.getElementById('close-chatbot');
+             const openChatbotBtn = document.getElementById('open-chatbot');
+             const restartBtn = document.getElementById('restart-chat');
+             const chatbotBody = document.getElementById('chatbot-body');
+             const chatForm = document.getElementById('chat-form');
+             const userInput = document.getElementById('user-input');
+             const sendMessageBtn = document.getElementById('send-message');
+             const unreadBadge = document.getElementById('unread-badge');
+             const botStatus = document.getElementById('bot-status');
+
+             const STORE_KEY = 'gm_chat_history_v2';
+             const SESSION_KEY = 'gm_chat_session';
+             const MAX_STORED = 60;
+             const MAX_LOGGED = 150;
+
+             const newSessionId = () => (crypto.randomUUID ? crypto.randomUUID() : makeRef() + Date.now());
+             let sessionId = localStorage.getItem(SESSION_KEY) || newSessionId();
+             localStorage.setItem(SESSION_KEY, sessionId);
+
+             let history = [];
+             try { history = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { history = []; }
+
+             const state = {
+                   flow: null,              // null | 'ask_email' | 'ask_summary'
+                   ticket: {},
+                   lastTopic: null,         // last answered intent, used as ticket category
+                   misses: 0,               // unanswered questions in a row
+                   busy: false,
+                   unread: 0,
+                   logged: Number(sessionStorage.getItem('gm_chat_logged') || 0)
+             };
+
+             const GAMES = {
+                   valorant: { name: 'Valorant', words: ['valorant', 'valo', 'val'] },
+                   lol: { name: 'League of Legends', words: ['league of legends', 'league', 'lol'] },
+                   fortnite: { name: 'Fortnite', words: ['fortnite', 'fn', 'fort'] },
+                   csgo: { name: 'CS:GO', words: ['csgo', 'cs:go', 'cs go', 'cs2', 'counter strike', 'counter-strike', 'counterstrike'] },
+                   overwatch: { name: 'Overwatch', words: ['overwatch', 'ow2', 'ow'] }
+             };
+
+             const MAIN_CHIPS = ['Transaction status', 'Reset password', 'Is it safe?', 'Sell my account', 'Talk to a human'];
+
+             /* Knowledge base. Each intent has trigger keywords/phrases, an answer and follow-up chips.
+                Answers stick to what GameMarket actually promises on this page. */
+             const INTENTS = [
+                   {
+                        id: 'greeting',
+                        keys: ['hi', 'hello', 'hey', 'yo', 'sup', 'hola', 'good morning', 'good evening', 'good afternoon', 'whats up'],
+                        answer: () => `Hey there! 👋 What can I help you with today?`,
+                        chips: MAIN_CHIPS
+                   },
+                   {
+                        id: 'thanks',
+                        keys: ['thanks', 'thank you', 'thx', 'ty', 'appreciate', 'cheers', 'great', 'awesome', 'perfect'],
+                        answer: () => `You're welcome! 🎮 Anything else I can help with?`,
+                        chips: ['No, that\'s all', 'Talk to a human']
+                   },
+                   {
+                        id: 'bye',
+                        keys: ['bye', 'goodbye', 'see you', 'cya', 'thats all', 'that is all', 'no thats all', 'nothing else'],
+                        answer: () => `Happy gaming! If anything comes up, I'm here 24/7. 👾`,
+                        chips: []
+                   },
+                   {
+                        id: 'password',
+                        category: 'account',
+                        keys: ['password', 'forgot', 'reset', 'cant log in', 'cant login', 'can not log in', 'locked out', 'login problem', 'sign in', 'log in'],
+                        answer: () => `To reset your password:<br><br>
+                              1. Go to the <a href="login.html">login page</a><br>
+                              2. Click "Forgot Password"<br>
+                              3. Enter your email<br>
+                              4. Check your inbox for the reset link<br><br>
+                              No email after a few minutes? Check your spam folder, and make sure you used the email you registered with.`,
+                        chips: ['Still can\'t log in', 'My account was hacked', 'Talk to a human']
+                   },
+                   {
+                        id: 'transaction',
+                        category: 'transaction',
+                        keys: ['transaction', 'pending', 'order', 'status', 'stuck', 'processing', 'delivery', 'not received', 'havent received', 'where is my', 'waiting'],
+                        answer: () => `Transaction status help:<br><br>
+                              • Digital items: Usually instant<br>
+                              • Trades: 1-2 hours typically<br>
+                              • Payments: Up to 24 hours for verification<br><br>
+                              If it has been pending <strong>longer than 24 hours</strong>, it may be under extra security verification. Your money stays protected in escrow the whole time.`,
+                        chips: ['It\'s been over 24 hours', 'How does escrow work?', 'Talk to a human']
+                   },
+                   {
+                        id: 'over24',
+                        category: 'transaction',
+                        keys: ['over 24 hours', 'more than 24', 'longer than 24', 'still pending', 'days', 'been a day', 'too long'],
+                        answer: () => `Sorry about the wait. A transaction pending for more than 24 hours needs a person to look at it. I can open a ticket for our support team right now, it only takes a moment.`,
+                        chips: ['Open a ticket', 'Not now']
+                   },
+                   {
+                        id: 'escrow',
+                        category: 'transaction',
+                        keys: ['safe', 'escrow', 'scam', 'legit', 'trust', 'guarantee', 'protected', 'protection', 'secure to buy', 'is it safe'],
+                        answer: () => `Yes, it's safe. Here's how escrow protects you:<br><br>
+                              1. The buyer pays and the money is <strong>held by GameMarket</strong>, not the seller<br>
+                              2. The seller delivers the account<br>
+                              3. The buyer checks it matches the listing and confirms<br>
+                              4. Only then is the seller paid<br><br>
+                              Every transaction is covered by the GameMarket Guarantee. Tip: <strong>never pay or chat outside GameMarket</strong>, or escrow can't protect you.`,
+                        chips: ['How do I buy?', 'Sell my account', 'Refunds']
+                   },
+                   {
+                        id: 'payment_security',
+                        category: 'payment',
+                        keys: ['payment info', 'card details', 'encryption', 'encrypted', 'pci', 'store my card', 'payment secure', 'payment information', 'credit card safe'],
+                        answer: () => `Absolutely. We use bank-level 256-bit encryption and never store your full payment details. All transactions are processed through PCI-compliant payment gateways.`,
+                        chips: ['Payment failed', 'Transaction status']
+                   },
+                   {
+                        id: 'payment_problem',
+                        category: 'payment',
+                        keys: ['payment failed', 'declined', 'charged twice', 'double charged', 'payment problem', 'payment issue', 'cant pay', 'card not working', 'payment error', 'charged'],
+                        answer: () => `Let's sort out that payment:<br><br>
+                              • <strong>Declined:</strong> double-check the card details and billing address, then try again. Some banks block gaming purchases, so a quick call to your bank often fixes it.<br>
+                              • <strong>Charged but no order:</strong> this is usually a temporary hold that your bank releases automatically.<br>
+                              • <strong>Charged twice:</strong> don't retry again. Open a ticket and we'll check it.`,
+                        chips: ['Open a ticket', 'Is my payment info secure?']
+                   },
+                   {
+                        id: 'refund',
+                        category: 'transaction',
+                        keys: ['refund', 'money back', 'dispute', 'not as described', 'wrong account', 'cancel order', 'cancel', 'chargeback', 'scammed', 'doesnt work', 'didnt get'],
+                        answer: () => `Because payments are held in escrow, the seller isn't paid until you confirm. If the account isn't as described:<br><br>
+                              1. <strong>Don't confirm delivery</strong><br>
+                              2. Note what's wrong (screenshots help)<br>
+                              3. Open a ticket so our team can review the order and the refund<br><br>
+                              Please avoid bank chargebacks while a ticket is open; it slows things down.`,
+                        chips: ['Open a ticket', 'How does escrow work?']
+                   },
+                   {
+                        id: 'selling',
+                        category: 'selling',
+                        keys: ['sell', 'selling', 'list my', 'listing', 'seller', 'make money', 'post my account', 'list an account'],
+                        answer: () => `Selling on GameMarket:<br><br>
+                              1. Go to <a href="buy-sell.html?mode=sell">Buy/Sell</a> and choose <strong>Sell</strong><br>
+                              2. Pick the game and describe the account (rank, skins, region)<br>
+                              3. Our team manually verifies it before it goes live<br>
+                              4. When a buyer purchases, deliver the login details through GameMarket<br>
+                              5. You're paid to your <a href="wallet.html">Wallet</a> once the buyer confirms<br><br>
+                              Any fees are shown before you publish your listing.`,
+                        chips: ['Withdraw earnings', 'Account verification', 'Supported games']
+                   },
+                   {
+                        id: 'buying',
+                        category: 'buying',
+                        keys: ['buy', 'buying', 'purchase', 'how to buy', 'get an account', 'looking for an account', 'want an account', 'shop'],
+                        answer: () => `Buying an account:<br><br>
+                              1. Browse <a href="buy-sell.html">Buy/Sell</a> and filter by game<br>
+                              2. Check the listing details and pay; your money goes into escrow<br>
+                              3. Receive the account and check it matches<br>
+                              4. Change the password and email right away, then confirm delivery<br><br>
+                              Any fees are shown clearly before you pay.`,
+                        chips: ['Is it safe?', 'Supported games', 'Refunds']
+                   },
+                   {
+                        id: 'hacked',
+                        category: 'security',
+                        keys: ['hacked', 'stolen', 'compromised', 'someone logged', 'recovered', 'pulled back', 'took back', 'unauthorized', '2fa', 'two factor', 'security', 'suspicious'],
+                        answer: () => `🔒 Let's secure your account right now:<br><br>
+                              1. Change your GameMarket password immediately<br>
+                              2. Change the password on your email account too<br>
+                              3. Turn on two-factor authentication where possible<br>
+                              4. Don't confirm any pending deliveries<br><br>
+                              If you bought an account and the original owner took it back, open a ticket <strong>before</strong> confirming: escrow keeps your payment safe while we investigate.`,
+                        chips: ['Open a ticket', 'Reset password']
+                   },
+                   {
+                        id: 'wallet',
+                        category: 'payment',
+                        keys: ['wallet', 'withdraw', 'withdrawal', 'balance', 'payout', 'cash out', 'cashout', 'get paid', 'earnings', 'deposit'],
+                        answer: () => `Your <a href="wallet.html">Wallet</a> shows your balance and sale earnings.<br><br>
+                              • Sale earnings appear once the buyer confirms delivery<br>
+                              • Withdrawals can take up to 24 hours while they're verified for security<br><br>
+                              Missing money? Tell me and I'll open a ticket.`,
+                        chips: ['Missing money', 'Transaction status']
+                   },
+                   {
+                        id: 'verification',
+                        category: 'account',
+                        keys: ['verify', 'verified', 'verification', 'kyc', 'identity', 'id check', 'approve my listing', 'listing approval', 'account verification'],
+                        answer: () => `Every account listed on GameMarket is <strong>manually verified by our team</strong> before it goes live. If your listing is still under review, it's normally just in the queue. Some transactions also get extra security checks, which can add up to 24 hours.`,
+                        chips: ['Sell my account', 'Transaction status']
+                   },
+                   {
+                        id: 'fees',
+                        category: 'other',
+                        keys: ['fee', 'fees', 'commission', 'cost', 'charge', 'how much', 'price', 'pricing'],
+                        answer: () => `Listing prices are set by sellers. Any GameMarket fees are shown clearly <strong>before</strong> you confirm a purchase or publish a listing, so there are no surprises at checkout.`,
+                        chips: ['How do I buy?', 'Sell my account']
+                   },
+                   {
+                        id: 'games',
+                        category: 'other',
+                        keys: ['games', 'which games', 'supported games', 'what games', 'game list'],
+                        answer: () => `We trade accounts for:<br><br>
+                              ${Object.entries(GAMES).map(([k, g]) => `• <a href="buy-sell.html?game=${k}">${g.name}</a>`).join('<br>')}<br><br>
+                              Tap a game to browse its listings.`,
+                        chips: Object.values(GAMES).map(g => g.name)
+                   },
+                   {
+                        id: 'hours',
+                        category: 'other',
+                        keys: ['hours', 'open', 'available', 'when can', '24/7', 'response time', 'how long to reply', 'how fast'],
+                        answer: () => `I'm here 24/7 for instant answers. Our human support team replies to email and tickets in <strong>under 24 hours</strong> on average.`,
+                        chips: ['Talk to a human', 'Email support']
+                   },
+                   {
+                        id: 'email',
+                        category: 'other',
+                        keys: ['email', 'mail', 'contact', 'email support', 'reach you'],
+                        answer: () => `You can email us at <a href="mailto:${SUPPORT_EMAIL}?subject=Support%20Request"><strong>${SUPPORT_EMAIL}</strong></a>. Average response time is under 24 hours.<br><br>Or I can open a ticket for you right here, with this chat attached so you don't have to repeat yourself.`,
+                        chips: ['Open a ticket']
+                   },
+                   {
+                        id: 'human',
+                        keys: ['human', 'agent', 'person', 'representative', 'real person', 'someone', 'support team', 'operator', 'open a ticket', 'ticket', 'still cant log in', 'still can\'t log in', 'missing money', 'escalate', 'manager'],
+                        handoff: true
+                   },
+                   {
+                        id: 'menu',
+                        keys: ['help', 'menu', 'options', 'what can you do', 'topics', 'start over'],
+                        answer: () => `I can help with:<br>
+                              • Account issues<br>
+                              • Transaction status<br>
+                              • Security questions<br>
+                              • Payment problems<br>
+                              • Buying, selling and your wallet<br><br>
+                              Pick a topic or just type your question.`,
+                        chips: MAIN_CHIPS
+                   }
+             ];
+
+             /* ---------- matching ---------- */
+             const normalize = (s) => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9:/\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+
+             function editDistance(a, b) {
+                   if (Math.abs(a.length - b.length) > 2) return 99;
+                   const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+                   for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+                   for (let i = 1; i <= a.length; i++) {
+                        for (let j = 1; j <= b.length; j++) {
+                              dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+                        }
+                   }
+                   return dp[a.length][b.length];
+             }
+
+             function scoreIntent(intent, text, words) {
+                   let score = 0;
+                   for (const key of intent.keys) {
+                        const k = normalize(key);
+                        if (k.includes(' ')) {
+                              if (text.includes(k)) score += 3 + k.split(' ').length; // phrases are strong signals
+                        } else if (words.includes(k)) {
+                              score += 3;
+                        } else if (k.length >= 5 && words.some(w => w.length >= 4 && editDistance(w, k) <= (k.length >= 8 ? 2 : 1))) {
+                              score += 2; // tolerate typos like "pasword" or "transacton"
+                        }
+                   }
+                   return score;
+             }
+
+             function detectGame(text, words) {
+                   for (const [key, g] of Object.entries(GAMES)) {
+                        if (g.words.some(w => (w.includes(' ') || w.includes(':') ? text.includes(w) : words.includes(w)))) return key;
+                   }
+                   return null;
+             }
+
+             function classify(message) {
+                   const text = normalize(message);
+                   const words = text.split(' ');
+                   let best = null, bestScore = 0;
+                   for (const intent of INTENTS) {
+                        const s = scoreIntent(intent, text, words);
+                        if (s > bestScore) { best = intent; bestScore = s; }
+                   }
+                   // Short social messages ("hi", "thanks") shouldn't beat a real question in a longer sentence
+                   if (best && ['greeting', 'thanks'].includes(best.id) && words.length > 4) {
+                        const real = INTENTS.filter(i => !['greeting', 'thanks', 'bye'].includes(i.id))
+                              .map(i => [i, scoreIntent(i, text, words)]).sort((a, b) => b[1] - a[1])[0];
+                        if (real && real[1] > 0) best = real[0];
+                   }
+                   return { intent: bestScore > 0 ? best : null, game: detectGame(text, words) };
+             }
+
+             /* ---------- rendering ---------- */
+             const timeLabel = (ts) => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+             function renderMessage(msg, { animate = true } = {}) {
+                   const row = document.createElement('div');
+                   row.className = `chat-row ${msg.sender}`;
+                   const bubble = document.createElement('div');
+                   bubble.className = `chat-message ${msg.sender}-message`;
+                   if (!animate) bubble.style.animation = 'none', bubble.style.opacity = '1', bubble.style.transform = 'none';
+                   bubble.innerHTML = msg.sender === 'user' ? escapeHtml(msg.text) : msg.html;
+                   row.appendChild(bubble);
+
+                   const meta = document.createElement('div');
+                   meta.className = 'chat-meta';
+                   meta.innerHTML = `<span>${msg.sender === 'bot' ? 'Bot' : 'You'} · ${timeLabel(msg.ts)}</span>`;
+                   if (msg.sender === 'bot' && msg.rateable) {
+                        meta.insertAdjacentHTML('beforeend',
+                              `<button class="feedback-btn" data-helpful="1" aria-label="Helpful"><i class="fas fa-thumbs-up"></i></button>
+                               <button class="feedback-btn" data-helpful="0" aria-label="Not helpful"><i class="fas fa-thumbs-down"></i></button>`);
+                        meta.querySelectorAll('.feedback-btn').forEach(btn => btn.addEventListener('click', () => rate(msg, btn, meta)));
+                        if (msg.rated !== undefined) {
+                              meta.querySelectorAll('.feedback-btn').forEach(b => { b.disabled = true; if (b.dataset.helpful === (msg.rated ? '1' : '0')) b.classList.add('chosen'); });
+                        }
+                   }
+                   row.appendChild(meta);
+                   chatbotBody.appendChild(row);
+             }
+
+             function renderChips(chips) {
+                   chatbotBody.querySelectorAll('.quick-replies').forEach(el => el.remove());
+                   if (!chips || !chips.length) return;
+                   const wrap = document.createElement('div');
+                   wrap.className = 'quick-replies';
+                   chips.forEach(label => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'quick-reply';
+                        b.textContent = label;
+                        b.addEventListener('click', () => handleUserMessage(label));
+                        wrap.appendChild(b);
+                   });
+                   chatbotBody.appendChild(wrap);
+             }
+
+             const scrollToBottom = () => { chatbotBody.scrollTop = chatbotBody.scrollHeight; };
+
+             function persist() {
+                   localStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-MAX_STORED)));
+             }
+
+             function logToServer(role, content, intent) {
+                   if (state.logged >= MAX_LOGGED) return;
+                   state.logged++;
+                   sessionStorage.setItem('gm_chat_logged', String(state.logged));
+                   const plain = content.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]+/g, ' ').trim().slice(0, 4000);
+                   if (plain) dbInsert('chat_messages', { session_id: sessionId, role, content: plain, intent: intent || null });
+             }
+
+             function addUserMessage(text) {
+                   const msg = { sender: 'user', text, ts: Date.now() };
+                   history.push(msg);
+                   renderMessage(msg);
+                   chatbotBody.querySelectorAll('.quick-replies').forEach(el => el.remove());
+                   scrollToBottom();
+                   persist();
+                   logToServer('user', text, null);
+             }
+
+             function addBotMessage(html, { intent = null, chips = [], rateable = false } = {}) {
+                   const msg = { sender: 'bot', html, intent, chips, rateable, ts: Date.now(), id: makeRef() };
+                   history.push(msg);
+                   renderMessage(msg);
+                   renderChips(chips);
+                   scrollToBottom();
+                   persist();
+                   logToServer('bot', html, intent);
+                   if (!chatbotContainer.classList.contains('active')) {
+                        state.unread++;
+                        updateBadge();
+                   }
+             }
+
+             function rate(msg, btn, meta) {
+                   const helpful = btn.dataset.helpful === '1';
+                   msg.rated = helpful;
+                   persist();
+                   meta.querySelectorAll('.feedback-btn').forEach(b => b.disabled = true);
+                   btn.classList.add('chosen');
+                   dbInsert('chat_feedback', { session_id: sessionId, intent: msg.intent, helpful });
+                   if (window.Sentry) Sentry.addBreadcrumb({ category: 'chatbot', message: `feedback ${msg.intent}: ${helpful ? 'up' : 'down'}` });
+                   if (!helpful) {
+                        botReply(`Sorry that didn't help. Want me to pass this to our support team? They'll see this whole chat.`, { intent: 'feedback_down', chips: ['Open a ticket', 'Ask something else'] });
+                   }
+             }
+
+             function updateBadge() {
+                   unreadBadge.textContent = state.unread > 9 ? '9+' : String(state.unread);
+                   unreadBadge.classList.toggle('show', state.unread > 0);
+                   chatbotToggle.setAttribute('aria-label', state.unread ? `Open support chat (${state.unread} new)` : 'Open support chat');
+             }
+
+             // Show a typing indicator, then the reply. Delay grows a little with answer length so it feels natural.
+             function botReply(html, opts = {}) {
+                   state.busy = true;
+                   sendMessageBtn.disabled = true;
+                   botStatus.textContent = 'Typing…';
+                   const typing = document.createElement('div');
+                   typing.className = 'typing-indicator';
+                   typing.setAttribute('aria-label', 'Bot is typing');
+                   typing.innerHTML = '<span></span><span></span><span></span>';
+                   chatbotBody.appendChild(typing);
+                   scrollToBottom();
+                   const delay = 450 + Math.min(html.replace(/<[^>]+>/g, '').length * 4, 1100);
+                   return new Promise(resolve => setTimeout(() => {
+                        typing.remove();
+                        addBotMessage(html, opts);
+                        state.busy = false;
+                        sendMessageBtn.disabled = false;
+                        botStatus.innerHTML = 'Online &middot; replies instantly';
+                        resolve();
+                   }, delay));
+             }
+
+             function welcome() {
+                   addBotMessage(`<strong>Hello! I'm GameMarket Bot 🤖</strong><br><br>
+                        I can help with:<br>
+                        • Account issues<br>
+                        • Transaction status<br>
+                        • Security questions<br>
+                        • Payment problems<br><br>
+                        What can I help you with today?`, { intent: 'welcome', chips: MAIN_CHIPS });
+             }
+
+             /* ---------- human handoff (creates a ticket in Supabase) ---------- */
+             function startHandoff() {
+                   state.flow = 'ask_email';
+                   state.ticket = { category: state.lastTopic || 'other' };
+                   return botReply(`I'll get a person from our support team on this. 🙋<br><br>What's the <strong>email address</strong> we should reply to?`, { intent: 'handoff', chips: ['Cancel'] });
+             }
+
+             function cancelHandoff() {
+                   state.flow = null;
+                   state.ticket = {};
+                   return botReply(`No problem, ticket cancelled. What else can I help with?`, { intent: 'handoff_cancel', chips: MAIN_CHIPS });
+             }
+
+             async function continueHandoff(text) {
+                   if (/^(cancel|stop|nevermind|never mind|not now|no)$/i.test(text.trim())) return cancelHandoff();
+
+                   if (state.flow === 'ask_email') {
+                        const email = text.trim();
+                        if (!isEmail(email)) {
+                              return botReply(`Hmm, that doesn't look like an email address. Could you check it? (e.g. <em>name@example.com</em>)`, { intent: 'handoff', chips: ['Cancel'] });
+                        }
+                        state.ticket.email = email;
+                        state.flow = 'ask_summary';
+                        return botReply(`Thanks! Now, in a sentence or two, <strong>what's the problem?</strong> Include an order number if you have one.`, { intent: 'handoff', chips: ['Cancel'] });
+                   }
+
+                   if (state.flow === 'ask_summary') {
+                        state.ticket.summary = text.trim().slice(0, 2000);
+                        state.flow = null;
+                        await createTicket();
+                   }
+             }
+
+             async function createTicket() {
+                   const ref = makeRef();
+                   const transcript = history.slice(-30).map(m => ({
+                        role: m.sender,
+                        text: (m.sender === 'user' ? m.text : m.html.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')).replace(/[ \t]+/g, ' ').trim().slice(0, 600),
+                        at: new Date(m.ts).toISOString()
+                   }));
+
+                   const recent = JSON.parse(localStorage.getItem('gm_tickets') || '[]').filter(t => Date.now() - t < 3600e3);
+                   let ok = false;
+                   if (recent.length < 3) {
+                        botStatus.textContent = 'Creating ticket…';
+                        ok = await dbInsert('support_tickets', {
+                              ref,
+                              session_id: sessionId,
+                              email: state.ticket.email,
+                              category: state.ticket.category,
+                              summary: state.ticket.summary,
+                              transcript
+                        });
+                        if (ok) localStorage.setItem('gm_tickets', JSON.stringify([...recent, Date.now()]));
+                   }
+
+                   if (ok) {
+                        if (window.Sentry) Sentry.addBreadcrumb({ category: 'chatbot', message: `ticket created ${ref}` });
+                        await botReply(`✅ Done! Your ticket is <span class="ticket-ref">${ref}</span><br><br>
+                              Our team will email <strong>${escapeHtml(state.ticket.email)}</strong> within 24 hours. They can see this chat, so you won't need to repeat yourself.<br><br>
+                              Keep the ticket number in case you need to follow up.`, { intent: 'ticket_created', chips: ['Ask something else'] });
+                   } else {
+                        const body = encodeURIComponent(`Ticket summary: ${state.ticket.summary}\n\nReply to: ${state.ticket.email}`);
+                        await botReply(`I couldn't create the ticket automatically${recent.length >= 3 ? ' (you\'ve opened several in the last hour)' : ''}. Please
+                              <a href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Support Request')}&body=${body}"><strong>email us here</strong></a>;
+                              your message is already filled in.`, { intent: 'ticket_failed', chips: ['Ask something else'] });
+                   }
+                   state.ticket = {};
+             }
+
+             /* ---------- main handler ---------- */
+             async function handleUserMessage(raw) {
+                   const message = raw.trim().slice(0, 500);
+                   if (!message || state.busy) return;
+
+                   addUserMessage(message);
+
+                   if (state.flow) return continueHandoff(message);
+
+                   // Chips that should always go straight to a person, with the right ticket category
+                   const HANDOFF_CHIPS = { "still can't log in": 'account', 'missing money': 'payment', "it's been over 24 hours": null };
+                   const chipKey = message.toLowerCase();
+                   if (chipKey in HANDOFF_CHIPS && HANDOFF_CHIPS[chipKey]) {
+                        state.lastTopic = HANDOFF_CHIPS[chipKey];
+                        state.misses = 0;
+                        return startHandoff();
+                   }
+
+                   const { intent, game } = classify(message);
+                   if (window.Sentry) Sentry.addBreadcrumb({ category: 'chatbot', message: `intent=${intent ? intent.id : 'unknown'} game=${game || '-'}` });
+
+                   if (/^(open a ticket|yes,? open (a )?ticket)$/i.test(message) || (intent && intent.handoff)) {
+                        state.misses = 0;
+                        return startHandoff();
+                   }
+
+                   if (/^(ask something else|not now|no,? that'?s all)$/i.test(message) && (!intent || intent.id !== 'bye')) {
+                        return botReply(`Sure! What else would you like to know?`, { intent: 'menu', chips: MAIN_CHIPS });
+                   }
+
+                   if (message === 'Email support') {
+                        return botReply(INTENTS.find(i => i.id === 'email').answer(), { intent: 'email', chips: ['Open a ticket'], rateable: true });
+                   }
+
+                   // A game was mentioned: answer the question if there is one, otherwise talk about that game
+                   if (game && (!intent || ['games', 'buying', 'greeting'].includes(intent.id))) {
+                        state.misses = 0;
+                        state.lastTopic = 'buying';
+                        const g = GAMES[game];
+                        return botReply(`${g.name}, nice pick! 🎮<br><br>
+                              • <a href="buy-sell.html?game=${game}">Browse ${g.name} accounts</a><br>
+                              • <a href="buy-sell.html?mode=sell&game=${game}">Sell your ${g.name} account</a><br><br>
+                              Every listing is manually verified and paid through escrow.`, { intent: `game_${game}`, chips: ['Is it safe?', 'How do I buy?', 'Sell my account'], rateable: true });
+                   }
+
+                   if (intent) {
+                        state.misses = 0;
+                        if (intent.category) state.lastTopic = intent.category;
+                        const social = ['greeting', 'thanks', 'bye'].includes(intent.id);
+                        return botReply(intent.answer(), { intent: intent.id, chips: intent.chips, rateable: !social });
+                   }
+
+                   // Unknown question
+                   state.misses++;
+                   if (state.misses >= 2) {
+                        state.misses = 0;
+                        return botReply(`I'm not sure I understood that one, sorry! I can open a ticket so a person from our team can answer, or you can pick a topic below.`, { intent: 'fallback_handoff', chips: ['Open a ticket', ...MAIN_CHIPS.slice(0, 3)] });
+                   }
+                   return botReply(`I can help with common questions about accounts, transactions, and payments. For specific issues, please email <strong>${SUPPORT_EMAIL}</strong>.<br><br>Could you rephrase, or pick a topic?`, { intent: 'fallback', chips: MAIN_CHIPS });
+             }
+
+             /* ---------- open / close / restart ---------- */
+             function openChat() {
+                   chatbotContainer.classList.add('active');
+                   chatbotToggle.setAttribute('aria-expanded', 'true');
+                   state.unread = 0;
+                   updateBadge();
+                   localStorage.setItem('chatbotShown', 'true');
+                   setTimeout(() => { userInput.focus(); scrollToBottom(); }, 300);
+             }
+
+             function closeChat() {
+                   chatbotContainer.classList.remove('active');
+                   chatbotToggle.setAttribute('aria-expanded', 'false');
+                   chatbotToggle.focus();
+             }
+
+             function restartChat() {
+                   if (state.busy) return;
+                   history = [];
+                   state.flow = null;
+                   state.ticket = {};
+                   state.misses = 0;
+                   state.lastTopic = null;
+                   sessionId = newSessionId();
+                   localStorage.setItem(SESSION_KEY, sessionId);
+                   persist();
+                   chatbotBody.innerHTML = '';
+                   welcome();
+                   userInput.focus();
+             }
+
+             chatbotToggle.addEventListener('click', () => chatbotContainer.classList.contains('active') ? closeChat() : openChat());
+             openChatbotBtn.addEventListener('click', openChat);
+             closeChatbotBtn.addEventListener('click', closeChat);
+             restartBtn.addEventListener('click', restartChat);
+
+             chatForm.addEventListener('submit', (e) => {
+                   e.preventDefault();
+                   const value = userInput.value;
+                   if (!value.trim() || state.busy) return;
+                   userInput.value = '';
+                   handleUserMessage(value);
+             });
+
+             document.addEventListener('keydown', (e) => {
+                   if (e.key !== 'Escape') return;
+                   if (document.getElementById('custom-alert').classList.contains('active')) return document.getElementById('custom-alert').classList.remove('active');
+                   if (document.getElementById('logout-modal').classList.contains('active')) return document.getElementById('logout-modal').classList.remove('active');
+                   if (chatbotContainer.classList.contains('active')) closeChat();
+             });
+
+             // FAQ "Ask the bot more" buttons
+             document.querySelectorAll('.faq-ask-bot').forEach(btn => btn.addEventListener('click', () => {
+                   openChat();
+                   setTimeout(() => handleUserMessage(btn.dataset.ask), 350);
+             }));
+
+             // Restore the previous conversation, or greet a new visitor
+             if (history.length) {
+                   chatbotBody.insertAdjacentHTML('beforeend', '<div class="chat-divider">Previous conversation</div>');
+                   history.forEach(m => renderMessage(m, { animate: false }));
+                   const lastBot = [...history].reverse().find(m => m.sender === 'bot');
+                   if (lastBot) renderChips(lastBot.chips);
+             } else {
+                   welcome(); // shows a "1" badge on the chat button for new visitors
+             }
+
+             // FAQ functionality
+             document.querySelectorAll('.faq-question').forEach(question => {
+                   question.addEventListener('click', () => {
+                         const item = question.parentNode;
+                         const open = item.classList.toggle('active');
+                         question.setAttribute('aria-expanded', String(open));
+                   });
+             });
+
+             /* ===================================================
+                CONTACT FORM -> Supabase contact_messages
+                =================================================== */
+             const contactForm = document.getElementById('contact-form');
+             const submitBtn = document.getElementById('contact-submit');
+             const messageField = document.getElementById('message');
+             const charCount = document.getElementById('char-count');
+
+             messageField.addEventListener('input', () => {
+                   charCount.textContent = `${messageField.value.length} / 5000`;
+             });
+
+             function showAlert({ ok, title, html }) {
+                   const alertEl = document.getElementById('custom-alert');
+                   alertEl.classList.toggle('error', !ok);
+                   document.getElementById('alert-icon').className = ok ? 'fas fa-check-circle' : 'fas fa-exclamation-triangle';
+                   document.getElementById('alert-title').textContent = title;
+                   document.getElementById('alert-text').innerHTML = html;
+                   alertEl.classList.add('active');
+                   document.getElementById('alert-ok-btn').focus();
+             }
+
+             // Contact form submission
+             contactForm.addEventListener('submit', async function(e) {
+                   e.preventDefault();
+
+                   if (!this.checkValidity()) {
+                         this.reportValidity();
+                         return;
+                   }
+
+                   // Honeypot: real people never fill this hidden field
+                   if (document.getElementById('website').value) {
+                         this.reset();
+                         return showAlert({ ok: true, title: 'Thank You!', html: `Your message has been sent successfully. We'll respond within 24 hours.` });
+                   }
+
+                   const last = Number(localStorage.getItem('gm_contact_last') || 0);
+                   if (Date.now() - last < 60e3) {
+                         return showAlert({ ok: false, title: 'Slow down', html: 'You just sent a message. Please wait a minute before sending another one.' });
+                   }
+
+                   const data = Object.fromEntries(new FormData(this));
+                   const ref = makeRef();
+                   submitBtn.disabled = true;
+                   submitBtn.querySelector('span').textContent = 'Sending…';
+
+                   const ok = await dbInsert('contact_messages', {
+                         ref,
+                         name: data.name.trim(),
+                         email: data.email.trim(),
+                         subject: data.subject,
+                         message: data.message.trim(),
+                         page: location.pathname.slice(0, 200)
+                   });
+
+                   submitBtn.disabled = false;
+                   submitBtn.querySelector('span').textContent = 'Send Message';
+
+                   if (ok) {
+                         localStorage.setItem('gm_contact_last', String(Date.now()));
+                         // Show custom alert instead of default alert
+                         showAlert({ ok: true, title: 'Thank You!', html: `Your message has been sent successfully. We'll respond within 24 hours.<br><span class="ticket-ref">${ref}</span>` });
+                         // Reset form
+                         this.reset();
+                         charCount.textContent = '0 / 5000';
+                   } else {
+                         const body = encodeURIComponent(`Name: ${data.name}\nTopic: ${data.subject}\n\n${data.message}`);
+                         showAlert({
+                               ok: false,
+                               title: 'Not sent',
+                               html: `We couldn't send your message right now. Your text is still in the form. You can try again, or
+                                     <a href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Support Request')}&body=${body}">email it to us instead</a>.`
+                         });
+                   }
+             });
+
+             // Close alert when OK button is clicked
+             document.getElementById('alert-ok-btn').addEventListener('click', function() {
+                   document.getElementById('custom-alert').classList.remove('active');
+             });
+
+             // Close alert when clicking outside the content
+             document.getElementById('custom-alert').addEventListener('click', function(e) {
+                   if (e.target === this) {
+                         this.classList.remove('active');
+                   }
+             });
+
+             // Mobile menu toggle
+             const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+             const navLinks = document.querySelector('.nav-links');
+
+             mobileMenuBtn.addEventListener('click', () => {
+                   const open = navLinks.classList.toggle('active');
+                   mobileMenuBtn.setAttribute('aria-expanded', String(open));
+                   mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                   const icon = mobileMenuBtn.querySelector('i');
+                   icon.classList.toggle('fa-bars', !open);
+                   icon.classList.toggle('fa-times', open);
+             });
+
+             // Auto-open chatbot after 30 seconds (once per visitor)
+             setTimeout(() => {
+                   if (!chatbotContainer.classList.contains('active') && !localStorage.getItem('chatbotShown')) {
+                         openChat();
+                   }
+             }, 30000);
+        });
+    </script>
+</body>
+</html>
