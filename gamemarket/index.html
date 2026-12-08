@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>GameMarket - Premium Game Accounts Marketplace</title>
+    <meta name="claude:search" content="GameMarket home page for a gaming-account marketplace: browse Valorant, League of Legends, Fortnite, CS:GO and Overwatch accounts, see how escrow protects each trade, and jump to buying, selling or support. Dark cyberpunk style with neon green and pink accents, game logos and an animated escrow tracker.">
     <meta name="description" content="Buy and sell premium gaming accounts for Valorant, League of Legends, Fortnite, CS:GO and Overwatch with escrow protection and verified sellers.">
     <meta name="theme-color" content="#0a0a12">
     <meta property="og:title" content="GameMarket - Premium Game Accounts Marketplace">
@@ -345,7 +346,7 @@
          }
 
          .mobile-menu-btn {
-               display: block;
+               display: flex;
                background: none;
                border: none;
                color: var(--text);
@@ -1363,13 +1364,149 @@
                50% { transform: translateY(-10px) rotate(6deg); }
          }
 
+         /* Menu button: three lines drawn in CSS (works even if the icon font doesn't load) */
+         .mobile-menu-btn {
+               width: 44px;
+               height: 44px;
+               align-items: center;
+               justify-content: center;
+               border-radius: 12px;
+         }
+
+         .mobile-menu-btn .bars {
+               display: inline-flex;
+               flex-direction: column;
+               justify-content: space-between;
+               width: 24px;
+               height: 18px;
+         }
+
+         .mobile-menu-btn .bars span {
+               display: block;
+               height: 2px;
+               border-radius: 2px;
+               background: linear-gradient(90deg, #00ff88, #00aaff);
+               transition: transform 0.3s ease, opacity 0.2s ease;
+         }
+
+         .mobile-menu-btn[aria-expanded="true"] .bars span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+         .mobile-menu-btn[aria-expanded="true"] .bars span:nth-child(2) { opacity: 0; }
+         .mobile-menu-btn[aria-expanded="true"] .bars span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+         .mobile-menu-btn { display: flex; }
+
+         /* Hero showcase: example listing cards */
+         .hero-showcase {
+               position: relative;
+               max-width: 900px;
+               height: 250px;
+               margin: 3rem auto 0;
+         }
+
+         .listing {
+               position: absolute;
+               left: 50%;
+               top: 0;
+               width: 260px;
+               padding: 1.1rem;
+               border-radius: 18px;
+               text-align: left;
+               background: linear-gradient(180deg, rgba(37, 37, 69, 0.92), rgba(26, 26, 46, 0.96));
+               border: 1px solid rgba(255, 255, 255, 0.08);
+               box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+               transition: transform 0.4s ease;
+               animation: bob 6s ease-in-out infinite;
+         }
+
+         .listing:nth-child(1) { transform: translateX(-50%); z-index: 3; }
+         .listing:nth-child(2) { transform: translateX(-125%) rotate(-7deg) translateY(28px); z-index: 2; animation-delay: -2s; opacity: 0.9; }
+         .listing:nth-child(3) { transform: translateX(25%) rotate(7deg) translateY(28px); z-index: 2; animation-delay: -4s; opacity: 0.9; }
+
+         @keyframes bob {
+               0%, 100% { margin-top: 0; }
+               50% { margin-top: -8px; }
+         }
+
+         .listing-top {
+               display: flex;
+               align-items: center;
+               gap: 0.7rem;
+               margin-bottom: 0.9rem;
+         }
+
+         .listing-logo {
+               width: 42px;
+               height: 42px;
+               border-radius: 12px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               background: rgba(0, 0, 0, 0.35);
+               border: 1px solid color-mix(in srgb, var(--logo-color) 45%, transparent);
+               flex-shrink: 0;
+         }
+
+         .listing-logo svg { width: 24px; height: 24px; fill: var(--logo-color); }
+         .listing-top strong { display: block; font-size: 0.95rem; color: var(--text); }
+         .listing-top small { color: var(--text-secondary); font-size: 0.75rem; }
+
+         .listing-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
+
+         .listing-tags span {
+               font-size: 0.7rem;
+               padding: 0.2rem 0.55rem;
+               border-radius: 50px;
+               background: rgba(255, 255, 255, 0.06);
+               color: var(--text);
+         }
+
+         .listing-foot {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               font-size: 0.72rem;
+               color: var(--primary);
+               border-top: 1px solid var(--border);
+               padding-top: 0.7rem;
+         }
+
+         .listing-foot .verified {
+               display: inline-flex;
+               align-items: center;
+               gap: 0.35rem;
+         }
+
+         .listing-foot .verified::before {
+               content: '';
+               width: 7px;
+               height: 7px;
+               border-radius: 50%;
+               background: var(--primary);
+               box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+         }
+
+         .listing-foot .lock { color: var(--text-secondary); }
+
+         .showcase-note {
+               text-align: center;
+               font-size: 0.75rem;
+               color: var(--text-secondary);
+               opacity: 0.7;
+               margin-top: 0.8rem;
+         }
+
+         @media (max-width: 700px) {
+               .hero-showcase { height: 215px; }
+               .listing:nth-child(2), .listing:nth-child(3) { display: none; }
+         }
+
          /* Responsive - Tablet and Desktop */
          @media (min-width: 768px) {
                .navbar { padding: 1rem 2rem; }
                .logo { font-size: 1.3rem; }
                .logo i { font-size: 1.5rem; }
                .logo span { font-size: 1.1rem; }
-               .mobile-menu-btn { display: none; }
+               .mobile-menu-btn { display: none !important; }
 
                .nav-links {
                    display: flex;
@@ -1486,7 +1623,7 @@
                     <span>GAMEMARKET</span>
              </a>
              <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-                    <i class="fas fa-bars"></i>
+                    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
              </button>
              <div class="nav-links" id="nav-links">
                     <a href="index.html" class="nav-link active" aria-current="page"><i class="fas fa-home"></i><span>Home</span></a>
@@ -1523,6 +1660,33 @@
                     <a href="#games" data-jump="csgo" style="--logo-color:#DE9B35" title="CS:GO" aria-label="CS:GO"><svg><use href="#logo-csgo"/></svg></a>
                     <a href="#games" data-jump="overwatch" style="--logo-color:#F99E1A" title="Overwatch" aria-label="Overwatch"><svg><use href="#logo-overwatch"/></svg></a>
              </div>
+             <div class="hero-showcase" aria-label="Example listings">
+                  <div class="listing">
+                       <div class="listing-top">
+                            <span class="listing-logo" style="--logo-color:#FA4454"><svg aria-hidden="true"><use href="#logo-valorant"/></svg></span>
+                            <div><strong>Valorant Ranked Account</strong><small>Tactical FPS</small></div>
+                       </div>
+                       <div class="listing-tags"><span>High rank</span><span>Rare skins</span><span>Agents unlocked</span></div>
+                       <div class="listing-foot"><span class="verified">Verified listing</span><span class="lock">Escrow protected</span></div>
+                  </div>
+                  <div class="listing">
+                       <div class="listing-top">
+                            <span class="listing-logo" style="--logo-color:#C28F2C"><svg aria-hidden="true"><use href="#logo-lol"/></svg></span>
+                            <div><strong>League of Legends</strong><small>MOBA</small></div>
+                       </div>
+                       <div class="listing-tags"><span>Hand-levelled</span><span>Champion collection</span></div>
+                       <div class="listing-foot"><span class="verified">Verified listing</span><span class="lock">Escrow protected</span></div>
+                  </div>
+                  <div class="listing">
+                       <div class="listing-top">
+                            <span class="listing-logo" style="--logo-color:#FFFFFF"><svg aria-hidden="true"><use href="#logo-fortnite"/></svg></span>
+                            <div><strong>Fortnite OG Locker</strong><small>Battle Royale</small></div>
+                       </div>
+                       <div class="listing-tags"><span>OG skins</span><span>Rare emotes</span></div>
+                       <div class="listing-foot"><span class="verified">Verified listing</span><span class="lock">Escrow protected</span></div>
+                  </div>
+             </div>
+             <p class="showcase-note">Example listings</p>
         </section>
 
         <section class="value-props">
@@ -1848,9 +2012,6 @@
               navLinks.classList.toggle('active', open);
               mobileBtn.setAttribute('aria-expanded', String(open));
               mobileBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-              const icon = mobileBtn.querySelector('i');
-              icon.classList.toggle('fa-bars', !open);
-              icon.classList.toggle('fa-times', open);
         }
 
         if (mobileBtn) {
@@ -1977,7 +2138,9 @@
 
         // Scroll reveal
         if ('IntersectionObserver' in window) {
+              let ioFired = false;
               const io = new IntersectionObserver((entries) => {
+                    ioFired = true;
                     entries.forEach(entry => {
                           if (entry.isIntersecting) {
                                 entry.target.classList.add('in-view');
@@ -1989,6 +2152,8 @@
                     el.style.transitionDelay = `${(i % 3) * 80}ms`;
                     io.observe(el);
               });
+              // Safety net: if this viewer never reports what is on screen, just show everything
+              setTimeout(() => { if (!ioFired) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view')); }, 1500);
         } else {
               document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
         }

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>24/7 Support | GameMarket</title>
+    <meta name="claude:search" content="GameMarket 24/7 support page with a chat bot that answers account, transaction, payment and security questions and can open a support ticket, plus FAQs, a contact form and social links. Dark cyberpunk style with neon green and pink accents.">
     <meta name="description" content="24/7 GameMarket support: instant answers from our help bot, email support, FAQs and direct contact.">
     <meta name="theme-color" content="#0a0a12">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
@@ -390,6 +391,35 @@
          }
 
          .mobile-menu-btn:hover { color: var(--primary); }
+
+         /* Menu button: three lines drawn in CSS (works even if the icon font doesn't load) */
+         .mobile-menu-btn {
+               width: 44px;
+               height: 44px;
+               align-items: center;
+               justify-content: center;
+               border-radius: 12px;
+         }
+
+         .mobile-menu-btn .bars {
+               display: inline-flex;
+               flex-direction: column;
+               justify-content: space-between;
+               width: 24px;
+               height: 18px;
+         }
+
+         .mobile-menu-btn .bars span {
+               display: block;
+               height: 2px;
+               border-radius: 2px;
+               background: linear-gradient(90deg, #00ff88, #00aaff);
+               transition: transform 0.3s ease, opacity 0.2s ease;
+         }
+
+         .mobile-menu-btn[aria-expanded="true"] .bars span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+         .mobile-menu-btn[aria-expanded="true"] .bars span:nth-child(2) { opacity: 0; }
+         .mobile-menu-btn[aria-expanded="true"] .bars span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
          /* Main Content */
          .container {
@@ -1780,7 +1810,7 @@
              </div>
 
              <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-                    <i class="fas fa-bars"></i>
+                    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
              </button>
         </div>
     </nav>
@@ -2921,19 +2951,27 @@
                    const open = navLinks.classList.toggle('active');
                    mobileMenuBtn.setAttribute('aria-expanded', String(open));
                    mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-                   const icon = mobileMenuBtn.querySelector('i');
-                   icon.classList.toggle('fa-bars', !open);
-                   icon.classList.toggle('fa-times', open);
              });
 
              // Scroll reveal
              const revealEls = document.querySelectorAll('.support-card, .faq-item, .connect-section, .connect-section-original, .status-bar');
              if ('IntersectionObserver' in window) {
+                   let ioFired = false;
                    const io = new IntersectionObserver((entries) => entries.forEach(entry => {
+                         ioFired = true;
                          if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
                    }), { threshold: 0.12 });
                    revealEls.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = `${(i % 3) * 90}ms`; io.observe(el); });
+                   // Safety net: if this viewer never reports what is on screen, just show everything
+                   setTimeout(() => { if (!ioFired) revealEls.forEach(el => el.classList.add('in-view')); }, 1500);
              }
+
+             document.addEventListener('click', (e) => {
+                   if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                         navLinks.classList.remove('active');
+                         mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                   }
+             });
 
              // Auto-open chatbot after 30 seconds (once per visitor)
              setTimeout(() => {
