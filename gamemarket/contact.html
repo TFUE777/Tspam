@@ -307,6 +307,17 @@
                opacity: 0.9;
          }
 
+         /* Moving cyberpunk colour on the GameMarket logo */
+         .logo i,
+         .logo span {
+               background: linear-gradient(90deg, #00ff88, #ff00aa, #00aaff, #00ff88);
+               background-size: 300% 100%;
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+               animation: gradientShift 8s ease-in-out infinite;
+         }
+
          .nav-links {
                display: flex;
                align-items: center;

@@ -249,7 +249,7 @@
                top: 0;
                z-index: 1000;
                backdrop-filter: blur(10px);
-               border-bottom: 1px solid var(--primary);
+               border-bottom: 1px solid transparent;
                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
                transition: var(--transition);
          }
@@ -278,7 +278,6 @@
                font-family: var(--pixel-font);
                text-transform: uppercase;
                letter-spacing: 1px;
-               text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
          }
 
          .logo i { font-size: 1.2rem; }
@@ -499,7 +498,11 @@
                text-align: center;
                font-size: 1.5rem;
                margin-bottom: 2rem;
-               background: linear-gradient(90deg, var(--primary), var(--accent));
+               background: linear-gradient(90deg, #00ff88 0%, #00aaff 50%, #ff00aa 100%);
+               width: fit-content;
+               max-width: 100%;
+               margin-left: auto;
+               margin-right: auto;
                -webkit-background-clip: text;
                background-clip: text;
                -webkit-text-fill-color: transparent;
@@ -966,6 +969,400 @@
                transform: none;
          }
 
+         /* Moving cyberpunk colour on the GameMarket logo and the line under the top bar */
+         .logo i,
+         .logo span {
+               background: linear-gradient(90deg, #00ff88, #ff00aa, #00aaff, #00ff88);
+               background-size: 300% 100%;
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+               animation: gradientShift 8s ease-in-out infinite;
+         }
+
+         .navbar::after {
+               content: '';
+               position: absolute;
+               left: 0;
+               right: 0;
+               bottom: -1px;
+               height: 1px;
+               background: linear-gradient(90deg, #00ff88, #ff00aa, #00aaff, #00ff88);
+               background-size: 300% 100%;
+               animation: gradientShift 8s ease-in-out infinite;
+               opacity: 0.7;
+         }
+
+         /* Shared section helpers */
+         .section {
+               padding: 3rem 1.5rem;
+               max-width: 1200px;
+               margin: 0 auto;
+         }
+
+         .section-sub {
+               text-align: center;
+               color: var(--text-secondary);
+               max-width: 620px;
+               margin: -1rem auto 2.5rem;
+               font-size: 0.95rem;
+         }
+
+         /* Escrow tracker (example trade) */
+         .escrow-card {
+               max-width: 860px;
+               margin: 0 auto;
+               background: linear-gradient(180deg, rgba(37, 37, 69, 0.55), rgba(26, 26, 46, 0.9));
+               border: 1px solid var(--border);
+               border-radius: 20px;
+               padding: 1.6rem 1.4rem;
+               box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+               position: relative;
+               overflow: hidden;
+         }
+
+         .escrow-card::before {
+               content: '';
+               position: absolute;
+               top: 0;
+               left: 10%;
+               width: 80%;
+               height: 2px;
+               background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent);
+         }
+
+         .escrow-head {
+               display: flex;
+               align-items: center;
+               gap: 0.9rem;
+               margin-bottom: 1.6rem;
+               flex-wrap: wrap;
+         }
+
+         .escrow-game {
+               width: 48px;
+               height: 48px;
+               border-radius: 14px;
+               background: rgba(0, 0, 0, 0.35);
+               border: 1px solid rgba(250, 68, 84, 0.4);
+               display: flex;
+               align-items: center;
+               justify-content: center;
+         }
+
+         .escrow-game svg { width: 26px; height: 26px; fill: var(--logo-color); }
+
+         .escrow-head strong { display: block; font-size: 1.05rem; }
+         .escrow-head small { color: var(--text-secondary); font-size: 0.85rem; }
+
+         .escrow-badge {
+               margin-left: auto;
+               font-size: 0.75rem;
+               font-weight: 700;
+               text-transform: uppercase;
+               letter-spacing: 1px;
+               padding: 0.35rem 0.8rem;
+               border-radius: 50px;
+               color: var(--primary);
+               background: var(--primary-light);
+               border: 1px solid rgba(0, 255, 136, 0.35);
+               transition: var(--transition);
+         }
+
+         .escrow-steps {
+               list-style: none;
+               display: grid;
+               grid-template-columns: repeat(5, 1fr);
+               gap: 0.4rem;
+               position: relative;
+               z-index: 1;
+         }
+
+         .escrow-steps li {
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               text-align: center;
+               gap: 0.5rem;
+               font-size: 0.72rem;
+               color: var(--text-secondary);
+               transition: color 0.4s ease;
+         }
+
+         .escrow-steps li i {
+               width: 44px;
+               height: 44px;
+               border-radius: 50%;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               font-size: 0.95rem;
+               background: var(--surface-light);
+               border: 1px solid var(--border);
+               color: var(--text-secondary);
+               transition: all 0.4s ease;
+         }
+
+         .escrow-steps li.done { color: var(--text); }
+         .escrow-steps li.done i {
+               background: var(--primary);
+               border-color: var(--primary);
+               color: var(--background);
+         }
+
+         .escrow-steps li.current { color: var(--primary); }
+         .escrow-steps li.current i {
+               border-color: var(--primary);
+               color: var(--primary);
+               background: var(--primary-light);
+               transform: scale(1.08);
+         }
+
+         .escrow-progress {
+               height: 4px;
+               background: var(--surface-light);
+               border-radius: 4px;
+               margin: 1.4rem 0 1rem;
+               overflow: hidden;
+         }
+
+         .escrow-bar {
+               height: 100%;
+               width: 0;
+               border-radius: 4px;
+               background: linear-gradient(90deg, var(--primary), var(--accent));
+               transition: width 0.6s ease;
+         }
+
+         .escrow-note {
+               color: var(--text-secondary);
+               font-size: 0.9rem;
+               text-align: center;
+               min-height: 2.8em;
+         }
+
+         .escrow-note i { color: var(--primary); margin-right: 0.35rem; }
+
+         /* What you can trade */
+         .cat-grid {
+               display: grid;
+               grid-template-columns: 1fr;
+               gap: 1.2rem;
+         }
+
+         .cat-card {
+               display: flex;
+               flex-direction: column;
+               gap: 0.6rem;
+               padding: 1.6rem 1.4rem;
+               border-radius: 18px;
+               text-decoration: none;
+               color: var(--text);
+               background: linear-gradient(180deg, rgba(37, 37, 69, 0.55), rgba(26, 26, 46, 0.9));
+               border: 1px solid var(--border);
+               transition: var(--transition);
+               position: relative;
+               overflow: hidden;
+         }
+
+         .cat-card:hover {
+               transform: translateY(-5px);
+               border-color: rgba(0, 255, 136, 0.35);
+               box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+         }
+
+         .cat-icon {
+               width: 52px;
+               height: 52px;
+               border-radius: 16px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               font-size: 1.3rem;
+               color: var(--primary);
+               background: linear-gradient(135deg, rgba(0, 255, 136, 0.14), rgba(255, 0, 170, 0.08));
+               border: 1px solid rgba(0, 255, 136, 0.22);
+               margin-bottom: 0.4rem;
+               transition: var(--transition);
+         }
+
+         .cat-card:hover .cat-icon { transform: rotate(-6deg); }
+
+         .cat-card h3 { font-size: 1.1rem; color: var(--text); }
+         .cat-card p { color: var(--text-secondary); font-size: 0.9rem; flex-grow: 1; }
+
+         .cat-logos { display: flex; gap: 0.4rem; margin-top: 0.3rem; }
+         .cat-logos svg { width: 18px; height: 18px; fill: var(--logo-color); opacity: 0.85; }
+
+         .cat-link {
+               color: var(--primary);
+               font-weight: 600;
+               font-size: 0.85rem;
+               display: inline-flex;
+               align-items: center;
+               gap: 0.4rem;
+               margin-top: 0.4rem;
+         }
+
+         .cat-card:hover .cat-link i { transform: translateX(4px); }
+         .cat-link i { transition: var(--transition); }
+
+         /* Trade safe tips */
+         .tips-grid {
+               display: grid;
+               grid-template-columns: 1fr;
+               gap: 1rem;
+         }
+
+         .tip {
+               display: flex;
+               gap: 1rem;
+               align-items: flex-start;
+               padding: 1.3rem;
+               border-radius: 16px;
+               background: rgba(26, 26, 46, 0.55);
+               border: 1px solid var(--border);
+               transition: var(--transition);
+         }
+
+         .tip:hover { border-color: rgba(0, 255, 136, 0.3); }
+
+         .tip-num {
+               flex-shrink: 0;
+               width: 42px;
+               height: 42px;
+               border-radius: 12px;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               color: var(--primary);
+               background: var(--primary-light);
+               border: 1px solid rgba(0, 255, 136, 0.25);
+         }
+
+         .tip h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+         .tip p { color: var(--text-secondary); font-size: 0.88rem; }
+
+         /* Mini FAQ */
+         .mini-faq { max-width: 820px; margin: 0 auto; }
+
+         .mini-faq details {
+               background: rgba(26, 26, 46, 0.6);
+               border: 1px solid var(--border);
+               border-radius: 14px;
+               margin-bottom: 0.8rem;
+               transition: var(--transition);
+         }
+
+         .mini-faq details[open] {
+               border-color: rgba(0, 255, 136, 0.3);
+               box-shadow: inset 3px 0 0 var(--primary);
+         }
+
+         .mini-faq summary {
+               list-style: none;
+               cursor: pointer;
+               padding: 1.1rem 1.3rem;
+               font-weight: 600;
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               gap: 1rem;
+         }
+
+         .mini-faq summary::-webkit-details-marker { display: none; }
+
+         .mini-faq summary i {
+               color: var(--primary);
+               width: 30px;
+               height: 30px;
+               flex-shrink: 0;
+               border-radius: 50%;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               font-size: 0.75rem;
+               background: var(--primary-light);
+               transition: var(--transition);
+         }
+
+         .mini-faq details[open] summary i { transform: rotate(180deg); }
+
+         .mini-faq details p {
+               padding: 0 1.3rem 1.2rem;
+               color: var(--text-secondary);
+               font-size: 0.92rem;
+         }
+
+         .faq-more {
+               display: block;
+               text-align: center;
+               margin-top: 1.4rem;
+               color: var(--primary);
+               text-decoration: none;
+               font-weight: 600;
+         }
+
+         .faq-more:hover { text-decoration: underline; }
+
+         /* Final call to action */
+         .cta-banner {
+               max-width: 1100px;
+               margin: 2rem auto 0;
+               padding: 3rem 1.5rem;
+               border-radius: 24px;
+               text-align: center;
+               position: relative;
+               overflow: hidden;
+               background:
+                   radial-gradient(30rem 16rem at 0% 0%, rgba(0, 255, 136, 0.12), transparent 70%),
+                   radial-gradient(30rem 16rem at 100% 100%, rgba(255, 0, 170, 0.12), transparent 70%),
+                   var(--surface);
+               border: 1px solid var(--border);
+         }
+
+         .cta-banner h2 {
+               font-family: var(--pixel-font);
+               font-size: 1.3rem;
+               line-height: 1.6;
+               margin-bottom: 0.8rem;
+               background: linear-gradient(90deg, #00ff88, #ff00aa, #00aaff, #00ff88);
+               background-size: 300% 100%;
+               -webkit-background-clip: text;
+               background-clip: text;
+               -webkit-text-fill-color: transparent;
+               animation: gradientShift 8s ease-in-out infinite;
+         }
+
+         .cta-banner p {
+               color: var(--text-secondary);
+               max-width: 520px;
+               margin: 0 auto 1.6rem;
+         }
+
+         .cta-banner .actions {
+               display: flex;
+               gap: 0.8rem;
+               justify-content: center;
+               flex-wrap: wrap;
+               position: relative;
+               z-index: 1;
+         }
+
+         .cta-floaters svg {
+               position: absolute;
+               width: 54px;
+               height: 54px;
+               fill: var(--logo-color);
+               opacity: 0.12;
+               animation: drift 9s ease-in-out infinite;
+         }
+
+         @keyframes drift {
+               0%, 100% { transform: translateY(0) rotate(0deg); }
+               50% { transform: translateY(-10px) rotate(6deg); }
+         }
+
          /* Responsive - Tablet and Desktop */
          @media (min-width: 768px) {
                .navbar { padding: 1rem 2rem; }
@@ -1018,9 +1415,20 @@
                .game-tags, .game-panel-actions { justify-content: flex-start; }
 
                .footer-inner { grid-template-columns: 2fr 1fr 1fr; }
+
+               .section { padding: 4rem 2rem; }
+               .section-sub { margin-top: -1.8rem; }
+               .escrow-card { padding: 2rem 2.2rem; }
+               .escrow-steps li { font-size: 0.82rem; }
+               .escrow-steps li i { width: 52px; height: 52px; font-size: 1.1rem; }
+               .cat-grid { grid-template-columns: repeat(2, 1fr); }
+               .tips-grid { grid-template-columns: repeat(2, 1fr); }
+               .cta-banner { padding: 4rem 2rem; }
+               .cta-banner h2 { font-size: 1.7rem; }
          }
 
          @media (min-width: 1024px) {
+               .cat-grid { grid-template-columns: repeat(4, 1fr); }
                .hero-logo { font-size: 3.5rem; }
                .hero-logo i { font-size: 3.5rem; }
                .hero-subtitle { font-size: 1.2rem; }
@@ -1037,6 +1445,7 @@
                .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
                .marquee { -webkit-mask-image: none; mask-image: none; }
                .marquee-track [aria-hidden="true"] { display: none; }
+               .cta-floaters { display: none; }
          }
     </style>
 </head>
@@ -1160,6 +1569,65 @@
              </div>
         </section>
 
+        <section class="section escrow-demo">
+             <h2 class="section-title reveal">Every Trade, Protected</h2>
+             <p class="section-sub reveal">Follow an example trade through escrow. The seller only gets paid after the buyer confirms.</p>
+             <div class="escrow-card reveal" aria-live="polite">
+                  <div class="escrow-head">
+                       <span class="escrow-game" style="--logo-color:#FA4454"><svg aria-hidden="true"><use href="#logo-valorant"/></svg></span>
+                       <div>
+                            <strong>Example trade</strong>
+                            <small>Valorant account &middot; Escrow protected</small>
+                       </div>
+                       <span class="escrow-badge" id="escrow-badge">Payment sent</span>
+                  </div>
+                  <ol class="escrow-steps" id="escrow-steps">
+                       <li><i class="fas fa-credit-card"></i><span>Buyer pays</span></li>
+                       <li><i class="fas fa-lock"></i><span>Held in escrow</span></li>
+                       <li><i class="fas fa-key"></i><span>Account delivered</span></li>
+                       <li><i class="fas fa-user-check"></i><span>Buyer confirms</span></li>
+                       <li><i class="fas fa-coins"></i><span>Seller paid</span></li>
+                  </ol>
+                  <div class="escrow-progress"><div class="escrow-bar" id="escrow-bar"></div></div>
+                  <p class="escrow-note" id="escrow-note"></p>
+             </div>
+        </section>
+
+        <section class="section categories">
+             <h2 class="section-title reveal">What You Can Trade</h2>
+             <p class="section-sub reveal">From high-rank grinders to rare collections, find the account that fits how you play.</p>
+             <div class="cat-grid">
+                  <a class="cat-card reveal" href="buy-sell.html?category=ranked">
+                       <span class="cat-icon"><i class="fas fa-trophy"></i></span>
+                       <h3>Ranked Accounts</h3>
+                       <p>High-rank accounts ready for competitive play, without the grind.</p>
+                       <span class="cat-logos"><svg style="--logo-color:#FA4454"><use href="#logo-valorant"/></svg><svg style="--logo-color:#C28F2C"><use href="#logo-lol"/></svg><svg style="--logo-color:#DE9B35"><use href="#logo-csgo"/></svg><svg style="--logo-color:#F99E1A"><use href="#logo-overwatch"/></svg></span>
+                       <span class="cat-link">Browse ranked <i class="fas fa-arrow-right"></i></span>
+                  </a>
+                  <a class="cat-card reveal" href="buy-sell.html?category=skins">
+                       <span class="cat-icon"><i class="fas fa-gem"></i></span>
+                       <h3>Rare Skins</h3>
+                       <p>Lockers and inventories packed with rare and limited cosmetics.</p>
+                       <span class="cat-logos"><svg style="--logo-color:#FFFFFF"><use href="#logo-fortnite"/></svg><svg style="--logo-color:#FA4454"><use href="#logo-valorant"/></svg><svg style="--logo-color:#DE9B35"><use href="#logo-csgo"/></svg></span>
+                       <span class="cat-link">Browse skins <i class="fas fa-arrow-right"></i></span>
+                  </a>
+                  <a class="cat-card reveal" href="buy-sell.html?category=levelled">
+                       <span class="cat-icon"><i class="fas fa-chart-line"></i></span>
+                       <h3>Hand-Levelled</h3>
+                       <p>Fresh accounts levelled by hand and ready for ranked on day one.</p>
+                       <span class="cat-logos"><svg style="--logo-color:#C28F2C"><use href="#logo-lol"/></svg><svg style="--logo-color:#FA4454"><use href="#logo-valorant"/></svg><svg style="--logo-color:#F99E1A"><use href="#logo-overwatch"/></svg></span>
+                       <span class="cat-link">Browse levelled <i class="fas fa-arrow-right"></i></span>
+                  </a>
+                  <a class="cat-card reveal" href="buy-sell.html?category=og">
+                       <span class="cat-icon"><i class="fas fa-crown"></i></span>
+                       <h3>OG &amp; Limited</h3>
+                       <p>Accounts holding items from past seasons you can't unlock anymore.</p>
+                       <span class="cat-logos"><svg style="--logo-color:#FFFFFF"><use href="#logo-fortnite"/></svg><svg style="--logo-color:#C28F2C"><use href="#logo-lol"/></svg></span>
+                       <span class="cat-link">Browse OG <i class="fas fa-arrow-right"></i></span>
+                  </a>
+             </div>
+        </section>
+
         <section class="game-showcase" id="games">
              <div class="games-container">
                     <h2 class="section-title reveal">Popular Games</h2>
@@ -1202,6 +1670,69 @@
                              <div class="marquee-track" id="marquee-track"></div>
                         </div>
                     </div>
+             </div>
+        </section>
+        <section class="section trade-safe">
+             <h2 class="section-title reveal">Trade Safe</h2>
+             <p class="section-sub reveal">A few habits that keep every deal smooth for buyers and sellers.</p>
+             <div class="tips-grid">
+                  <div class="tip reveal">
+                       <span class="tip-num"><i class="fas fa-comments"></i></span>
+                       <div><h3>Keep it on GameMarket</h3><p>Chat and pay only through GameMarket. Escrow can't protect deals made anywhere else.</p></div>
+                  </div>
+                  <div class="tip reveal">
+                       <span class="tip-num"><i class="fas fa-magnifying-glass"></i></span>
+                       <div><h3>Check before you confirm</h3><p>Log in and make sure the account matches the listing before you confirm delivery.</p></div>
+                  </div>
+                  <div class="tip reveal">
+                       <span class="tip-num"><i class="fas fa-key"></i></span>
+                       <div><h3>Secure it right away</h3><p>After buying, change the password and recovery email straight away and turn on 2FA.</p></div>
+                  </div>
+                  <div class="tip reveal">
+                       <span class="tip-num"><i class="fas fa-flag"></i></span>
+                       <div><h3>Report anything odd</h3><p>Something feels off? Contact support before confirming and your payment stays in escrow.</p></div>
+                  </div>
+             </div>
+        </section>
+
+        <section class="section">
+             <h2 class="section-title reveal">Quick Answers</h2>
+             <div class="mini-faq reveal">
+                  <details>
+                       <summary>Is it safe to buy/sell accounts? <i class="fas fa-chevron-down"></i></summary>
+                       <p>Yes! We use a secure escrow system where payment is held until the buyer confirms they've successfully received the account. All transactions are protected by our GameMarket Guarantee.</p>
+                  </details>
+                  <details>
+                       <summary>How long does a transaction take? <i class="fas fa-chevron-down"></i></summary>
+                       <p>Most transactions complete within 1-2 hours. If pending longer than 24 hours, it may be undergoing additional verification for security purposes.</p>
+                  </details>
+                  <details>
+                       <summary>What if the account isn't as described? <i class="fas fa-chevron-down"></i></summary>
+                       <p>Don't confirm delivery. Contact support and your payment stays safely in escrow while our team reviews the order.</p>
+                  </details>
+                  <details>
+                       <summary>Is my payment information secure? <i class="fas fa-chevron-down"></i></summary>
+                       <p>Absolutely. We use bank-level 256-bit encryption and never store your full payment details. All transactions are processed through PCI-compliant payment gateways.</p>
+                  </details>
+                  <a href="contact.html" class="faq-more">More answers &amp; 24/7 support <i class="fas fa-arrow-right"></i></a>
+             </div>
+        </section>
+
+        <section class="section">
+             <div class="cta-banner reveal">
+                  <div class="cta-floaters" aria-hidden="true">
+                       <svg style="--logo-color:#FA4454; top:14%; left:5%"><use href="#logo-valorant"/></svg>
+                       <svg style="--logo-color:#C28F2C; bottom:12%; left:12%; animation-delay:-3s"><use href="#logo-lol"/></svg>
+                       <svg style="--logo-color:#FFFFFF; top:16%; right:7%; animation-delay:-5s"><use href="#logo-fortnite"/></svg>
+                       <svg style="--logo-color:#DE9B35; bottom:14%; right:14%; animation-delay:-2s"><use href="#logo-csgo"/></svg>
+                       <svg style="--logo-color:#F99E1A; top:50%; left:45%; animation-delay:-7s; opacity:0.06"><use href="#logo-overwatch"/></svg>
+                  </div>
+                  <h2>Ready to Level Up?</h2>
+                  <p>Find your next main, or turn the account you've outgrown into wallet credit.</p>
+                  <div class="actions">
+                       <a href="buy-sell.html" class="cta-button"><i class="fas fa-shopping-cart"></i> Browse Accounts</a>
+                       <a href="buy-sell.html?mode=sell" class="ghost-button"><i class="fas fa-tag"></i> Sell an Account</a>
+                  </div>
              </div>
         </section>
     </main>
@@ -1428,7 +1959,7 @@
 
         // Navigation links (page transition)
         document.addEventListener('click', function(e) {
-              const link = e.target.closest('.nav-link:not(.active), .cta-button, .ghost-button, .footer-col a');
+              const link = e.target.closest('.nav-link:not(.active), .cta-button, .ghost-button, .footer-col a, .cat-card, .faq-more');
               if (!link || !link.href || !link.href.includes('.html')) return;
               if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; // let "open in new tab" work
               e.preventDefault();
@@ -1463,6 +1994,34 @@
         }
 
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Example escrow trade: walks through the steps on a loop
+        (function escrowDemo() {
+              const steps = Array.from(document.querySelectorAll('#escrow-steps li'));
+              const bar = document.getElementById('escrow-bar');
+              const badge = document.getElementById('escrow-badge');
+              const note = document.getElementById('escrow-note');
+              const STAGES = [
+                    ['Payment sent', 'The buyer pays for the account. The money goes to GameMarket, not to the seller.'],
+                    ['In escrow', 'The payment is locked in escrow. Nobody can touch it until the trade is complete.'],
+                    ['Delivered', 'The seller hands over the login details through GameMarket.'],
+                    ['Confirmed', 'The buyer checks the account matches the listing and confirms delivery.'],
+                    ['Complete', 'The seller is paid to their Wallet. Trade complete, everyone happy.']
+              ];
+              let i = 0;
+              function show(n) {
+                    steps.forEach((li, k) => {
+                          li.classList.toggle('done', k < n || n === steps.length - 1);
+                          li.classList.toggle('current', k === n && n !== steps.length - 1);
+                    });
+                    bar.style.width = `${(n / (steps.length - 1)) * 100}%`;
+                    badge.textContent = STAGES[n][0];
+                    note.innerHTML = `<i class="fas fa-shield-alt"></i>${STAGES[n][1]}`;
+              }
+              if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return show(steps.length - 1);
+              show(0);
+              setInterval(() => { i = (i + 1) % steps.length; show(i); }, 2600);
+        })();
     </script>
 </body>
 </html>
