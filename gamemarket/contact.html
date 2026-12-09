@@ -1735,6 +1735,76 @@
                .chatbot-footer { border-radius: 0; }
          }
 
+         /* ===== Help hub: search + topic shortcuts ===== */
+         .help-hub { max-width: 920px; margin: 0.5rem auto 3.5rem; text-align: center; }
+         .hub-title { font-family: var(--pixel-font); font-size: 1.1rem; letter-spacing: 1.5px; line-height: 1.6; margin-bottom: 1.4rem; color: var(--text); }
+         .help-search { display: flex; align-items: center; gap: 0.6rem; max-width: 680px; margin: 0 auto; padding: 0.45rem 0.5rem 0.45rem 1.2rem; border-radius: 999px; background: rgba(26, 26, 46, 0.78); border: 1px solid var(--glass-border); box-shadow: var(--soft-shadow); transition: var(--transition); }
+         .help-search:focus-within { border-color: rgba(0, 255, 136, 0.45); box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.12), var(--soft-shadow); }
+         .help-search > i { color: var(--primary); }
+         .help-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 1rem; padding: 0.55rem 0; }
+         .help-search input::placeholder { color: rgba(176, 176, 255, 0.6); }
+         .help-search input::-webkit-search-cancel-button { filter: invert(1) opacity(0.5); }
+         .help-search-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.45rem; border: 0; border-radius: 999px; padding: 0.65rem 1.2rem; font: inherit; font-weight: 700; cursor: pointer; color: #0a0a12; background: linear-gradient(90deg, var(--primary), #00d4aa); transition: var(--transition); }
+         .help-search-btn:hover { filter: brightness(1.08); }
+         .help-results { max-width: 680px; margin: 0.8rem auto 0; display: grid; gap: 0.5rem; text-align: left; }
+         .help-result { display: flex; align-items: center; gap: 0.85rem; width: 100%; padding: 0.8rem 1rem; border-radius: 12px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: var(--transition); }
+         .help-result:hover, .help-result:focus-visible { border-color: rgba(0, 255, 136, 0.35); transform: translateX(3px); }
+         .help-result > i { width: 1.1rem; text-align: center; color: var(--primary); }
+         .help-result.ask > i { color: #ff4dc4; }
+         .help-result small { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: var(--text-secondary); opacity: 0.85; }
+         .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+         .topic-tile { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); transition: var(--transition); }
+         .topic-tile:hover, .topic-tile:focus-visible { transform: translateY(-3px); border-color: rgba(0, 255, 136, 0.32); box-shadow: var(--hover-shadow); }
+         .topic-tile .ti { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; font-size: 1.1rem; color: var(--primary); background: rgba(0, 255, 136, 0.08); border: 1px solid rgba(0, 255, 136, 0.18); }
+         .topic-tile:nth-child(even) .ti { color: #ff4dc4; background: rgba(255, 0, 170, 0.08); border-color: rgba(255, 0, 170, 0.2); }
+         .topic-tile strong { display: block; font-size: 0.98rem; color: var(--text); }
+         .topic-tile span { display: block; margin-top: 0.15rem; font-size: 0.82rem; color: var(--text-secondary); opacity: 0.85; }
+
+         /* FAQ filters */
+         .faq-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: -1.5rem 0 1.8rem; }
+         .faq-filter { padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(26, 26, 46, 0.6); color: var(--text-secondary); font: inherit; font-size: 0.88rem; cursor: pointer; transition: var(--transition); }
+         .faq-filter:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.18); }
+         .faq-filter.active { color: #0a0a12; background: var(--primary); border-color: var(--primary); font-weight: 700; }
+         .faq-item.hidden { display: none; }
+         .faq-item.flash { border-color: rgba(0, 255, 136, 0.55); box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.12); }
+
+         /* Contact form extras */
+         .contact-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; max-width: 640px; margin: -1.5rem auto 2.2rem; }
+         .contact-way { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.95rem; border-radius: 999px; background: rgba(10, 10, 18, 0.45); border: 1px solid var(--glass-border); color: var(--text-secondary); font: inherit; font-size: 0.88rem; text-decoration: none; transition: var(--transition); }
+         .contact-way i { color: var(--primary); }
+         a.contact-way:hover, button.contact-way:hover { color: var(--text); border-color: rgba(0, 255, 136, 0.3); }
+         button.contact-way { cursor: pointer; }
+         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+         .optional { font-weight: 400; font-size: 0.85em; color: var(--text-secondary); opacity: 0.75; }
+         .form-hint { display: block; margin-top: 0.4rem; font-size: 0.8rem; color: var(--text-secondary); opacity: 0.75; }
+         .form-alt { margin-top: 1rem; text-align: center; font-size: 0.9rem; color: var(--text-secondary); }
+         .form-alt button { padding: 0; border: 0; background: none; color: var(--primary); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+         .draft-note { min-height: 1em; margin-top: 0.5rem; text-align: center; font-size: 0.8rem; color: var(--text-secondary); opacity: 0.75; }
+         .card-email { margin-top: -0.6rem; margin-bottom: 1.2rem; font-size: 0.9rem; color: var(--primary); opacity: 0.9; word-break: break-all; }
+
+         /* Bot extras */
+         .chat-message .ticket-list { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+         .chat-message .ticket-list li { margin: 0.35rem 0; }
+         .chat-message .ticket-list small { opacity: 0.75; }
+
+         @media (max-width: 768px) { .topic-grid { grid-template-columns: repeat(2, 1fr); } }
+         @media (max-width: 560px) {
+               .topic-grid { grid-template-columns: 1fr; gap: 0.6rem; margin-top: 1.4rem; }
+               .topic-tile { padding: 0.75rem 1rem; }
+               .topic-tile .ti { width: 38px; height: 38px; font-size: 1rem; }
+               .form-row { grid-template-columns: 1fr; }
+               .help-search-btn span { display: none; }
+               .help-search-btn { padding: 0.65rem 0.9rem; }
+         }
+
+         /* Off-screen menus and overlays must never make the page scroll sideways */
+         html { overflow-x: hidden; }
+         @supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+         /* The transition overlay is only used by the script */
+         .page-transition { visibility: hidden; }
+         .js .page-transition { visibility: visible; }
+
          /* Gentle fade-up as sections scroll into view */
          .js .reveal {
                opacity: 0;
@@ -1835,6 +1905,26 @@
             </div>
         </header>
 
+        <!-- Help Hub -->
+        <section class="help-hub" aria-labelledby="help-hub-title">
+            <h2 class="hub-title" id="help-hub-title">What do you need help with?</h2>
+            <form class="help-search" id="help-search-form" role="search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="help-search" placeholder="Search: refund, pending order, withdraw…" autocomplete="off" aria-label="Search help topics" maxlength="200">
+                <button type="submit" class="help-search-btn"><i class="fas fa-robot"></i><span>Ask the bot</span></button>
+            </form>
+            <div class="help-results" id="help-results" aria-live="polite"></div>
+
+            <div class="topic-grid">
+                <button type="button" class="topic-tile" data-ask="Transaction status"><span class="ti"><i class="fas fa-receipt"></i></span><span><strong>Orders &amp; Transactions</strong><span>Pending orders, delivery, status</span></span></button>
+                <button type="button" class="topic-tile" data-ask="Payment failed"><span class="ti"><i class="fas fa-credit-card"></i></span><span><strong>Payments &amp; Wallet</strong><span>Declined cards, withdrawals</span></span></button>
+                <button type="button" class="topic-tile" data-ask="Reset password"><span class="ti"><i class="fas fa-key"></i></span><span><strong>Account Access</strong><span>Login problems, password reset</span></span></button>
+                <button type="button" class="topic-tile" data-ask="My account was hacked"><span class="ti"><i class="fas fa-user-shield"></i></span><span><strong>Security</strong><span>Hacked or recovered accounts</span></span></button>
+                <button type="button" class="topic-tile" data-ask="Sell my account"><span class="ti"><i class="fas fa-tag"></i></span><span><strong>Selling</strong><span>Listings, verification, payouts</span></span></button>
+                <button type="button" class="topic-tile" data-ask="Refunds"><span class="ti"><i class="fas fa-undo"></i></span><span><strong>Refunds &amp; Disputes</strong><span>Account not as described</span></span></button>
+            </div>
+        </section>
+
         <!-- Support Options -->
         <div class="support-options">
             <div class="support-card">
@@ -1854,6 +1944,7 @@
                 </div>
                 <h3>Email Support</h3>
                 <p>Contact our dedicated support team directly for personalized assistance. Average response time under 24 hours.</p>
+                <p class="card-email">support@gamemarket.com</p>
                 <button class="support-btn" onclick="location.href='mailto:support@gamemarket.com?subject=Support Request'">
                      <i class="fas fa-paper-plane"></i> Send Email
                 </button>
@@ -1865,17 +1956,24 @@
                  </div>
                  <h3>Help Center</h3>
                  <p>Browse our comprehensive knowledge base with detailed guides and troubleshooting articles.</p>
-                 <button class="support-btn" onclick="window.open('help-center.html', '_blank')">
-                     <i class="fas fa-search"></i> Browse Articles
-                 </button>
+                 <a class="support-btn" href="#faq">
+                     <i class="fas fa-search"></i> Browse FAQs</a>
             </div>
         </div>
 
         <!-- FAQ Section -->
-        <section class="faq-section">
+        <section class="faq-section" id="faq">
             <h2>FREQUENTLY ASKED QUESTIONS</h2>
 
-            <div class="faq-item">
+            <div class="faq-filters" role="group" aria-label="Filter questions">
+                 <button type="button" class="faq-filter active" data-filter="all" aria-pressed="true">All</button>
+                 <button type="button" class="faq-filter" data-filter="buying" aria-pressed="false">Buying</button>
+                 <button type="button" class="faq-filter" data-filter="selling" aria-pressed="false">Selling</button>
+                 <button type="button" class="faq-filter" data-filter="payments" aria-pressed="false">Payments</button>
+                 <button type="button" class="faq-filter" data-filter="security" aria-pressed="false">Security</button>
+            </div>
+
+            <div class="faq-item" data-cat="buying">
                  <button class="faq-question" aria-expanded="false">
                      <h3>Is it safe to buy/sell accounts?</h3>
                      <i class="fas fa-chevron-down"></i>
@@ -1886,7 +1984,7 @@
                  </div>
             </div>
 
-            <div class="faq-item">
+            <div class="faq-item" data-cat="payments">
                  <button class="faq-question" aria-expanded="false">
                      <h3>Why is my transaction pending?</h3>
                      <i class="fas fa-chevron-down"></i>
@@ -1897,7 +1995,7 @@
                  </div>
             </div>
 
-            <div class="faq-item">
+            <div class="faq-item" data-cat="security">
                  <button class="faq-question" aria-expanded="false">
                      <h3>Is my payment information secure?</h3>
                      <i class="fas fa-chevron-down"></i>
@@ -1905,6 +2003,83 @@
                  <div class="faq-answer">
                      <p>Absolutely. We use bank-level 256-bit encryption and never store your full payment details. All transactions are processed through PCI-compliant payment gateways.</p>
                      <button class="faq-ask-bot" data-ask="Is my payment info secure?"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item" data-cat="buying">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>How do I buy an account?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Browse Buy/Sell and filter by game, check the listing and pay. Your money is held in escrow until you receive the account, check it matches, and confirm delivery. Change the password and email right away after you receive it.</p>
+                     <button class="faq-ask-bot" data-ask="How do I buy?"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item" data-cat="buying">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>What if the account isn't as described?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Don't confirm delivery. Note what's wrong (screenshots help) and open a ticket. Because the seller isn't paid until you confirm, our team can review the order and arrange a refund.</p>
+                     <button class="faq-ask-bot" data-ask="Refunds"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item" data-cat="selling">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>How do I sell my account?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Choose Sell on the Buy/Sell page, pick the game and describe the account (rank, skins, region). Our team verifies it before it goes live, and you are paid to your Wallet once the buyer confirms delivery.</p>
+                     <button class="faq-ask-bot" data-ask="Sell my account"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item" data-cat="selling">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>Why isn't my listing live yet?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Every account is manually verified by our team before it goes live. If your listing is still under review, it is normally just in the queue.</p>
+                     <button class="faq-ask-bot" data-ask="Account verification"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item" data-cat="payments">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>When can I withdraw my earnings?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Sale earnings appear in your Wallet once the buyer confirms delivery. Withdrawals can take up to 24 hours while they are verified for security.</p>
+                     <button class="faq-ask-bot" data-ask="Withdraw earnings"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item" data-cat="payments">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>Are there any fees?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Listing prices are set by sellers. Any GameMarket fees are shown clearly before you confirm a purchase or publish a listing, so there are no surprises.</p>
+                     <button class="faq-ask-bot" data-ask="Are there fees?"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item" data-cat="security">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>What should I do if my account was hacked?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Change your GameMarket password and your email password right away, turn on two-factor authentication, and don't confirm any pending deliveries. Then open a ticket so our team can help.</p>
+                     <button class="faq-ask-bot" data-ask="My account was hacked"><i class="fas fa-robot"></i> Ask the bot more</button>
                  </div>
             </div>
         </section>
@@ -1916,14 +2091,22 @@
                   <p>Send us a message and we'll get back to you within 24 hours</p>
               </div>
 
+              <div class="contact-ways">
+                  <a class="contact-way" href="mailto:support@gamemarket.com?subject=Support%20Request"><i class="fas fa-envelope"></i> support@gamemarket.com</a>
+                  <span class="contact-way"><i class="fas fa-clock"></i> Replies in under 24h</span>
+                  <button type="button" class="contact-way" id="ways-open-bot"><i class="fas fa-bolt"></i> Instant answers: chat bot</button>
+              </div>
+
               <form id="contact-form" class="contact-form" novalidate>
-                  <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" maxlength="100" autocomplete="name" required>
-                  </div>
-                  <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required>
+                  <div class="form-row">
+                        <div class="form-group">
+                              <label for="name">Your Name</label>
+                              <input type="text" id="name" name="name" maxlength="100" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                              <label for="email">Email Address</label>
+                              <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required>
+                        </div>
                   </div>
                   <div class="form-group">
                         <label for="subject">Subject</label>
@@ -1931,13 +2114,21 @@
                             <option value="">Select a topic</option>
                             <option value="account">Account Issues</option>
                             <option value="transaction">Transaction Help</option>
+                            <option value="payment">Payments &amp; Wallet</option>
+                            <option value="selling">Selling</option>
+                            <option value="refund">Refund or Dispute</option>
                             <option value="security">Security Concerns</option>
                             <option value="other">Other Questions</option>
                         </select>
                   </div>
                   <div class="form-group">
+                        <label for="order-ref">Order or ticket number <span class="optional">(optional)</span></label>
+                        <input type="text" id="order-ref" name="order_ref" maxlength="40" placeholder="e.g. GM-7KX2QF" autocomplete="off">
+                        <span class="form-hint">Adding it helps us find your order faster.</span>
+                  </div>
+                  <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" maxlength="5000" required></textarea>
+                        <textarea id="message" name="message" rows="5" maxlength="5000" placeholder="What happened, what did you expect, and what have you already tried?" required></textarea>
                         <span class="char-count" id="char-count">0 / 5000</span>
                   </div>
                   <div class="hp-field" aria-hidden="true">
@@ -1947,6 +2138,8 @@
                   <button type="submit" class="support-btn" id="contact-submit">
                         <i class="fas fa-paper-plane"></i> <span>Send Message</span>
                   </button>
+                  <p class="draft-note" id="draft-note" aria-live="polite"></p>
+                  <p class="form-alt">Need an answer right now? <button type="button" id="form-open-bot">Ask the support bot</button></p>
               </form>
         </section>
 
@@ -2250,7 +2443,10 @@
              const state = {
                    flow: null,              // null | 'ask_email' | 'ask_summary'
                    ticket: {},
-                   lastTopic: null,         // last answered intent, used as ticket category
+                   lastTopic: null,         // ticket category of the last answer
+                   lastIntent: null,        // id of the last answered intent, for follow-up questions
+                   orderRef: null,          // order / ticket number the user mentioned
+                   upset: 0,                // frustrated messages in this chat
                    misses: 0,               // unanswered questions in a row
                    busy: false,
                    unread: 0,
@@ -2349,7 +2545,7 @@
                    },
                    {
                         id: 'refund',
-                        category: 'transaction',
+                        category: 'refund',
                         keys: ['refund', 'money back', 'dispute', 'not as described', 'wrong account', 'cancel order', 'cancel', 'chargeback', 'scammed', 'doesnt work', 'didnt get'],
                         answer: () => `Because payments are held in escrow, the seller isn't paid until you confirm. If the account isn't as described:<br><br>
                               1. <strong>Don't confirm delivery</strong><br>
@@ -2443,6 +2639,31 @@
                         chips: ['Open a ticket']
                    },
                    {
+                        id: 'mytickets',
+                        keys: ['my tickets', 'my ticket', 'ticket status', 'check my ticket', 'ticket number', 'previous ticket', 'follow up', 'update on my ticket', 'did you get my message'],
+                        answer: () => {
+                              const list = savedTickets();
+                              if (!list.length) return `I can't see any tickets or messages sent from this device yet.<br><br>If you contacted us from another device, reply to the email we sent you, or tell me your ticket number (it looks like <span class="ticket-ref">GM-XXXXXX</span>) and I'll note it on a new ticket.`;
+                              return `Here's what you've sent us from this device:
+                                    <ul class="ticket-list">${list.slice(-5).reverse().map(t => `<li><span class="ticket-ref">${escapeHtml(t.ref)}</span> <small>${new Date(t.at).toLocaleDateString()}</small><br><small>${escapeHtml(t.summary)}</small></li>`).join('')}</ul>
+                                    Our team replies by email within 24 hours. Need to add something? Open a new ticket and mention the number.`;
+                        },
+                        chips: ['Open a ticket', 'Ask something else']
+                   },
+                   {
+                        id: 'contact_form',
+                        keys: ['contact form', 'send a message', 'send message', 'write a message', 'write to you', 'message form', 'fill a form', 'fill the form'],
+                        answer: () => `Sure! The contact form is on this page. <a href="#contact-form" data-goto-form><strong>Open the form</strong></a> and I'll fill in the topic${state.orderRef ? ' and your order number' : ''} for you.<br><br>Prefer not to type it all again? I can open a ticket with this chat attached instead.`,
+                        chips: ['Open a ticket']
+                   },
+                   {
+                        id: 'account_settings',
+                        category: 'account',
+                        keys: ['change email', 'change my email', 'update email', 'change username', 'change my username', 'delete my account', 'delete account', 'close my account', 'account settings', 'profile'],
+                        answer: () => `Your email and profile details are managed from your account once you <a href="login.html">log in</a>.<br><br>Want to <strong>close your account</strong> or can't change your email yourself? Open a ticket: our team will confirm it's really you and check there are no open orders or wallet balance first.`,
+                        chips: ['Open a ticket', 'Reset password']
+                   },
+                   {
                         id: 'human',
                         keys: ['human', 'agent', 'person', 'representative', 'real person', 'someone', 'support team', 'operator', 'open a ticket', 'ticket', 'still cant log in', 'still can\'t log in', 'missing money', 'escalate', 'manager'],
                         handoff: true
@@ -2457,9 +2678,71 @@
                               • Payment problems<br>
                               • Buying, selling and your wallet<br><br>
                               Pick a topic or just type your question.`,
-                        chips: MAIN_CHIPS
+                        chips: [...MAIN_CHIPS, 'My tickets']
                    }
              ];
+
+             // Short labels for intents, used for "did you mean" chips and the help search
+             const SUGGEST = {
+                   password: 'Reset password', transaction: 'Transaction status', escrow: 'Is it safe?', payment_problem: 'Payment failed',
+                   payment_security: 'Is my payment info secure?', refund: 'Refunds', selling: 'Sell my account', buying: 'How do I buy?',
+                   hacked: 'My account was hacked', wallet: 'Withdraw earnings', verification: 'Account verification', fees: 'Are there fees?',
+                   games: 'Supported games', hours: 'Response times', email: 'Email support', mytickets: 'My tickets',
+                   contact_form: 'Send a message', account_settings: 'Change my email'
+             };
+
+             const STOP = new Set(['what', 'when', 'with', 'have', 'this', 'that', 'your', 'from', 'will', 'does', 'there', 'about', 'would', 'could', 'should', 'please', 'they', 'them', 'just', 'like', 'want', 'need', 'know', 'help', 'some', 'been', 'into', 'here', 'where', 'which', 'mine', 'thing', 'still', 'really']);
+
+             // Loose match for questions the main matcher couldn't place: shared word stems
+             function suggestFor(message) {
+                   const words = normalize(message).split(' ').filter(w => w.length >= 4 && !STOP.has(w));
+                   if (!words.length) return [];
+                   return Object.entries(SUGGEST).map(([id, label]) => {
+                        const intent = INTENTS.find(i => i.id === id);
+                        const keyWords = intent.keys.flatMap(k => normalize(k).split(' ')).filter(k => k.length >= 4 && !STOP.has(k));
+                        return [label, words.filter(w => keyWords.some(k => k.slice(0, 4) === w.slice(0, 4))).length];
+                   }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+             }
+
+             // Order or ticket numbers: "GM-7KX2QF", "#48213", "order 552190"
+             function findOrderRef(raw) {
+                   const gm = raw.match(/\bGM-[A-Z0-9]{6}\b/i);
+                   if (gm) return gm[0].toUpperCase();
+                   const hash = raw.match(/#\s?([A-Z0-9-]*\d[A-Z0-9-]*)/i);
+                   if (hash && hash[1].length >= 4 && hash[1].length <= 20) return hash[1].toUpperCase();
+                   if (/\b(order|transaction|trade|purchase)\b/i.test(raw)) {
+                        const id = raw.match(/\b(?=[A-Z0-9-]*\d)[A-Z0-9-]{5,20}\b/i);
+                        if (id && !/^\d{1,2}(h|hrs?|hours?)?$/i.test(id[0])) return id[0].toUpperCase();
+                   }
+                   return null;
+             }
+
+             const UPSET_RE = /\b(wtf|useless|worst|terrible|ridiculous|awful|angry|annoyed|frustrated|frustrating|furious|unacceptable|joke|pathetic|fed up|sick of)\b|!{3,}/i;
+             const HOW_LONG_RE = /\b(how long|how much time|when will|how many (hours|days)|eta|still waiting)\b/i;
+             const NOT_WORKING_RE = /\b(didnt work|did not work|doesnt work|does not work|not working|still not|still the same|no luck|tried that|already tried|already did|still cant|still can not|nothing happened)\b/i;
+             const YES_RE = /^(yes|yeah|yep|yup|sure|ok|okay|please|yes please|do it|go ahead|ok please)[.! ]*$/i;
+
+             function savedTickets() {
+                   try { return JSON.parse(localStorage.getItem('gm_ticket_list') || '[]'); } catch { return []; }
+             }
+
+             function saveTicket(ref, summary, category) {
+                   const list = [...savedTickets(), { ref, at: Date.now(), summary: String(summary).slice(0, 90), category }].slice(-10);
+                   localStorage.setItem('gm_ticket_list', JSON.stringify(list));
+             }
+
+             // Timing answers for "how long?" asked right after a topic
+             const HOW_LONG = {
+                   transaction: `Typical timings:<br><br>• Digital items: usually instant<br>• Trades: 1-2 hours<br>• Payment verification: up to 24 hours<br><br>Past 24 hours, a person should look at it and I can open a ticket.`,
+                   over24: null,
+                   wallet: `Withdrawals can take <strong>up to 24 hours</strong> while they're verified for security. Sale earnings appear as soon as the buyer confirms delivery.`,
+                   password: `Reset emails usually arrive within a few minutes. Nothing after 10 minutes? Check spam and promotions, then let me know and I'll get a person to help.`,
+                   verification: `Listings go live once our team has reviewed them; it's normally just a queue. Extra security checks can add up to 24 hours.`,
+                   selling: `Listings go live once our team has verified them, and you're paid to your Wallet as soon as the buyer confirms delivery. Withdrawals can then take up to 24 hours.`,
+                   refund: `Our team replies to tickets in <strong>under 24 hours</strong> on average, and your payment stays in escrow while they review it.`,
+                   hacked: `Our team replies to tickets in <strong>under 24 hours</strong> on average. Until then, don't confirm any deliveries: escrow keeps the payment safe.`,
+                   payment_problem: `Temporary bank holds are usually released by your bank within a few business days. If you were charged twice, open a ticket and we'll check it.`
+             };
 
              /* ---------- matching ---------- */
              const normalize = (s) => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9:/\s-]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -2644,7 +2927,9 @@
                         • Account issues<br>
                         • Transaction status<br>
                         • Security questions<br>
-                        • Payment problems<br><br>
+                        • Payment problems<br>
+                        • Checking your tickets<br><br>
+                        Tip: include your order number (like <em>GM-7KX2QF</em>) and I'll attach it to your request.<br><br>
                         What can I help you with today?`, { intent: 'welcome', chips: MAIN_CHIPS });
              }
 
@@ -2671,11 +2956,12 @@
                         }
                         state.ticket.email = email;
                         state.flow = 'ask_summary';
-                        return botReply(`Thanks! Now, in a sentence or two, <strong>what's the problem?</strong> Include an order number if you have one.`, { intent: 'handoff', chips: ['Cancel'] });
+                        return botReply(`Thanks! Now, in a sentence or two, <strong>what's the problem?</strong> ${state.orderRef ? `I've already noted order <strong>${escapeHtml(state.orderRef)}</strong>.` : 'Include an order number if you have one.'}`, { intent: 'handoff', chips: ['Cancel'] });
                    }
 
                    if (state.flow === 'ask_summary') {
                         state.ticket.summary = text.trim().slice(0, 2000);
+                        state.orderRef = state.orderRef || findOrderRef(text);
                         state.flow = null;
                         await createTicket();
                    }
@@ -2692,6 +2978,7 @@
                    const recent = JSON.parse(localStorage.getItem('gm_tickets') || '[]').filter(t => Date.now() - t < 3600e3);
                    let ok = false;
                    if (recent.length < 3) {
+                        state.busy = true; // ignore new messages until the ticket is saved
                         botStatus.textContent = 'Creating ticket…';
                         ok = await dbInsert('support_tickets', {
                               ref,
@@ -2699,16 +2986,19 @@
                               email: state.ticket.email,
                               category: state.ticket.category,
                               summary: state.ticket.summary,
+                              order_ref: state.orderRef,
                               transcript
                         });
+                        state.busy = false;
                         if (ok) localStorage.setItem('gm_tickets', JSON.stringify([...recent, Date.now()]));
                    }
 
                    if (ok) {
                         if (window.Sentry) Sentry.addBreadcrumb({ category: 'chatbot', message: `ticket created ${ref}` });
+                        saveTicket(ref, state.ticket.summary, state.ticket.category);
                         await botReply(`✅ Done! Your ticket is <span class="ticket-ref">${ref}</span><br><br>
                               Our team will email <strong>${escapeHtml(state.ticket.email)}</strong> within 24 hours. They can see this chat, so you won't need to repeat yourself.<br><br>
-                              Keep the ticket number in case you need to follow up.`, { intent: 'ticket_created', chips: ['Ask something else'] });
+                              Keep the ticket number in case you need to follow up. You can ask me for <em>my tickets</em> any time.`, { intent: 'ticket_created', chips: ['Ask something else', 'My tickets'] });
                    } else {
                         const body = encodeURIComponent(`Ticket summary: ${state.ticket.summary}\n\nReply to: ${state.ticket.email}`);
                         await botReply(`I couldn't create the ticket automatically${recent.length >= 3 ? ' (you\'ve opened several in the last hour)' : ''}. Please
@@ -2727,6 +3017,19 @@
 
                    if (state.flow) return continueHandoff(message);
 
+                   const ref = findOrderRef(message);
+                   const isNewRef = ref && ref !== state.orderRef;
+                   if (ref) state.orderRef = ref;
+                   const upset = UPSET_RE.test(message) || (message.length > 12 && message === message.toUpperCase() && /[A-Z]{4}/.test(message));
+                   if (upset) {
+                        state.upset++;
+                        if (window.Sentry) Sentry.addBreadcrumb({ category: 'chatbot', message: 'user frustrated' });
+                   }
+                   const empathy = upset ? `I'm really sorry you're dealing with this. Let's get it sorted. 🙏<br><br>` : '';
+                   const refNote = isNewRef ? `📌 Noted: order <strong>${escapeHtml(ref)}</strong>. I'll attach it if we open a ticket.<br><br>` : '';
+                   const wordCount = normalize(message).split(' ').length;
+                   const lastBot = [...history].reverse().find(m => m.sender === 'bot');
+
                    // Chips that should always go straight to a person, with the right ticket category
                    const HANDOFF_CHIPS = { "still can't log in": 'account', 'missing money': 'payment', "it's been over 24 hours": null };
                    const chipKey = message.toLowerCase();
@@ -2744,7 +3047,32 @@
                         return startHandoff();
                    }
 
-                   if (/^(ask something else|not now|no,? that'?s all)$/i.test(message) && (!intent || intent.id !== 'bye')) {
+                   // "yes" right after the bot offered a ticket
+                   if (YES_RE.test(message) && lastBot && (lastBot.chips || []).includes('Open a ticket')) {
+                        state.misses = 0;
+                        return startHandoff();
+                   }
+
+                   // Follow-ups to the previous answer: "how long?", "that didn't work"
+                   const prev = state.lastIntent;
+                   if (prev && wordCount <= 8 && HOW_LONG_RE.test(message) && (!intent || intent.id === prev || intent.id === 'hours' || intent.id === 'over24')) {
+                        const answer = HOW_LONG[prev];
+                        if (answer) {
+                              return botReply(empathy + answer, { intent: `${prev}_howlong`, chips: ['Open a ticket', 'Ask something else'], rateable: true });
+                        }
+                   }
+                   if (prev && wordCount <= 8 && NOT_WORKING_RE.test(message) && !(intent && intent.handoff)) {
+                        state.misses = 0;
+                        if (['buying', 'escrow', 'games'].includes(prev)) {
+                              const refund = INTENTS.find(i => i.id === 'refund');
+                              state.lastTopic = 'refund';
+                              state.lastIntent = 'refund';
+                              return botReply(empathy + refNote + refund.answer(), { intent: 'refund', chips: refund.chips, rateable: true });
+                        }
+                        return botReply(`${empathy}Sorry that didn't fix it. Since you've already tried the usual steps, the quickest way forward is a person from our team. They'll see this whole chat${state.orderRef ? ` and order <strong>${escapeHtml(state.orderRef)}</strong>` : ''}.<br><br>Shall I open a ticket?`, { intent: 'not_resolved', chips: ['Open a ticket', 'Ask something else'] });
+                   }
+
+                   if (/^(ask something else|not now|no|nope|no thanks|no,? that'?s all)$/i.test(message) && (!intent || intent.id !== 'bye')) {
                         return botReply(`Sure! What else would you like to know?`, { intent: 'menu', chips: MAIN_CHIPS });
                    }
 
@@ -2767,11 +3095,31 @@
                         state.misses = 0;
                         if (intent.category) state.lastTopic = intent.category;
                         const social = ['greeting', 'thanks', 'bye'].includes(intent.id);
-                        return botReply(intent.answer(), { intent: intent.id, chips: intent.chips, rateable: !social });
+                        if (!social) state.lastIntent = intent.id;
+                        let chips = intent.chips;
+                        if (upset && !chips.includes('Talk to a human') && !chips.includes('Open a ticket')) chips = [...chips, 'Talk to a human'];
+                        return botReply(empathy + refNote + intent.answer(), { intent: intent.id, chips, rateable: !social });
                    }
 
-                   // Unknown question
+                   // Only an order number, or an upset message we couldn't place
+                   if (isNewRef && wordCount <= 4) {
+                        return botReply(`${refNote}What's going on with this order?`, { intent: 'order_ref', chips: ["It's still pending", 'Not as described', 'Payment problem', 'Open a ticket'] });
+                   }
+                   if (upset) {
+                        return botReply(`${empathy}${refNote}I want to make sure a person looks at this properly. I can open a ticket with this chat attached so you don't have to repeat yourself.`, { intent: 'upset', chips: ['Open a ticket', ...MAIN_CHIPS.slice(0, 2)] });
+                   }
+
+                   // Unknown question: suggest the closest topics first
                    state.misses++;
+                   const guesses = suggestFor(message);
+                   if (guesses.length) {
+                        const again = state.misses >= 2;
+                        if (again) state.misses = 0;
+                        return botReply(again
+                              ? `${refNote}Sorry, I'm still not sure. Is it one of these, or shall I open a ticket so a person can answer?`
+                              : `${refNote}I'm not 100% sure what you mean. Is it one of these?`,
+                              { intent: 'did_you_mean', chips: [...guesses, again ? 'Open a ticket' : 'Talk to a human'] });
+                   }
                    if (state.misses >= 2) {
                         state.misses = 0;
                         return botReply(`I'm not sure I understood that one, sorry! I can open a ticket so a person from our team can answer, or you can pick a topic below.`, { intent: 'fallback_handoff', chips: ['Open a ticket', ...MAIN_CHIPS.slice(0, 3)] });
@@ -2802,6 +3150,9 @@
                    state.ticket = {};
                    state.misses = 0;
                    state.lastTopic = null;
+                   state.lastIntent = null;
+                   state.orderRef = null;
+                   state.upset = 0;
                    sessionId = newSessionId();
                    localStorage.setItem(SESSION_KEY, sessionId);
                    persist();
@@ -2830,11 +3181,88 @@
                    if (chatbotContainer.classList.contains('active')) closeChat();
              });
 
-             // FAQ "Ask the bot more" buttons
-             document.querySelectorAll('.faq-ask-bot').forEach(btn => btn.addEventListener('click', () => {
+             // Open the chat and ask a question for the user
+             function askBot(text) {
                    openChat();
-                   setTimeout(() => handleUserMessage(btn.dataset.ask), 350);
-             }));
+                   setTimeout(() => handleUserMessage(text), 350);
+             }
+
+             // FAQ "Ask the bot more" buttons and topic tiles
+             document.querySelectorAll('.faq-ask-bot, .topic-tile').forEach(btn => btn.addEventListener('click', () => askBot(btn.dataset.ask)));
+             document.getElementById('form-open-bot').addEventListener('click', openChat);
+             document.getElementById('ways-open-bot').addEventListener('click', openChat);
+
+             // Links inside bot answers that jump to the contact form
+             chatbotBody.addEventListener('click', (e) => {
+                   const link = e.target.closest('[data-goto-form]');
+                   if (!link) return;
+                   e.preventDefault();
+                   prefillContactForm();
+             });
+
+             /* ---------- FAQ filters ---------- */
+             const faqItems = [...document.querySelectorAll('.faq-item')];
+             const faqFilters = [...document.querySelectorAll('.faq-filter')];
+             function setFaqFilter(cat) {
+                   faqFilters.forEach(f => { const on = f.dataset.filter === cat; f.classList.toggle('active', on); f.setAttribute('aria-pressed', String(on)); });
+                   faqItems.forEach(item => item.classList.toggle('hidden', cat !== 'all' && item.dataset.cat !== cat));
+             }
+             faqFilters.forEach(f => f.addEventListener('click', () => setFaqFilter(f.dataset.filter)));
+
+             function openFaq(item) {
+                   setFaqFilter('all');
+                   item.classList.add('active', 'in-view', 'flash');
+                   item.querySelector('.faq-question').setAttribute('aria-expanded', 'true');
+                   item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                   setTimeout(() => item.classList.remove('flash'), 1800);
+             }
+
+             /* ---------- help search ---------- */
+             const helpSearch = document.getElementById('help-search');
+             const helpResults = document.getElementById('help-results');
+
+             function resultButton(icon, title, note, extraClass) {
+                   const b = document.createElement('button');
+                   b.type = 'button';
+                   b.className = `help-result ${extraClass || ''}`;
+                   b.innerHTML = `<i class="fas ${icon}" aria-hidden="true"></i><span><strong></strong><small></small></span>`;
+                   b.querySelector('strong').textContent = title;
+                   b.querySelector('small').textContent = note;
+                   return b;
+             }
+
+             function searchHelp(query) {
+                   helpResults.innerHTML = '';
+                   const text = normalize(query);
+                   if (text.length < 2) return;
+                   const words = text.split(' ').filter(w => w.length > 2 && !STOP.has(w));
+                   const hits = faqItems.map(item => {
+                        const title = item.querySelector('h3').textContent;
+                        const t = normalize(title), body = normalize(item.querySelector('.faq-answer p').textContent);
+                        const score = words.reduce((s, w) => s + (t.includes(w) ? 2 : body.includes(w) ? 1 : 0), 0);
+                        return { item, title, score };
+                   }).filter(h => h.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+
+                   hits.forEach(h => {
+                        const b = resultButton('fa-circle-question', h.title, 'From the FAQ');
+                        b.addEventListener('click', () => openFaq(h.item));
+                        helpResults.appendChild(b);
+                   });
+
+                   const { intent } = classify(query);
+                   const label = intent && SUGGEST[intent.id];
+                   const ask = resultButton('fa-robot', `Ask the bot: “${query.trim().slice(0, 80)}”`, label ? `Instant answer about: ${label}` : 'Instant answer, or a ticket to our team if needed', 'ask');
+                   ask.addEventListener('click', () => askBot(query.trim()));
+                   helpResults.appendChild(ask);
+             }
+
+             let searchTimer;
+             helpSearch.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => searchHelp(helpSearch.value), 150); });
+             document.getElementById('help-search-form').addEventListener('submit', (e) => {
+                   e.preventDefault();
+                   const q = helpSearch.value.trim();
+                   if (q) askBot(q.slice(0, 500));
+             });
 
              // Restore the previous conversation, or greet a new visitor
              if (history.length) {
@@ -2866,6 +3294,49 @@
              messageField.addEventListener('input', () => {
                    charCount.textContent = `${messageField.value.length} / 5000`;
              });
+
+             // Keep an unsent message as a draft on this device
+             const DRAFT_KEY = 'gm_contact_draft';
+             const draftFields = ['name', 'email', 'subject', 'order-ref', 'message'].map(id => document.getElementById(id));
+             const draftNote = document.getElementById('draft-note');
+             let draftTimer;
+             const saveDraft = () => {
+                   clearTimeout(draftTimer);
+                   draftTimer = setTimeout(() => {
+                        const draft = Object.fromEntries(draftFields.map(f => [f.id, f.value]));
+                        if (Object.values(draft).some(v => v)) {
+                              localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+                              draftNote.textContent = 'Draft saved on this device';
+                        } else {
+                              localStorage.removeItem(DRAFT_KEY);
+                              draftNote.textContent = '';
+                        }
+                   }, 400);
+             };
+             draftFields.forEach(f => f.addEventListener(f.tagName === 'SELECT' ? 'change' : 'input', saveDraft));
+             try {
+                   const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+                   if (draft) {
+                        draftFields.forEach(f => { if (draft[f.id]) f.value = draft[f.id]; });
+                        if (!contactForm.subject.value) contactForm.subject.value = '';
+                        charCount.textContent = `${messageField.value.length} / 5000`;
+                        if (draft.message) draftNote.textContent = 'We restored your unsent message';
+                   }
+             } catch { localStorage.removeItem(DRAFT_KEY); }
+
+             // Fill the form from the chat: topic and order number, then take the user there
+             function prefillContactForm() {
+                   const TOPIC = { account: 'account', transaction: 'transaction', buying: 'transaction', payment: 'payment', selling: 'selling', refund: 'refund', security: 'security' };
+                   const subject = document.getElementById('subject');
+                   if (!subject.value) subject.value = TOPIC[state.lastTopic] || 'other';
+                   const order = document.getElementById('order-ref');
+                   if (state.orderRef && !order.value) order.value = state.orderRef;
+                   saveDraft();
+                   if (window.innerWidth <= 768) closeChat();
+                   contactForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                   const first = draftFields.find(f => !f.value) || messageField;
+                   setTimeout(() => first.focus({ preventScroll: true }), 600);
+             }
 
              function showAlert({ ok, title, html }) {
                    const alertEl = document.getElementById('custom-alert');
@@ -2908,6 +3379,7 @@
                          email: data.email.trim(),
                          subject: data.subject,
                          message: data.message.trim(),
+                         order_ref: (data.order_ref || '').trim().slice(0, 40) || null,
                          page: location.pathname.slice(0, 200)
                    });
 
@@ -2916,13 +3388,16 @@
 
                    if (ok) {
                          localStorage.setItem('gm_contact_last', String(Date.now()));
+                         localStorage.removeItem(DRAFT_KEY);
+                         draftNote.textContent = '';
+                         saveTicket(ref, `Contact form: ${contactForm.subject.selectedOptions[0].textContent}`, data.subject);
                          // Show custom alert instead of default alert
                          showAlert({ ok: true, title: 'Thank You!', html: `Your message has been sent successfully. We'll respond within 24 hours.<br><span class="ticket-ref">${ref}</span>` });
                          // Reset form
                          this.reset();
                          charCount.textContent = '0 / 5000';
                    } else {
-                         const body = encodeURIComponent(`Name: ${data.name}\nTopic: ${data.subject}\n\n${data.message}`);
+                         const body = encodeURIComponent(`Name: ${data.name}\nTopic: ${data.subject}${data.order_ref ? `\nOrder: ${data.order_ref}` : ''}\n\n${data.message}`);
                          showAlert({
                                ok: false,
                                title: 'Not sent',
@@ -2955,7 +3430,7 @@
              });
 
              // Scroll reveal
-             const revealEls = document.querySelectorAll('.support-card, .faq-item, .connect-section, .connect-section-original, .status-bar');
+             const revealEls = document.querySelectorAll('.support-card, .topic-tile, .faq-item, .connect-section, .connect-section-original, .status-bar');
              if ('IntersectionObserver' in window) {
                    let ioFired = false;
                    const io = new IntersectionObserver((entries) => entries.forEach(entry => {
