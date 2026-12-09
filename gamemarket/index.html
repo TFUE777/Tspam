@@ -116,6 +116,10 @@
                overflow: hidden;
          }
 
+         /* The loading screen only exists when scripts run; otherwise it must never cover the page */
+         .page-transition { visibility: hidden; }
+         .js .page-transition { visibility: visible; }
+
          .transition-content {
                position: relative;
                text-align: center;
@@ -1747,14 +1751,14 @@
                        <span class="escrow-badge" id="escrow-badge">Payment sent</span>
                   </div>
                   <ol class="escrow-steps" id="escrow-steps">
-                       <li><i class="fas fa-credit-card"></i><span>Buyer pays</span></li>
+                       <li class="current"><i class="fas fa-credit-card"></i><span>Buyer pays</span></li>
                        <li><i class="fas fa-lock"></i><span>Held in escrow</span></li>
                        <li><i class="fas fa-key"></i><span>Account delivered</span></li>
                        <li><i class="fas fa-user-check"></i><span>Buyer confirms</span></li>
                        <li><i class="fas fa-coins"></i><span>Seller paid</span></li>
                   </ol>
                   <div class="escrow-progress"><div class="escrow-bar" id="escrow-bar"></div></div>
-                  <p class="escrow-note" id="escrow-note"></p>
+                  <p class="escrow-note" id="escrow-note"><i class="fas fa-shield-alt"></i>The buyer pays for the account. The money goes to GameMarket, not to the seller.</p>
              </div>
         </section>
 
@@ -1819,10 +1823,10 @@
                         <div class="game-panel-body">
                              <h3 id="game-panel-title">Valorant</h3>
                              <span class="genre" id="game-panel-genre">Tactical FPS</span>
-                             <p id="game-panel-desc"></p>
-                             <ul class="game-tags" id="game-panel-tags"></ul>
+                             <p id="game-panel-desc">Skip the grind with ranked-ready accounts, rare weapon skin collections and unlocked agents.</p>
+                             <ul class="game-tags" id="game-panel-tags"><li><i class="fas fa-check"></i>Ranked accounts</li><li><i class="fas fa-check"></i>Rare skins</li><li><i class="fas fa-check"></i>Agents unlocked</li></ul>
                              <div class="game-panel-actions">
-                                  <a href="buy-sell.html?game=valorant" class="cta-button" id="game-panel-buy"><i class="fas fa-shopping-cart"></i> <span>Browse Accounts</span></a>
+                                  <a href="buy-sell.html?game=valorant" class="cta-button" id="game-panel-buy"><i class="fas fa-shopping-cart"></i> <span>Browse Valorant Accounts</span></a>
                                   <a href="buy-sell.html?mode=sell&amp;game=valorant" class="ghost-button" id="game-panel-sell"><i class="fas fa-tag"></i> Sell Yours</a>
                              </div>
                         </div>
@@ -1832,7 +1836,7 @@
                     <div class="games-strip">
                         <p class="games-strip-title">Supported Games</p>
                         <div class="marquee">
-                             <div class="marquee-track" id="marquee-track"></div>
+                             <div class="marquee-track" id="marquee-track"><div style="display:flex;gap:1rem"><a href="#games" class="strip-item" data-jump="valorant" style="--logo-color:#FA4454"><svg class="" aria-hidden="true"><use href="#logo-valorant"></use></svg><span>Valorant</span></a><a href="#games" class="strip-item" data-jump="lol" style="--logo-color:#C28F2C"><svg class="" aria-hidden="true"><use href="#logo-lol"></use></svg><span>League of Legends</span></a><a href="#games" class="strip-item" data-jump="fortnite" style="--logo-color:#FFFFFF"><svg class="" aria-hidden="true"><use href="#logo-fortnite"></use></svg><span>Fortnite</span></a><a href="#games" class="strip-item" data-jump="csgo" style="--logo-color:#DE9B35"><svg class="" aria-hidden="true"><use href="#logo-csgo"></use></svg><span>CS:GO</span></a><a href="#games" class="strip-item" data-jump="overwatch" style="--logo-color:#F99E1A"><svg class="" aria-hidden="true"><use href="#logo-overwatch"></use></svg><span>Overwatch</span></a></div><div style="display:flex;gap:1rem" aria-hidden="true"><a tabindex="-1" href="#games" class="strip-item" data-jump="valorant" style="--logo-color:#FA4454"><svg class="" aria-hidden="true"><use href="#logo-valorant"></use></svg><span>Valorant</span></a><a tabindex="-1" href="#games" class="strip-item" data-jump="lol" style="--logo-color:#C28F2C"><svg class="" aria-hidden="true"><use href="#logo-lol"></use></svg><span>League of Legends</span></a><a tabindex="-1" href="#games" class="strip-item" data-jump="fortnite" style="--logo-color:#FFFFFF"><svg class="" aria-hidden="true"><use href="#logo-fortnite"></use></svg><span>Fortnite</span></a><a tabindex="-1" href="#games" class="strip-item" data-jump="csgo" style="--logo-color:#DE9B35"><svg class="" aria-hidden="true"><use href="#logo-csgo"></use></svg><span>CS:GO</span></a><a tabindex="-1" href="#games" class="strip-item" data-jump="overwatch" style="--logo-color:#F99E1A"><svg class="" aria-hidden="true"><use href="#logo-overwatch"></use></svg><span>Overwatch</span></a></div></div>
                         </div>
                     </div>
              </div>
@@ -1910,7 +1914,7 @@
              </div>
              <div class="footer-col">
                   <h4>Games</h4>
-                  <ul id="footer-games"></ul>
+                  <ul id="footer-games"><li><a href="buy-sell.html?game=valorant" style="--logo-color:#FA4454"><svg class="" aria-hidden="true"><use href="#logo-valorant"></use></svg> Valorant</a></li><li><a href="buy-sell.html?game=lol" style="--logo-color:#C28F2C"><svg class="" aria-hidden="true"><use href="#logo-lol"></use></svg> League of Legends</a></li><li><a href="buy-sell.html?game=fortnite" style="--logo-color:#FFFFFF"><svg class="" aria-hidden="true"><use href="#logo-fortnite"></use></svg> Fortnite</a></li><li><a href="buy-sell.html?game=csgo" style="--logo-color:#DE9B35"><svg class="" aria-hidden="true"><use href="#logo-csgo"></use></svg> CS:GO</a></li><li><a href="buy-sell.html?game=overwatch" style="--logo-color:#F99E1A"><svg class="" aria-hidden="true"><use href="#logo-overwatch"></use></svg> Overwatch</a></li></ul>
              </div>
              <div class="footer-col">
                   <h4>Marketplace</h4>
@@ -1923,7 +1927,7 @@
              </div>
         </div>
         <div class="footer-bottom">
-             &copy; <span id="year"></span> GameMarket. All rights reserved.<br>
+             &copy; <span id="year">2026</span> GameMarket. All rights reserved.<br>
              Game names and logos are trademarks of their respective owners. GameMarket is not affiliated with or endorsed by any game publisher.
         </div>
     </footer>
