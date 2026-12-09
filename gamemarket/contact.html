@@ -86,121 +86,6 @@
          ::-webkit-scrollbar-thumb { background: linear-gradient(var(--primary-dark), rgba(255, 0, 170, 0.6)); border-radius: 8px; }
          ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
 
-         /* Enhanced Cyberpunk Page Transition */
-         .page-transition {
-               position: fixed;
-               top: 0;
-               left: 0;
-               width: 100%;
-               height: 100%;
-               background: #000;
-               z-index: 9999;
-               transform: translateY(100%);
-               pointer-events: none;
-               display: flex;
-               flex-direction: column;
-               justify-content: center;
-               align-items: center;
-               gap: 2rem;
-               overflow: hidden;
-         }
-
-         .transition-content {
-               position: relative;
-               text-align: center;
-               z-index: 2;
-               width: 100%;
-               display: flex;
-               flex-direction: column;
-               align-items: center;
-               justify-content: center;
-         }
-
-         .transition-icons {
-               display: flex;
-               justify-content: center;
-               align-items: center;
-               gap: 2rem;
-               margin-bottom: 2rem;
-               position: relative;
-               z-index: 2;
-               width: 100%;
-         }
-
-         .transition-icon {
-               font-size: 3rem;
-               color: var(--primary);
-               opacity: 0;
-               transform: translateY(20px);
-               animation: iconPulse 2s infinite ease-in-out;
-               text-shadow: 0 0 8px rgba(0, 255, 136, 0.35);
-               width: 60px;
-               height: 60px;
-               display: flex;
-               align-items: center;
-               justify-content: center;
-         }
-
-         @keyframes iconPulse {
-               0%, 100% {
-                   transform: translateY(0) scale(1);
-                   opacity: 1;
-                   text-shadow: 0 0 8px rgba(0, 255, 136, 0.35);
-               }
-               50% {
-                   transform: translateY(-10px) scale(1.1);
-                   opacity: 0.9;
-                   text-shadow: 0 0 12px rgba(0, 255, 136, 0.45);
-               }
-         }
-
-         .transition-icon:nth-child(1) { animation-delay: 0.1s; }
-         .transition-icon:nth-child(2) { animation-delay: 0.3s; }
-         .transition-icon:nth-child(3) { animation-delay: 0.5s; }
-         .transition-icon:nth-child(4) { animation-delay: 0.7s; }
-
-         .transition-text {
-               color: var(--primary);
-               font-size: 1.5rem;
-               font-weight: 600;
-               opacity: 0;
-               transform: translateY(20px);
-               text-align: center;
-               max-width: 80%;
-               margin: 0 auto;
-               font-family: var(--pixel-font);
-               text-transform: uppercase;
-               letter-spacing: 2px;
-         }
-
-         .transition-bg-effect {
-               position: absolute;
-               width: 200%;
-               height: 200%;
-               background: radial-gradient(circle at center, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
-               animation: rotateEffect 15s linear infinite;
-               opacity: 0.5;
-         }
-
-         .transition-grid {
-               position: absolute;
-               top: 0;
-               left: 0;
-               width: 100%;
-               height: 100%;
-               background-image:
-                   linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px),
-                   linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
-               background-size: 40px 40px;
-               opacity: 0.3;
-               z-index: 1;
-         }
-
-         @keyframes rotateEffect {
-               0% { transform: rotate(0deg); }
-               100% { transform: rotate(360deg); }
-         }
-
          /* Cyberpunk Animated Background */
          body::before {
                content: '';
@@ -1801,9 +1686,6 @@
          html { overflow-x: hidden; }
          @supports (overflow: clip) { html, body { overflow-x: clip; } }
 
-         /* The transition overlay is only used by the script */
-         .page-transition { visibility: hidden; }
-         .js .page-transition { visibility: visible; }
 
          /* Gentle fade-up as sections scroll into view */
          .js .reveal {
@@ -1825,23 +1707,179 @@
                    scroll-behavior: auto !important;
                }
          }
+
+         /* ===== GameMarket page transition: the same on every page ===== */
+         .gm-warp { position: fixed; inset: 0; z-index: 10000; pointer-events: none; visibility: hidden; overflow: hidden; }
+         .js .gm-warp { visibility: visible; }
+         .gm-warp.active { pointer-events: auto; }
+         .gm-warp.instant, .gm-warp.instant * { transition: none !important; }
+         .warp-panel {
+               position: absolute; top: 0; bottom: 0; width: 50.5%;
+               background-color: #04070a;
+               background-image:
+                   linear-gradient(rgba(0, 255, 136, 0.07) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(0, 255, 136, 0.07) 1px, transparent 1px),
+                   radial-gradient(70% 60% at 100% 50%, rgba(0, 255, 136, 0.10), transparent 70%);
+               background-size: 34px 34px, 34px 34px, 100% 100%;
+               transition: transform 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+         }
+         .warp-panel.left { left: 0; transform: translateX(-102%); }
+         .warp-panel.right { right: 0; transform: translateX(102%); background-image:
+                   linear-gradient(rgba(0, 255, 136, 0.07) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(0, 255, 136, 0.07) 1px, transparent 1px),
+                   radial-gradient(70% 60% at 0% 50%, rgba(0, 255, 136, 0.10), transparent 70%); }
+         .warp-panel::after {
+               content: ''; position: absolute; top: 0; bottom: 0; width: 2px;
+               background: linear-gradient(to bottom, transparent, #00ff88 18%, #00e5ff 50%, #00ff88 82%, transparent);
+               box-shadow: 0 0 16px rgba(0, 255, 136, 0.55);
+         }
+         .warp-panel.left::after { right: 0; }
+         .warp-panel.right::after { left: 0; }
+         .warp-panel::before {
+               content: ''; position: absolute; top: calc(50% - 1px); width: 26%; height: 2px;
+               background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.5));
+         }
+         .warp-panel.left::before { right: 0; }
+         .warp-panel.right::before { left: 0; transform: scaleX(-1); }
+         .gm-warp.closed .warp-panel { transform: translateX(0); }
+
+         .warp-scan {
+               position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s ease;
+               background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.28) 3px 4px);
+         }
+         .warp-sweep {
+               position: absolute; left: 0; right: 0; top: -140px; height: 140px; opacity: 0;
+               background: linear-gradient(to bottom, transparent, rgba(0, 255, 136, 0.10), transparent);
+         }
+         .gm-warp.closed .warp-scan { opacity: 0.6; }
+         .gm-warp.closed .warp-sweep { opacity: 1; animation: warpSweep 1.2s linear infinite; }
+
+         .warp-core {
+               position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
+               opacity: 0; transform: scale(0.94); transition: opacity 0.2s ease, transform 0.3s ease;
+         }
+         .gm-warp.closed .warp-core { opacity: 1; transform: none; transition-delay: 0.28s; }
+         .warp-ring { position: relative; width: 92px; height: 92px; display: grid; place-items: center; }
+         .warp-ring::before {
+               content: ''; position: absolute; inset: 0; border-radius: 50%;
+               border: 2px solid rgba(0, 255, 136, 0.15); border-top-color: #00ff88; border-right-color: #00e5ff;
+               animation: warpSpin 0.9s linear infinite;
+         }
+         .warp-ring::after {
+               content: ''; position: absolute; inset: 12px; border-radius: 50%;
+               border: 1px dashed rgba(0, 255, 136, 0.4); animation: warpSpin 3s linear infinite reverse;
+         }
+         .warp-ring i { font-size: 2rem; color: #00ff88; text-shadow: 0 0 12px rgba(0, 255, 136, 0.45); }
+         .warp-glitch { position: relative; font-family: 'Press Start 2P', monospace; font-size: clamp(1.05rem, 4.2vw, 1.8rem); letter-spacing: 3px; line-height: 1.4; }
+         .warp-title {
+               background: linear-gradient(90deg, #00ff88, #00e5ff, #7dffbf, #00ff88); background-size: 300% 100%;
+               -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+               animation: warpShift 2.4s linear infinite;
+         }
+         .warp-glitch::before, .warp-glitch::after { content: attr(data-text); position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+         .warp-glitch::before { color: #ff00aa; clip-path: inset(0 0 58% 0); animation: warpGlitch 1.7s steps(1) infinite; }
+         .warp-glitch::after { color: #00e5ff; clip-path: inset(52% 0 0 0); animation: warpGlitch 1.7s steps(1) 0.35s infinite reverse; }
+         .warp-dest { font-family: 'Oxanium', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: rgba(0, 255, 136, 0.85); }
+         .warp-dest b { color: #e8fff4; font-weight: 700; }
+         .warp-bar { width: min(260px, 62vw); height: 3px; border-radius: 3px; overflow: hidden; background: rgba(0, 255, 136, 0.12); }
+         .warp-bar span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #00ff88, #00e5ff); box-shadow: 0 0 10px rgba(0, 255, 136, 0.8); }
+         .gm-warp.loading .warp-bar span { width: 100%; transition: width 0.75s cubic-bezier(0.4, 0, 0.2, 1); }
+         .warp-code { font-family: monospace; font-size: 0.7rem; letter-spacing: 2px; color: rgba(0, 255, 136, 0.45); }
+
+         @keyframes warpSpin { to { transform: rotate(360deg); } }
+         @keyframes warpShift { to { background-position: 300% 50%; } }
+         @keyframes warpSweep { to { transform: translateY(calc(100vh + 140px)); } }
+         @keyframes warpGlitch {
+               0%, 84%, 100% { opacity: 0; transform: none; }
+               86% { opacity: 0.8; transform: translate(-3px, 0); }
+               90% { opacity: 0.8; transform: translate(3px, 0); }
+               94% { opacity: 0.6; transform: translate(-1px, 0); }
+         }
     </style>
 </head>
 <body>
-    <!-- Cyberpunk Page Transition -->
-    <div class="page-transition" id="page-transition" aria-hidden="true">
-          <div class="transition-bg-effect"></div>
-          <div class="transition-grid"></div>
-          <div class="transition-content">
-               <div class="transition-icons">
-                   <i class="fas fa-gamepad transition-icon"></i>
-                   <i class="fas fa-headset transition-icon"></i>
-                   <i class="fas fa-robot transition-icon"></i>
-                   <i class="fas fa-comments transition-icon"></i>
-               </div>
-               <div class="transition-text">Loading GameMarket</div>
+    <!-- Page transition (the same on every GameMarket page) -->
+    <div class="gm-warp" id="gm-warp" aria-hidden="true">
+          <div class="warp-panel left"></div>
+          <div class="warp-panel right"></div>
+          <div class="warp-scan"></div>
+          <div class="warp-sweep"></div>
+          <div class="warp-core">
+               <div class="warp-ring"><i class="fas fa-gamepad"></i></div>
+               <div class="warp-glitch" data-text="GAMEMARKET"><span class="warp-title">GAMEMARKET</span></div>
+               <div class="warp-dest">Entering &middot; <b id="warp-dest">GameMarket</b></div>
+               <div class="warp-bar"><span></span></div>
+               <div class="warp-code" id="warp-code">LINK://GM-NET &middot; SECURE</div>
           </div>
     </div>
+    <script>
+    /* Page transition: panels close, the next page opens them again. Works on every page the same way. */
+    (function () {
+          var warp = document.getElementById('gm-warp');
+          var dest = document.getElementById('warp-dest');
+          var NAMES = { 'index.html': 'Home', 'contact.html': 'Support', 'wallet.html': 'Wallet', 'buy-sell.html': 'Marketplace', 'login.html': 'Login' };
+          var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var leaving = false;
+          var storage = true;
+          try { sessionStorage.setItem('gm_warp_test', '1'); sessionStorage.removeItem('gm_warp_test'); } catch (e) { storage = false; }
+
+          function pageName(href) {
+                var file = new URL(href, location.href).pathname.split('/').pop() || 'index.html';
+                return NAMES[file] || 'GameMarket';
+          }
+
+          // Leave this page with the transition, then open the next one
+          window.gmNavigate = function (href) {
+                if (leaving) return;
+                if (reduce) { location.href = href; return; }
+                leaving = true;
+                dest.textContent = pageName(href);
+                if (storage) sessionStorage.setItem('gm_warp', '1');
+                warp.classList.add('active', 'closed');
+                setTimeout(function () { warp.classList.add('loading'); }, 280);
+                setTimeout(function () { location.href = href; }, 1050);
+          };
+
+          // Arriving from another GameMarket page: start closed, then open once the page has loaded
+          var arrived = !storage;
+          if (storage) { arrived = sessionStorage.getItem('gm_warp') === '1'; sessionStorage.removeItem('gm_warp'); }
+          if (arrived && !reduce) {
+                dest.textContent = pageName(location.href);
+                warp.classList.add('instant', 'active', 'closed', 'loading');
+                var opened = false;
+                var open = function () {
+                      if (opened) return;
+                      opened = true;
+                      warp.classList.remove('instant');
+                      requestAnimationFrame(function () {
+                            requestAnimationFrame(function () {
+                                  warp.classList.remove('closed', 'loading');
+                                  setTimeout(function () { warp.classList.remove('active'); }, 600);
+                            });
+                      });
+                };
+                if (document.readyState === 'complete') setTimeout(open, 200);
+                else window.addEventListener('load', function () { setTimeout(open, 200); });
+                setTimeout(open, 2500); // never leave the page covered
+          }
+
+          // Back/forward cache: show the page, not a closed transition
+          window.addEventListener('pageshow', function (e) {
+                if (e.persisted) { leaving = false; warp.classList.remove('active', 'closed', 'loading'); }
+          });
+
+          // Every link to another GameMarket page uses the transition
+          document.addEventListener('click', function (e) {
+                var a = e.target.closest && e.target.closest('a[href]');
+                if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-no-warp')) return;
+                var url = new URL(a.getAttribute('href'), location.href);
+                if (!/\.html$/i.test(url.pathname) || url.origin !== location.origin || url.pathname === location.pathname) return;
+                e.preventDefault();
+                gmNavigate(url.href);
+          });
+    })();
+    </script>
 
     <!-- Floating Particles Background -->
     <div class="particles" id="particles"></div>
@@ -2312,72 +2350,8 @@
                }
         }
 
-        // Enhanced Cyberpunk Transition
-        function animatePageTransition(href) {
-             const transition = document.getElementById('page-transition');
-             const icons = document.querySelectorAll('.transition-icon');
-             const text = document.querySelector('.transition-text');
-
-             // Show transition
-             transition.style.transform = 'translateY(0)';
-             transition.style.transition = 'transform 0.6s cubic-bezier(0.65, 0, 0.35, 1)';
-
-             // Animate icons and text
-             setTimeout(() => {
-                   icons.forEach((icon, index) => {
-                         setTimeout(() => {
-                              icon.style.opacity = '1';
-                              icon.style.transform = 'translateY(0)';
-                              icon.style.transition = 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
-                         }, index * 150);
-                   });
-
-                   setTimeout(() => {
-                         text.style.opacity = '1';
-                         text.style.transform = 'translateY(0)';
-                         text.style.transition = 'all 0.5s ease';
-                   }, 600);
-             }, 50);
-
-             // Navigate after animation completes
-             setTimeout(() => {
-                   window.location.href = href;
-             }, 1200);
-        }
-
-        // When page loads, animate the transition out
-        window.addEventListener('load', () => {
-             const transition = document.getElementById('page-transition');
-             const icons = document.querySelectorAll('.transition-icon');
-             const text = document.querySelector('.transition-text');
-
-             // Initial state
-             transition.style.transform = 'translateY(0)';
-
-             // Animate out
-             setTimeout(() => {
-                   icons.forEach(icon => {
-                         icon.style.opacity = '0';
-                         icon.style.transform = 'translateY(20px)';
-                   });
-                   text.style.opacity = '0';
-                   text.style.transform = 'translateY(20px)';
-
-                   setTimeout(() => {
-                         transition.style.transform = 'translateY(-100%)';
-                         transition.style.transition = 'transform 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s';
-                   }, 300);
-             }, 300);
-        });
-
-        // Restored from the back/forward cache: make sure the overlay is not left covering the page
-        window.addEventListener('pageshow', (e) => {
-             if (e.persisted) {
-                   const transition = document.getElementById('page-transition');
-                   transition.style.transition = 'none';
-                   transition.style.transform = 'translateY(-100%)';
-             }
-        });
+        // Page transition (shared with every page)
+        function animatePageTransition(href) { gmNavigate(href); }
 
         // Initialize page
         document.addEventListener('DOMContentLoaded', () => {
@@ -3323,6 +3297,22 @@
                         if (draft.message) draftNote.textContent = 'We restored your unsent message';
                    }
              } catch { localStorage.removeItem(DRAFT_KEY); }
+
+             const params = new URLSearchParams(location.search);
+             const qOrder = (params.get('order') || '').trim().toUpperCase();
+             const qTopic = params.get('topic');
+             if (/^[A-Z0-9-]{4,40}$/.test(qOrder)) {
+                   document.getElementById('order-ref').value = qOrder;
+                   state.orderRef = qOrder;
+             }
+             if (qTopic && [...document.getElementById('subject').options].some(o => o.value === qTopic)) {
+                   document.getElementById('subject').value = qTopic;
+                   state.lastTopic = qTopic;
+             }
+             if (state.orderRef) {
+                   botReply(`I see you came from your wallet about order <strong>${escapeHtml(state.orderRef)}</strong>. What's going on with it? I'll attach the order number to anything we open.`,
+                         { intent: 'from_wallet', chips: ["It's still pending", 'Not as described', 'Missing money', 'Open a ticket'] });
+             }
 
              // Fill the form from the chat: topic and order number, then take the user there
              function prefillContactForm() {
