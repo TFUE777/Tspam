@@ -1589,6 +1589,76 @@
                .marquee-track [aria-hidden="true"] { display: none; }
                .cta-floaters { display: none; }
          }
+         /* Compact spacing: less empty space between and inside sections */
+         .value-props, .how-it-works, .game-showcase, .section {
+               padding-top: 1.25rem;
+               padding-bottom: 1.25rem;
+         }
+         .hero { padding: 2.5rem 1.2rem 1rem; }
+         .hero-logo { margin-bottom: 1rem; }
+         .hero-subtitle { margin-bottom: 1.5rem; }
+         .hero-trust { margin-top: 1.2rem; }
+         .hero-games { margin-top: 1.2rem; }
+         .hero-showcase { margin-top: 1.5rem; }
+         .showcase-note { margin-top: 0.6rem; }
+         .section-title { margin-bottom: 1.2rem; }
+         .section-sub { margin: -0.4rem auto 1.4rem; }
+         .props-grid, .steps { gap: 1rem; }
+         .prop-card { padding: 1.4rem 1.2rem; }
+         .step { padding: 1.2rem; }
+         .game-panel { margin-top: 1.4rem; }
+         .games-strip { margin-top: 1.5rem; padding-top: 1.2rem; }
+         .cta-banner { margin-top: 0; padding: 2rem 1.2rem; }
+         .site-footer { margin-top: 0.5rem; padding: 2rem 1.5rem 1.2rem; }
+         .footer-inner { gap: 1.4rem; }
+         .footer-bottom { margin-top: 1.4rem; }
+
+         @media (max-width: 700px) {
+               /* one example card on phones: let it take only the room it needs */
+               .hero-showcase { height: auto; }
+               .listing:nth-child(1) { position: relative; left: auto; transform: none; margin: 0 auto; }
+         }
+
+         @media (min-width: 768px) {
+               .value-props, .how-it-works, .game-showcase, .section {
+                   padding-top: 2rem;
+                   padding-bottom: 2rem;
+               }
+               .hero { padding: 4.5rem 2rem 1.5rem; }
+               .section-title { margin-bottom: 1.8rem; }
+               .section-sub { margin-top: -0.9rem; }
+               .props-grid, .steps { gap: 1.5rem; }
+               .cta-banner { padding: 3rem 2rem; }
+         }
+         /* Compact phone cards: icon beside the text, categories two per row */
+         @media (max-width: 600px) {
+               .prop-card, .step {
+                   display: grid;
+                   grid-template-columns: 46px 1fr;
+                   column-gap: 1rem;
+                   align-items: center;
+                   text-align: left;
+                   padding: 1rem 1.1rem;
+               }
+               .prop-icon { grid-row: span 2; font-size: 1.6rem; margin: 0; text-align: center; }
+               .step-number { grid-row: span 2; width: 42px; height: 42px; font-size: 1.1rem; margin: 0; }
+               .prop-title, .step-title { font-size: 1.02rem; margin-bottom: 0.15rem; }
+               .prop-desc, .step-desc { font-size: 0.86rem; }
+
+               .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+               .cat-card { padding: 1rem 0.9rem; gap: 0.35rem; border-radius: 14px; }
+               .cat-icon { width: 40px; height: 40px; font-size: 1rem; border-radius: 12px; margin-bottom: 0.2rem; }
+               .cat-card h3 { font-size: 0.95rem; }
+               .cat-card p { font-size: 0.8rem; line-height: 1.45; }
+               .cat-link { font-size: 0.78rem; }
+
+               .tip { padding: 1rem; }
+               .game-panel { padding: 1.4rem 1.1rem; gap: 1rem; }
+               .game-panel-logo { width: 84px; height: 84px; }
+               .game-panel-logo svg { width: 46px; height: 46px; }
+               .escrow-card { padding: 1.2rem 1rem; }
+               .escrow-head { margin-bottom: 1.1rem; }
+         }
     </style>
 </head>
 <body>
