@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Wallet | GameMarket</title>
-    <meta name="claude:search" content="GameMarket wallet page: available balance, balance history chart, escrow tracker, transactions with filters and export, withdraw and add-funds forms, payout methods. Demo data.">
+    <meta name="claude:search" content="GameMarket wallet page: available balance, balance history chart, money held in escrow, transactions with filters and export, withdraw and add-funds forms, payout methods. Demo data.">
     <meta name="description" content="Your GameMarket wallet: balance, escrow, transactions and withdrawals.">
     <meta name="theme-color" content="#0a0a12">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
@@ -638,6 +638,17 @@
          .escrow-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem; }
          .escrow-empty { color: var(--text-secondary); font-size: 0.9rem; text-align: center; padding: 1rem; }
 
+         /* Escrow summary on the wallet */
+         .hold-list { display: grid; }
+         .hold-row { display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+         .hold-row:last-child { border-bottom: 0; }
+         .hold-main { flex: 1; min-width: 0; }
+         .hold-title { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+         .hold-sub { font-size: 0.78rem; color: var(--text-secondary); }
+         .hold-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+         .hold-amt.plus { color: var(--primary); }
+         .hold-link { margin-top: 1rem; width: 100%; justify-content: center; }
+
          /* Game / method icons */
          .gicon { flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
                background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--logo-color, var(--primary)); }
@@ -1098,11 +1109,12 @@
              <section class="glass panel escrow-panel" aria-labelledby="escrow-title">
                   <div class="panel-head">
                        <div>
-                            <h2 class="panel-title" id="escrow-title">In escrow</h2>
-                            <p class="panel-sub">Money is only released when the buyer confirms.</p>
+                            <h2 class="panel-title" id="escrow-title">Held in escrow</h2>
+                            <p class="panel-sub">Money from your trades, safely on hold until each buyer confirms.</p>
                        </div>
                   </div>
-                  <div class="escrow-list" id="escrow-list"></div>
+                  <div class="hold-list" id="escrow-list"></div>
+                  <a href="buy-sell.html?mode=orders" class="ghost-btn small hold-link"><i class="fas fa-exchange-alt"></i> Track &amp; confirm orders in Buy &amp; Sell</a>
              </section>
 
 
@@ -1231,6 +1243,7 @@
     </div>
 
     <script>
+        /* ===== Shared by the Wallet and Buy & Sell pages ===== */
         const SUPPORT_EMAIL = 'support@gamemarket.com';
         const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
         const fmt = (n) => money.format(n);
@@ -1300,6 +1313,13 @@
         // Money moves out of "available" when you pay or withdraw, and in when a sale completes or you add funds
         const affectsBalance = (t) => t.type === 'purchase' || t.type === 'withdrawal' || t.status === 'completed';
 
+        // Escrow progress: the last finished step (0 Paid, 1 Delivered, 2 Confirmed, 3 Released)
+        const STEPS = ['Paid', 'Delivered', 'Confirmed', 'Released'];
+        function escrowNote(t) {
+             if (t.type === 'purchase') return t.step >= 1 ? 'Check & confirm' : 'Waiting for seller';
+             return t.step >= 1 ? 'Waiting for buyer' : 'Deliver the account';
+        }
+
         /* ---------- labels ---------- */
         const STATUS = {
              completed: { label: 'Completed', icon: 'fa-circle-check' },
@@ -1318,6 +1338,88 @@
         }
         const pill = (status) => `<span class="pill ${status}"><i class="fas ${STATUS[status].icon}"></i>${STATUS[status].label}</span>`;
 
+        /* ---------- modals ---------- */
+        let lastFocus = null;
+        function openModal(id) {
+             lastFocus = document.activeElement;
+             const m = document.getElementById(id);
+             m.classList.add('active');
+             setTimeout(() => m.querySelector('input').focus(), 60);
+        }
+        function closeModal(m) {
+             m.classList.remove('active');
+             m.querySelectorAll('.field-error').forEach(el => el.textContent = '');
+             if (lastFocus) lastFocus.focus();
+        }
+        document.querySelectorAll('.w-modal').forEach(m => {
+             m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) closeModal(m); });
+        });
+
+        /* ---------- toast ---------- */
+        let toastTimer;
+        function toast(text) {
+             const t = document.getElementById('toast');
+             document.getElementById('toast-text').textContent = text;
+             t.classList.add('show');
+             clearTimeout(toastTimer);
+             toastTimer = setTimeout(() => t.classList.remove('show'), 4200);
+        }
+
+        /* ===================================================
+           PAGE: menu, logout, reveal
+           =================================================== */
+        function animatePageTransition(href) { gmNavigate(href); }
+
+        // Shared page setup: particles, menu, logout, Escape, scroll reveal. Each page passes its own first render.
+        function initPage(onReady, revealSelector) {
+          document.addEventListener('DOMContentLoaded', () => {
+             createParticles();
+             document.getElementById('year').textContent = new Date().getFullYear();
+             onReady();
+
+             const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+             const navLinks = document.getElementById('nav-links');
+             mobileMenuBtn.addEventListener('click', () => {
+                  const open = navLinks.classList.toggle('active');
+                  mobileMenuBtn.setAttribute('aria-expanded', String(open));
+                  mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+             });
+             document.addEventListener('click', (e) => {
+                  if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                       navLinks.classList.remove('active');
+                       mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                  }
+             });
+
+             // Logout
+             const logoutModal = document.getElementById('logout-modal');
+             document.getElementById('logout-btn').addEventListener('click', () => { logoutModal.classList.add('active'); document.getElementById('cancel-logout').focus(); });
+             document.getElementById('confirm-logout').addEventListener('click', () => { logoutModal.classList.remove('active'); animatePageTransition('login.html'); });
+             document.getElementById('cancel-logout').addEventListener('click', () => logoutModal.classList.remove('active'));
+             logoutModal.addEventListener('click', (e) => { if (e.target === logoutModal) logoutModal.classList.remove('active'); });
+
+             document.addEventListener('keydown', (e) => {
+                  if (e.key !== 'Escape') return;
+                  const open = document.querySelector('.w-modal.active');
+                  if (open) return closeModal(open);
+                  if (logoutModal.classList.contains('active')) logoutModal.classList.remove('active');
+             });
+
+             // Scroll reveal
+             const revealEls = document.querySelectorAll(revealSelector);
+             if ('IntersectionObserver' in window) {
+                  let ioFired = false;
+                  const io = new IntersectionObserver((entries) => entries.forEach(entry => {
+                       ioFired = true;
+                       if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+                  }), { threshold: 0.08 });
+                  revealEls.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = `${(i % 3) * 90}ms`; io.observe(el); });
+                  setTimeout(() => { if (!ioFired) revealEls.forEach(el => el.classList.add('in-view')); }, 1500);
+             }
+        });
+        }
+    </script>
+    <script>
         /* ---------- balance + stats ---------- */
         function animateNumber(el, to, render) {
              const from = Number(el.dataset.value || 0);
@@ -1478,46 +1580,20 @@
         let resizeTimer;
         window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { hidePoint(); renderChart(); }, 150); });
 
-        /* ---------- escrow tracker ---------- */
-        const STEPS = ['Paid', 'Delivered', 'Confirmed', 'Released'];
+        /* ---------- escrow summary (orders are managed on Buy & Sell) ---------- */
         function renderEscrow() {
              const items = data.tx.filter(t => t.status === 'escrow');
              const list = document.getElementById('escrow-list');
              if (!items.length) {
-                  list.innerHTML = `<div class="escrow-empty"><i class="fas fa-circle-check" style="color:var(--primary)"></i> Nothing in escrow right now.</div>`;
+                  list.innerHTML = `<div class="escrow-empty"><i class="fas fa-circle-check" style="color:var(--primary)"></i> Nothing held in escrow right now.</div>`;
                   return;
              }
-             list.innerHTML = items.map(t => {
-                  const buying = t.type === 'purchase';
-                  const note = buying
-                       ? (t.step >= 1 ? 'The seller has delivered. Check the account matches the listing, change its password, then confirm.' : 'Waiting for the seller to deliver.')
-                       : (t.step >= 1 ? 'Delivered. Waiting for the buyer to confirm, then the money is released to you.' : 'Paid by the buyer. Deliver the login details through GameMarket.');
-                  return `<div class="escrow-item" data-ref="${t.ref}">
-                       <div class="escrow-top">${iconFor(t)}
-                            <div><div class="who">${buying ? 'You are buying' : 'You are selling'}</div><div class="name">${escapeHtml(t.title)}</div></div>
-                            <div class="amt">${fmt(Math.abs(t.amount))}</div>
-                       </div>
-                       <div class="steps">${STEPS.map((s, i) => `<div class="step ${i <= t.step ? 'done' : ''} ${i === t.step + 1 ? 'now' : ''}">${s}</div>`).join('')}</div>
-                       <div class="escrow-note"><i class="fas fa-circle-info"></i><span>${note}</span></div>
-                       <div class="escrow-actions">
-                            ${buying && t.step >= 1 ? `<button type="button" class="support-btn" data-confirm="${t.ref}" style="padding:0.6rem 1rem;font-size:0.78rem;"><i class="fas fa-circle-check"></i> Confirm delivery</button>` : ''}
-                            <a class="ghost-btn small" href="contact.html?order=${t.ref}&topic=${buying ? 'refund' : 'transaction'}"><i class="fas fa-headset"></i> ${buying ? 'Report a problem' : 'Get help'}</a>
-                       </div>
-                  </div>`;
-             }).join('');
+             list.innerHTML = items.map(t => `<div class="hold-row">${iconFor(t)}
+                  <div class="hold-main"><div class="hold-title">${escapeHtml(t.title)}</div>
+                       <div class="hold-sub">${t.type === 'purchase' ? 'You paid' : 'Incoming'} · ${escrowNote(t)}</div></div>
+                  <div class="hold-amt ${t.type === 'sale' ? 'plus' : ''}">${t.type === 'sale' ? '+' : '−'}${fmt(Math.abs(t.amount))}</div>
+             </div>`).join('');
         }
-
-        document.getElementById('escrow-list').addEventListener('click', (e) => {
-             const btn = e.target.closest('[data-confirm]');
-             if (!btn) return;
-             const t = data.tx.find(x => x.ref === btn.dataset.confirm);
-             if (!t) return;
-             t.status = 'completed';
-             t.step = 3;
-             save();
-             renderAll();
-             toast(`Delivery confirmed for ${t.ref}. The seller has been paid. Enjoy your account!`);
-        });
 
         /* ---------- transactions ---------- */
         let filter = 'all';
@@ -1595,23 +1671,6 @@
              toast('Exported your transactions as a CSV file.');
         });
 
-        /* ---------- modals ---------- */
-        let lastFocus = null;
-        function openModal(id) {
-             lastFocus = document.activeElement;
-             const m = document.getElementById(id);
-             m.classList.add('active');
-             setTimeout(() => m.querySelector('input').focus(), 60);
-        }
-        function closeModal(m) {
-             m.classList.remove('active');
-             m.querySelectorAll('.field-error').forEach(el => el.textContent = '');
-             if (lastFocus) lastFocus.focus();
-        }
-        document.querySelectorAll('.w-modal').forEach(m => {
-             m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) closeModal(m); });
-        });
-
         // Withdraw
         const wdAmount = document.getElementById('wd-amount');
         function updateWithdraw() {
@@ -1669,16 +1728,6 @@
              toast('Demo wallet reset to the sample data.');
         });
 
-        /* ---------- toast ---------- */
-        let toastTimer;
-        function toast(text) {
-             const t = document.getElementById('toast');
-             document.getElementById('toast-text').textContent = text;
-             t.classList.add('show');
-             clearTimeout(toastTimer);
-             toastTimer = setTimeout(() => t.classList.remove('show'), 4200);
-        }
-
         function renderAll() {
              renderSummary();
              renderChart();
@@ -1686,56 +1735,7 @@
              renderTx();
         }
 
-        /* ===================================================
-           PAGE: menu, logout, reveal
-           =================================================== */
-        function animatePageTransition(href) { gmNavigate(href); }
-
-        document.addEventListener('DOMContentLoaded', () => {
-             createParticles();
-             document.getElementById('year').textContent = new Date().getFullYear();
-             renderAll();
-
-             const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-             const navLinks = document.getElementById('nav-links');
-             mobileMenuBtn.addEventListener('click', () => {
-                  const open = navLinks.classList.toggle('active');
-                  mobileMenuBtn.setAttribute('aria-expanded', String(open));
-                  mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-             });
-             document.addEventListener('click', (e) => {
-                  if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
-                       navLinks.classList.remove('active');
-                       mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                  }
-             });
-
-             // Logout
-             const logoutModal = document.getElementById('logout-modal');
-             document.getElementById('logout-btn').addEventListener('click', () => { logoutModal.classList.add('active'); document.getElementById('cancel-logout').focus(); });
-             document.getElementById('confirm-logout').addEventListener('click', () => { logoutModal.classList.remove('active'); animatePageTransition('login.html'); });
-             document.getElementById('cancel-logout').addEventListener('click', () => logoutModal.classList.remove('active'));
-             logoutModal.addEventListener('click', (e) => { if (e.target === logoutModal) logoutModal.classList.remove('active'); });
-
-             document.addEventListener('keydown', (e) => {
-                  if (e.key !== 'Escape') return;
-                  const open = document.querySelector('.w-modal.active');
-                  if (open) return closeModal(open);
-                  if (logoutModal.classList.contains('active')) logoutModal.classList.remove('active');
-             });
-
-             // Scroll reveal
-             const revealEls = document.querySelectorAll('.balance-card, .stat-tile, .panel');
-             if ('IntersectionObserver' in window) {
-                  let ioFired = false;
-                  const io = new IntersectionObserver((entries) => entries.forEach(entry => {
-                       ioFired = true;
-                       if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
-                  }), { threshold: 0.08 });
-                  revealEls.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = `${(i % 3) * 90}ms`; io.observe(el); });
-                  setTimeout(() => { if (!ioFired) revealEls.forEach(el => el.classList.add('in-view')); }, 1500);
-             }
-        });
+        initPage(renderAll, '.balance-card, .stat-tile, .panel');
     </script>
 </body>
 </html>
