@@ -725,7 +725,23 @@
          .field select option { background: var(--surface); }
          .money-input { position: relative; }
          .money-input span { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
-         .money-input input { padding-left: 2rem; font-variant-numeric: tabular-nums; }
+         .money-input input { padding-left: 2.3rem; font-variant-numeric: tabular-nums; }
+         .money-input span i { color: #ffd166; }
+         .packs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1.2rem; }
+         .pack { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.95rem 0.4rem 0.8rem; border-radius: 14px; cursor: pointer;
+               background: rgba(10, 10, 18, 0.5); border: 1px solid var(--glass-border); transition: var(--transition); text-align: center; }
+         .pack:hover { border-color: rgba(255, 209, 102, 0.45); }
+         .pack input { position: absolute; opacity: 0; pointer-events: none; }
+         .pack i { color: #ffd166; font-size: 1.2rem; margin-bottom: 0.2rem; }
+         .pack strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+         .pack small { font-size: 0.7rem; color: var(--primary); min-height: 1em; }
+         .pack span { font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.2rem; }
+         .pack em { position: absolute; top: -0.6rem; font-style: normal; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.5px; padding: 0.1rem 0.45rem; border-radius: 999px; background: #ffd166; color: #16162b; }
+         .pack:has(input:checked) { border-color: rgba(255, 209, 102, 0.8); background: rgba(255, 209, 102, 0.08); box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.12); }
+         .pack:has(input:focus-visible) { outline: 2px solid #ffd166; outline-offset: 2px; }
+         .pack-note { font-size: 0.78rem; color: var(--text-secondary); margin: -0.3rem 0 1.1rem; }
+         .pack-note i { color: #ffd166; margin-right: 0.3rem; }
+         @media (max-width: 480px) { .packs { grid-template-columns: repeat(2, 1fr); row-gap: 0.9rem; } }
          .quick-amts { display: flex; gap: 0.45rem; margin-top: 0.55rem; }
          .quick-amts button { flex: 1; padding: 0.4rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(26, 26, 46, 0.6); color: var(--text-secondary); font: inherit; font-size: 0.8rem; cursor: pointer; }
          .quick-amts button:hover { color: var(--primary); border-color: rgba(0, 255, 136, 0.35); }
@@ -1271,8 +1287,11 @@
     <script>
         /* ===== Shared by the Wallet and Buy & Sell pages ===== */
         const SUPPORT_EMAIL = 'support@gamemarket.com';
+        // GM Coins: the site currency. 100 GM Coins = $1; bigger packs give bonus coins.
         const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-        const fmt = (n) => money.format(n);
+        const fmt = (n) => Math.round(n).toLocaleString('en-US') + ' GMC';
+        const usd = (coins) => money.format(coins / 100);
+        const PACKS = { 5: 500, 10: 1050, 25: 2700, 50: 5500 };
         const DAY = 864e5;
         const escapeHtml = (str) => String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const makeRef = () => 'GM-' + Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
@@ -1304,27 +1323,27 @@
              csgo: { name: 'CS:GO', color: '#DE9B35' },
              overwatch: { name: 'Overwatch', color: '#F99E1A' }
         };
-        const STORE = 'gm_wallet_demo_v1';
+        const STORE = 'gm_wallet_demo_v2';
 
         function sampleData() {
              const now = Date.now();
              const at = (days, hour) => { const d = new Date(now - days * DAY); d.setHours(hour, (days * 7) % 60, 0, 0); return d.getTime(); };
              return {
-                  balance: 1284.50,
+                  balance: 128450, earned: 96000,
                   tx: [
-                       { ref: 'GM-V7QK2D', type: 'sale', game: 'valorant', title: 'Immortal 2 account · 48 skins', amount: 420.00, status: 'completed', at: at(1, 15) },
-                       { ref: 'GM-W3PX8N', type: 'withdrawal', method: 'PayPal', title: 'Withdrawal to PayPal', amount: -150.00, status: 'processing', at: now - 3 * 3600e3 },
-                       { ref: 'GM-F9RN4T', type: 'purchase', game: 'fortnite', title: 'OG Renegade Raider account', amount: -89.99, status: 'escrow', step: 1, at: at(2, 20) },
-                       { ref: 'GM-L4DM7H', type: 'sale', game: 'lol', title: 'Diamond IV · 120 champions', amount: 260.00, status: 'escrow', step: 1, at: at(3, 18) },
-                       { ref: 'GM-D2KC5A', type: 'deposit', method: 'Visa •••• 4242', title: 'Added funds', amount: 200.00, status: 'completed', at: at(5, 9) },
-                       { ref: 'GM-C8GE3S', type: 'sale', game: 'csgo', title: 'Prime account · Global Elite', amount: 82.00, status: 'escrow', step: 0, at: at(6, 22) },
-                       { ref: 'GM-O5TL9P', type: 'sale', game: 'overwatch', title: 'Top 500 · 35 legendary skins', amount: 175.00, status: 'completed', at: at(9, 14) },
-                       { ref: 'GM-W6BN2R', type: 'withdrawal', method: 'Bank', title: 'Withdrawal to bank •••• 4821', amount: -300.00, status: 'completed', at: at(12, 10) },
-                       { ref: 'GM-V2SK8J', type: 'purchase', game: 'valorant', title: 'Starter account · 12 skins', amount: -35.00, status: 'completed', at: at(14, 19) },
-                       { ref: 'GM-F3GX7Y', type: 'sale', game: 'fortnite', title: 'Galaxy skin account', amount: 310.00, status: 'completed', at: at(17, 16) },
-                       { ref: 'GM-D7HP4Q', type: 'deposit', method: 'Visa •••• 4242', title: 'Added funds', amount: 100.00, status: 'completed', at: at(20, 12) },
-                       { ref: 'GM-V9MC3W', type: 'sale', game: 'valorant', title: 'Ascendant account · 30 skins', amount: 140.00, status: 'completed', at: at(24, 17) },
-                       { ref: 'GM-W4QT6E', type: 'withdrawal', method: 'PayPal', title: 'Withdrawal to PayPal', amount: -250.00, status: 'completed', at: at(27, 13) }
+                       { ref: 'GM-V7QK2D', type: 'sale', game: 'valorant', title: 'Immortal 2 account · 48 skins', amount: 42000, status: 'completed', at: at(1, 15) },
+                       { ref: 'GM-W3PX8N', type: 'withdrawal', method: 'PayPal', title: 'Cash out to PayPal', amount: -15000, status: 'processing', at: now - 3 * 3600e3 },
+                       { ref: 'GM-F9RN4T', type: 'purchase', game: 'fortnite', title: 'OG Renegade Raider account', amount: -8999, status: 'escrow', step: 1, at: at(2, 20) },
+                       { ref: 'GM-L4DM7H', type: 'sale', game: 'lol', title: 'Diamond IV · 120 champions', amount: 26000, status: 'escrow', step: 1, at: at(3, 18) },
+                       { ref: 'GMC-D2KC5A', type: 'deposit', method: 'Visa •••• 4242', title: 'Bought 5,500 GM Coins ($50 pack)', amount: 5500, status: 'completed', at: at(5, 9) },
+                       { ref: 'GM-C8GE3S', type: 'sale', game: 'csgo', title: 'Prime account · Global Elite', amount: 8200, status: 'escrow', step: 0, at: at(6, 22) },
+                       { ref: 'GM-O5TL9P', type: 'sale', game: 'overwatch', title: 'Top 500 · 35 legendary skins', amount: 17500, status: 'completed', at: at(9, 14) },
+                       { ref: 'GM-W6BN2R', type: 'withdrawal', method: 'Bank', title: 'Cash out to bank •••• 4821', amount: -30000, status: 'completed', at: at(12, 10) },
+                       { ref: 'GM-V2SK8J', type: 'purchase', game: 'valorant', title: 'Starter account · 12 skins', amount: -3500, status: 'completed', at: at(14, 19) },
+                       { ref: 'GM-F3GX7Y', type: 'sale', game: 'fortnite', title: 'Galaxy skin account', amount: 31000, status: 'completed', at: at(17, 16) },
+                       { ref: 'GMC-D7HP4Q', type: 'deposit', method: 'Visa •••• 4242', title: 'Bought 2,700 GM Coins ($25 pack)', amount: 2700, status: 'completed', at: at(20, 12) },
+                       { ref: 'GM-V9MC3W', type: 'sale', game: 'valorant', title: 'Ascendant account · 30 skins', amount: 14000, status: 'completed', at: at(24, 17) },
+                       { ref: 'GM-W4QT6E', type: 'withdrawal', method: 'PayPal', title: 'Cash out to PayPal', amount: -25000, status: 'completed', at: at(27, 13) }
                   ]
              };
         }
@@ -1333,25 +1352,26 @@
              let d;
              try { d = JSON.parse(localStorage.getItem(STORE)); } catch { d = null; }
              if (!d || !Array.isArray(d.tx)) d = sampleData();
+             if (d.earned == null) d.earned = 0;
              // Old withdrawals finish after 24 hours
              d.tx.forEach(t => { if (t.type === 'withdrawal' && t.status === 'processing' && Date.now() - t.at > DAY) t.status = 'completed'; });
              return d;
         }
         // Signed in: start empty and load the real wallet; signed out: the demo
         let LIVE = !!GM.user;
-        let data = LIVE ? { balance: 0, tx: [] } : demoData();
+        let data = LIVE ? { balance: 0, earned: 0, tx: [] } : demoData();
         const save = () => { if (!LIVE) try { localStorage.setItem(STORE, JSON.stringify(data)); } catch {} };
 
         /* ---------- signed in: real data from the backend ---------- */
         const METHOD = { paypal: 'PayPal', bank: 'Bank', crypto: 'Crypto' };
         async function loadLiveWallet() {
-             const [w, tx, orders] = await Promise.all([GM.get('wallets', 'select=balance'),
+             const [w, tx, orders] = await Promise.all([GM.get('wallets', 'select=balance,earned'),
                   GM.get('wallet_transactions', 'select=*&order=created_at.desc&limit=500'), GM.get('orders', 'select=*&order=created_at.desc&limit=200')]);
              const byId = Object.fromEntries(orders.map(o => [o.id, o]));
-             data = { balance: w[0] ? +w[0].balance : 0, tx: tx.map(t => {
-                  const o = byId[t.order_id], method = t.type === 'withdrawal' ? METHOD[t.label.split(' ').pop()] : t.type === 'deposit' ? 'Demo credit' : undefined;
+             data = { balance: w[0] ? +w[0].balance : 0, earned: w[0] ? +w[0].earned : 0, tx: tx.map(t => {
+                  const o = byId[t.order_id], method = t.type === 'withdrawal' ? METHOD[t.label.split(' ')[3]] : t.type === 'deposit' ? 'GM Coins pack' : undefined;
                   return { ref: t.ref, orderId: t.order_id, type: t.type, game: o && o.game, method, amount: +t.amount, status: t.status, at: Date.parse(t.created_at),
-                           title: o ? o.title : method && t.type === 'withdrawal' ? `Withdrawal to ${method}` : t.label, step: o ? (o.step > 2 ? 3 : o.step - 1) : 0 };
+                           title: o ? o.title : method && t.type === 'withdrawal' ? `Cash out to ${method}` : t.label, step: o ? (o.step > 2 ? 3 : o.step - 1) : 0 };
              }) };
         }
         // Run a backend action, reload, and say how it went
@@ -1375,7 +1395,7 @@
              });
         }
 
-        // Money moves out of "available" when you pay or withdraw, and in when a sale completes or you add funds
+        // Coins leave your balance when you pay or cash out, and arrive when a sale completes or you buy coins
         const affectsBalance = (t) => t.type === 'purchase' || t.type === 'withdrawal' || t.status === 'completed';
 
         // Escrow progress: the last finished step (0 Paid, 1 Delivered, 2 Confirmed, 3 Released)
@@ -1391,12 +1411,12 @@
              escrow: { label: 'In escrow', icon: 'fa-lock' },
              processing: { label: 'Processing', icon: 'fa-hourglass-half' }
         };
-        const TYPE_LABEL = { sale: 'Sale', purchase: 'Purchase', withdrawal: 'Withdrawal', deposit: 'Deposit' };
+        const TYPE_LABEL = { sale: 'Sale', purchase: 'Purchase', withdrawal: 'Cash out', deposit: 'Coins bought' };
         const dateLabel = (ts, opts = { month: 'short', day: 'numeric' }) => new Date(ts).toLocaleDateString('en-US', opts);
 
         function iconFor(t) {
              if (t.game) return `<span class="gicon" style="--logo-color:${GAMES[t.game].color}" title="${GAMES[t.game].name}"><svg aria-hidden="true"><use href="#logo-${t.game}"/></svg></span>`;
-             if (t.type === 'deposit') return `<span class="gicon" style="--logo-color:#b0b0ff"><i class="fab fa-cc-visa"></i></span>`;
+             if (t.type === 'deposit') return `<span class="gicon" style="--logo-color:#ffd166"><i class="fas fa-coins"></i></span>`;
              return t.method === 'PayPal'
                   ? `<span class="gicon" style="--logo-color:#3b9cff"><i class="fab fa-paypal"></i></span>`
                   : `<span class="gicon"><i class="fas fa-university"></i></span>`;

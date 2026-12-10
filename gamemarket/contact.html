@@ -1951,14 +1951,14 @@
             <h2 class="hub-title" id="help-hub-title">What do you need help with?</h2>
             <form class="help-search" id="help-search-form" role="search">
                 <i class="fas fa-search" aria-hidden="true"></i>
-                <input type="search" id="help-search" placeholder="Search: refund, pending order, withdraw…" autocomplete="off" aria-label="Search help topics" maxlength="200">
+                <input type="search" id="help-search" placeholder="Search: refund, pending order, GM Coins…" autocomplete="off" aria-label="Search help topics" maxlength="200">
                 <button type="submit" class="help-search-btn"><i class="fas fa-robot"></i><span>Ask the bot</span></button>
             </form>
             <div class="help-results" id="help-results" aria-live="polite"></div>
 
             <div class="topic-grid">
                 <button type="button" class="topic-tile" data-ask="Transaction status"><span class="ti"><i class="fas fa-receipt"></i></span><span><strong>Orders &amp; Transactions</strong><span>Pending orders, delivery, status</span></span></button>
-                <button type="button" class="topic-tile" data-ask="Payment failed"><span class="ti"><i class="fas fa-credit-card"></i></span><span><strong>Payments &amp; Wallet</strong><span>Declined cards, withdrawals</span></span></button>
+                <button type="button" class="topic-tile" data-ask="Payment failed"><span class="ti"><i class="fas fa-credit-card"></i></span><span><strong>Payments &amp; Wallet</strong><span>GM Coins, cash outs</span></span></button>
                 <button type="button" class="topic-tile" data-ask="Reset password"><span class="ti"><i class="fas fa-key"></i></span><span><strong>Account Access</strong><span>Login problems, password reset</span></span></button>
                 <button type="button" class="topic-tile" data-ask="My account was hacked"><span class="ti"><i class="fas fa-user-shield"></i></span><span><strong>Security</strong><span>Hacked or recovered accounts</span></span></button>
                 <button type="button" class="topic-tile" data-ask="Sell my account"><span class="ti"><i class="fas fa-tag"></i></span><span><strong>Selling</strong><span>Listings, verification, payouts</span></span></button>
@@ -2093,11 +2093,22 @@
 
             <div class="faq-item" data-cat="payments">
                  <button class="faq-question" aria-expanded="false">
-                     <h3>When can I withdraw my earnings?</h3>
+                     <h3>What are GM Coins?</h3>
                      <i class="fas fa-chevron-down"></i>
                  </button>
                  <div class="faq-answer">
-                     <p>Sale earnings appear in your Wallet once the buyer confirms delivery. Withdrawals can take up to 24 hours while they are verified for security.</p>
+                     <p>GM Coins (GMC) are GameMarket's currency: every account is priced and paid for in GM Coins. 100 GMC = $1, and bigger coin packs include bonus coins. Coins you buy are for spending on GameMarket; coins you earn from sales can be cashed out to PayPal or your bank.</p>
+                     <button class="faq-ask-bot" data-ask="What are GM Coins?"><i class="fas fa-robot"></i> Ask the bot more</button>
+                 </div>
+            </div>
+
+            <div class="faq-item" data-cat="payments">
+                 <button class="faq-question" aria-expanded="false">
+                     <h3>When can I cash out my earnings?</h3>
+                     <i class="fas fa-chevron-down"></i>
+                 </button>
+                 <div class="faq-answer">
+                     <p>Sale earnings arrive in your Wallet as GM Coins once the buyer confirms delivery. You can cash them out from 1,000 GMC ($10); it can take up to 24 hours while it's verified for security.</p>
                      <button class="faq-ask-bot" data-ask="Withdraw earnings"><i class="fas fa-robot"></i> Ask the bot more</button>
                  </div>
             </div>
@@ -2631,11 +2642,23 @@
                         id: 'wallet',
                         category: 'payment',
                         keys: ['wallet', 'withdraw', 'withdrawal', 'balance', 'payout', 'cash out', 'cashout', 'get paid', 'earnings', 'deposit'],
-                        answer: () => `Your <a href="wallet.html">Wallet</a> shows your balance and sale earnings.<br><br>
-                              • Sale earnings appear once the buyer confirms delivery<br>
-                              • Withdrawals can take up to 24 hours while they're verified for security<br><br>
-                              Missing money? Tell me and I'll open a ticket.`,
-                        chips: ['Missing money', 'Transaction status']
+                        answer: () => `Your <a href="wallet.html">Wallet</a> shows your GM Coins balance and sale earnings.<br><br>
+                              • Sale earnings arrive as GM Coins once the buyer confirms delivery<br>
+                              • Coins earned from sales can be cashed out from 1,000 GMC ($10)<br>
+                              • Cash outs can take up to 24 hours while they're verified for security<br><br>
+                              Missing coins? Tell me and I'll open a ticket.`,
+                        chips: ['What are GM Coins?', 'Missing money', 'Transaction status']
+                   },
+                   {
+                        id: 'coins',
+                        category: 'payment',
+                        keys: ['gm coins', 'gm coin', 'gmc', 'coins', 'coin', 'token', 'tokens', 'currency', 'v-bucks', 'vbucks', 'buy coins', 'coin pack', 'top up', 'top-up'],
+                        answer: () => `<strong>GM Coins (GMC)</strong> are GameMarket's currency. Every account is priced in GM Coins.<br><br>
+                              • 100 GMC = $1<br>
+                              • Packs: 500 GMC for $5, 1,050 for $10, 2,700 for $25, 5,500 for $50 (bonus coins included)<br>
+                              • Coins you buy are for spending; coins you earn from sales can be cashed out<br><br>
+                              <a href="wallet.html?buy=coins">Buy GM Coins in your Wallet</a>.`,
+                        chips: ['How do I buy?', 'Withdraw earnings']
                    },
                    {
                         id: 'verification',
@@ -2648,7 +2671,7 @@
                         id: 'fees',
                         category: 'other',
                         keys: ['fee', 'fees', 'commission', 'cost', 'charge', 'how much', 'price', 'pricing'],
-                        answer: () => `Listing prices are set by sellers. Any GameMarket fees are shown clearly <strong>before</strong> you confirm a purchase or publish a listing, so there are no surprises at checkout.`,
+                        answer: () => `Listing prices are set by sellers in GM Coins (100 GMC = $1). The GameMarket fee is <strong>5%</strong>, taken from the seller's earnings, and it's shown clearly <strong>before</strong> you publish a listing. Buyers pay exactly the listed price.`,
                         chips: ['How do I buy?', 'Sell my account']
                    },
                    {

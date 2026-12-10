@@ -725,7 +725,23 @@
          .field select option { background: var(--surface); }
          .money-input { position: relative; }
          .money-input span { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
-         .money-input input { padding-left: 2rem; font-variant-numeric: tabular-nums; }
+         .money-input input { padding-left: 2.3rem; font-variant-numeric: tabular-nums; }
+         .money-input span i { color: #ffd166; }
+         .packs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1.2rem; }
+         .pack { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.95rem 0.4rem 0.8rem; border-radius: 14px; cursor: pointer;
+               background: rgba(10, 10, 18, 0.5); border: 1px solid var(--glass-border); transition: var(--transition); text-align: center; }
+         .pack:hover { border-color: rgba(255, 209, 102, 0.45); }
+         .pack input { position: absolute; opacity: 0; pointer-events: none; }
+         .pack i { color: #ffd166; font-size: 1.2rem; margin-bottom: 0.2rem; }
+         .pack strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+         .pack small { font-size: 0.7rem; color: var(--primary); min-height: 1em; }
+         .pack span { font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.2rem; }
+         .pack em { position: absolute; top: -0.6rem; font-style: normal; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.5px; padding: 0.1rem 0.45rem; border-radius: 999px; background: #ffd166; color: #16162b; }
+         .pack:has(input:checked) { border-color: rgba(255, 209, 102, 0.8); background: rgba(255, 209, 102, 0.08); box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.12); }
+         .pack:has(input:focus-visible) { outline: 2px solid #ffd166; outline-offset: 2px; }
+         .pack-note { font-size: 0.78rem; color: var(--text-secondary); margin: -0.3rem 0 1.1rem; }
+         .pack-note i { color: #ffd166; margin-right: 0.3rem; }
+         @media (max-width: 480px) { .packs { grid-template-columns: repeat(2, 1fr); row-gap: 0.9rem; } }
          .quick-amts { display: flex; gap: 0.45rem; margin-top: 0.55rem; }
          .quick-amts button { flex: 1; padding: 0.4rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(26, 26, 46, 0.6); color: var(--text-secondary); font: inherit; font-size: 0.8rem; cursor: pointer; }
          .quick-amts button:hover { color: var(--primary); border-color: rgba(0, 255, 136, 0.35); }
@@ -1023,12 +1039,12 @@
              <div class="glass lined balance-card">
                   <div>
                        <div class="bal-label"><span class="live"></span> Available balance</div>
-                       <div class="bal-amount" id="bal-amount">$0<span class="cents">.00</span></div>
-                       <div class="bal-sub" id="bal-sub">Ready to withdraw or spend on GameMarket.</div>
+                       <div class="bal-amount" id="bal-amount">0<span class="cents"> GMC</span></div>
+                       <div class="bal-sub" id="bal-sub">100 GM Coins = $1.</div>
                   </div>
                   <div class="bal-actions">
-                       <button type="button" class="support-btn" id="open-withdraw"><i class="fas fa-arrow-up-from-bracket"></i> Withdraw</button>
-                       <button type="button" class="ghost-btn" id="open-deposit"><i class="fas fa-plus"></i> Add funds</button>
+                       <button type="button" class="support-btn" id="open-withdraw"><i class="fas fa-arrow-up-from-bracket"></i> Cash out</button>
+                       <button type="button" class="ghost-btn" id="open-deposit"><i class="fas fa-coins"></i> Buy GM Coins</button>
                        <button type="button" class="ghost-btn" id="export-csv"><i class="fas fa-file-arrow-down"></i> Export</button>
                   </div>
              </div>
@@ -1036,18 +1052,18 @@
              <div class="stat-grid">
                   <div class="glass stat-tile">
                        <span class="stat-icon"><i class="fas fa-arrow-trend-up"></i></span>
-                       <span class="stat-value" id="stat-earned">$0.00</span>
+                       <span class="stat-value" id="stat-earned">0 GMC</span>
                        <span class="stat-label">Earned from sales, 30 days</span>
                   </div>
                   <div class="glass stat-tile">
                        <span class="stat-icon"><i class="fas fa-lock"></i></span>
-                       <span class="stat-value" id="stat-escrow">$0.00</span>
+                       <span class="stat-value" id="stat-escrow">0 GMC</span>
                        <span class="stat-label">Incoming, held in escrow</span>
                   </div>
                   <div class="glass stat-tile">
                        <span class="stat-icon"><i class="fas fa-hourglass-half"></i></span>
-                       <span class="stat-value" id="stat-processing">$0.00</span>
-                       <span class="stat-label">Withdrawals processing</span>
+                       <span class="stat-value" id="stat-processing">0 GMC</span>
+                       <span class="stat-label">Cash outs processing</span>
                   </div>
                   <div class="glass stat-tile">
                        <span class="stat-icon"><i class="fas fa-handshake"></i></span>
@@ -1094,7 +1110,7 @@
                        <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
                        <button type="button" class="chip" data-filter="sale" aria-pressed="false">Sales</button>
                        <button type="button" class="chip" data-filter="purchase" aria-pressed="false">Purchases</button>
-                       <button type="button" class="chip" data-filter="withdrawal" aria-pressed="false">Withdrawals</button>
+                       <button type="button" class="chip" data-filter="withdrawal" aria-pressed="false">Cash outs</button>
                        <button type="button" class="chip" data-filter="deposit" aria-pressed="false">Deposits</button>
                   </div>
                   <div class="tx-tools">
@@ -1124,12 +1140,12 @@
                   <div class="panel-head">
                        <div>
                             <h2 class="panel-title" id="methods-title">Payout methods</h2>
-                            <p class="panel-sub">Where your withdrawals go, and the card used to add funds.</p>
+                            <p class="panel-sub">Where your cash outs go, and the card used to buy GM Coins.</p>
                        </div>
                   </div>
                   <div class="method"><span class="gicon" style="--logo-color:#3b9cff"><i class="fab fa-paypal"></i></span><div><div class="m-name">PayPal</div><div class="m-sub">j•••••@mail.com</div></div><span class="m-tag">Default</span></div>
                   <div class="method"><span class="gicon"><i class="fas fa-university"></i></span><div><div class="m-name">Bank account</div><div class="m-sub">•••• 4821</div></div></div>
-                  <div class="method"><span class="gicon" style="--logo-color:#b0b0ff"><i class="fab fa-cc-visa"></i></span><div><div class="m-name">Visa card</div><div class="m-sub">•••• 4242 · for adding funds</div></div></div>
+                  <div class="method"><span class="gicon" style="--logo-color:#b0b0ff"><i class="fab fa-cc-visa"></i></span><div><div class="m-name">Visa card</div><div class="m-sub">•••• 4242 · for buying GM Coins</div></div></div>
                   <div class="help-strip">
                        <p><strong>Need to change a payout method?</strong> For your security, our team verifies it's really you first.</p>
                        <a href="contact.html?topic=payment" class="ghost-btn small"><i class="fas fa-headset"></i> Contact support</a>
@@ -1146,7 +1162,7 @@
                   </div>
                   <ul class="protect-list">
                        <li><span class="gicon"><i class="fas fa-lock"></i></span><span><strong>Escrow on every trade</strong>Buyers pay GameMarket, not the seller. Sellers are paid once the buyer confirms.</span></li>
-                       <li><span class="gicon" style="--logo-color:#ff4dc4"><i class="fas fa-user-lock"></i></span><span><strong>Verified withdrawals</strong>Withdrawals can take up to 24 hours while they're checked for security.</span></li>
+                       <li><span class="gicon" style="--logo-color:#ff4dc4"><i class="fas fa-user-lock"></i></span><span><strong>Verified cash outs</strong>Cash outs can take up to 24 hours while they're checked for security. Only coins earned from sales can be cashed out.</span></li>
                        <li><span class="gicon"><i class="fas fa-shield-alt"></i></span><span><strong>Bank-level encryption</strong>256-bit encryption, and we never store your full payment details.</span></li>
                        <li><span class="gicon" style="--logo-color:#ffc86b"><i class="fas fa-triangle-exclamation"></i></span><span><strong>Never pay outside GameMarket</strong>Escrow can't protect payments made anywhere else.</span></li>
                   </ul>
@@ -1169,14 +1185,14 @@
          <div>&copy; <span id="year">2026</span> GameMarket. Trade game accounts safely.</div>
     </footer>
 
-    <!-- Withdraw -->
+    <!-- Cash out -->
     <div class="w-modal" id="withdraw-modal" role="dialog" aria-modal="true" aria-labelledby="withdraw-title">
          <form class="glass lined w-modal-card" id="withdraw-form" novalidate>
-              <h3 id="withdraw-title">WITHDRAW</h3>
-              <p class="lead">Available: <strong id="wd-available">$0.00</strong></p>
+              <h3 id="withdraw-title">CASH OUT</h3>
+              <p class="lead">Turn coins you earned from sales into money. 100 GMC = $1.<br>Can be cashed out: <strong id="wd-available">0 GMC</strong></p>
               <div class="field">
-                   <label for="wd-amount">Amount</label>
-                   <div class="money-input"><span>$</span><input type="number" id="wd-amount" min="10" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+                   <label for="wd-amount">GM Coins</label>
+                   <div class="money-input"><span><i class="fas fa-coins"></i></span><input type="number" id="wd-amount" min="1000" step="1" inputmode="numeric" placeholder="1,000 minimum" required></div>
                    <div class="quick-amts">
                         <button type="button" data-part="0.25">25%</button>
                         <button type="button" data-part="0.5">50%</button>
@@ -1192,39 +1208,37 @@
                    </select>
               </div>
               <div class="summary">
-                   <div><span>Withdrawal</span><strong id="wd-sum">$0.00</strong></div>
-                   <div><span>Balance after</span><strong id="wd-after">$0.00</strong></div>
+                   <div><span>Cash out</span><strong id="wd-sum">0 GMC</strong></div>
+                   <div><span>You receive</span><strong id="wd-usd">$0.00</strong></div>
+                   <div><span>Balance after</span><strong id="wd-after">0 GMC</strong></div>
                    <div><span>Arrives</span><strong>Within 24 hours</strong></div>
               </div>
               <div class="modal-actions">
                    <button type="button" class="ghost-btn" data-close>Cancel</button>
-                   <button type="submit" class="support-btn"><i class="fas fa-arrow-up-from-bracket"></i> Withdraw</button>
+                   <button type="submit" class="support-btn"><i class="fas fa-arrow-up-from-bracket"></i> Cash out</button>
               </div>
          </form>
     </div>
 
-    <!-- Add funds -->
+    <!-- Buy GM Coins -->
     <div class="w-modal" id="deposit-modal" role="dialog" aria-modal="true" aria-labelledby="deposit-title">
          <form class="glass lined w-modal-card" id="deposit-form" novalidate>
-              <h3 id="deposit-title">ADD FUNDS</h3>
-              <p class="lead">Top up your balance to buy accounts faster. Demo only: no real payment is made.</p>
-              <div class="field">
-                   <label for="dp-amount">Amount</label>
-                   <div class="money-input"><span>$</span><input type="number" id="dp-amount" min="5" max="2000" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
-                   <div class="quick-amts">
-                        <button type="button" data-amt="25">$25</button>
-                        <button type="button" data-amt="50">$50</button>
-                        <button type="button" data-amt="100">$100</button>
-                   </div>
-                   <div class="field-error" id="dp-error" role="alert"></div>
+              <h3 id="deposit-title">BUY GM COINS</h3>
+              <p class="lead">Use GM Coins to buy any account on GameMarket. 100 GMC = $1, and bigger packs get bonus coins. Demo: no card is charged.</p>
+              <div class="packs" role="radiogroup" aria-label="Coin pack">
+                   <label class="pack"><input type="radio" name="pack" value="5" checked><i class="fas fa-coins"></i><strong>500</strong><small>&nbsp;</small><span>$5</span></label>
+                   <label class="pack"><input type="radio" name="pack" value="10"><i class="fas fa-coins"></i><strong>1,050</strong><small>+50 bonus</small><span>$10</span></label>
+                   <label class="pack"><input type="radio" name="pack" value="25"><i class="fas fa-coins"></i><strong>2,700</strong><small>+200 bonus</small><span>$25</span></label>
+                   <label class="pack best"><input type="radio" name="pack" value="50"><em>Best value</em><i class="fas fa-coins"></i><strong>5,500</strong><small>+500 bonus</small><span>$50</span></label>
               </div>
               <div class="field">
                    <label for="dp-method">Pay with</label>
                    <select id="dp-method"><option value="Visa •••• 4242">Visa · •••• 4242</option></select>
               </div>
+              <p class="pack-note"><i class="fas fa-circle-info"></i> Bought coins are for spending on GameMarket. Only coins you earn from sales can be cashed out.</p>
               <div class="modal-actions">
                    <button type="button" class="ghost-btn" data-close>Cancel</button>
-                   <button type="submit" class="support-btn"><i class="fas fa-plus"></i> Add funds</button>
+                   <button type="submit" class="support-btn"><i class="fas fa-coins"></i> Buy coins</button>
               </div>
          </form>
     </div>
@@ -1300,8 +1314,11 @@
     <script>
         /* ===== Shared by the Wallet and Buy & Sell pages ===== */
         const SUPPORT_EMAIL = 'support@gamemarket.com';
+        // GM Coins: the site currency. 100 GM Coins = $1; bigger packs give bonus coins.
         const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-        const fmt = (n) => money.format(n);
+        const fmt = (n) => Math.round(n).toLocaleString('en-US') + ' GMC';
+        const usd = (coins) => money.format(coins / 100);
+        const PACKS = { 5: 500, 10: 1050, 25: 2700, 50: 5500 };
         const DAY = 864e5;
         const escapeHtml = (str) => String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const makeRef = () => 'GM-' + Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
@@ -1333,27 +1350,27 @@
              csgo: { name: 'CS:GO', color: '#DE9B35' },
              overwatch: { name: 'Overwatch', color: '#F99E1A' }
         };
-        const STORE = 'gm_wallet_demo_v1';
+        const STORE = 'gm_wallet_demo_v2';
 
         function sampleData() {
              const now = Date.now();
              const at = (days, hour) => { const d = new Date(now - days * DAY); d.setHours(hour, (days * 7) % 60, 0, 0); return d.getTime(); };
              return {
-                  balance: 1284.50,
+                  balance: 128450, earned: 96000,
                   tx: [
-                       { ref: 'GM-V7QK2D', type: 'sale', game: 'valorant', title: 'Immortal 2 account · 48 skins', amount: 420.00, status: 'completed', at: at(1, 15) },
-                       { ref: 'GM-W3PX8N', type: 'withdrawal', method: 'PayPal', title: 'Withdrawal to PayPal', amount: -150.00, status: 'processing', at: now - 3 * 3600e3 },
-                       { ref: 'GM-F9RN4T', type: 'purchase', game: 'fortnite', title: 'OG Renegade Raider account', amount: -89.99, status: 'escrow', step: 1, at: at(2, 20) },
-                       { ref: 'GM-L4DM7H', type: 'sale', game: 'lol', title: 'Diamond IV · 120 champions', amount: 260.00, status: 'escrow', step: 1, at: at(3, 18) },
-                       { ref: 'GM-D2KC5A', type: 'deposit', method: 'Visa •••• 4242', title: 'Added funds', amount: 200.00, status: 'completed', at: at(5, 9) },
-                       { ref: 'GM-C8GE3S', type: 'sale', game: 'csgo', title: 'Prime account · Global Elite', amount: 82.00, status: 'escrow', step: 0, at: at(6, 22) },
-                       { ref: 'GM-O5TL9P', type: 'sale', game: 'overwatch', title: 'Top 500 · 35 legendary skins', amount: 175.00, status: 'completed', at: at(9, 14) },
-                       { ref: 'GM-W6BN2R', type: 'withdrawal', method: 'Bank', title: 'Withdrawal to bank •••• 4821', amount: -300.00, status: 'completed', at: at(12, 10) },
-                       { ref: 'GM-V2SK8J', type: 'purchase', game: 'valorant', title: 'Starter account · 12 skins', amount: -35.00, status: 'completed', at: at(14, 19) },
-                       { ref: 'GM-F3GX7Y', type: 'sale', game: 'fortnite', title: 'Galaxy skin account', amount: 310.00, status: 'completed', at: at(17, 16) },
-                       { ref: 'GM-D7HP4Q', type: 'deposit', method: 'Visa •••• 4242', title: 'Added funds', amount: 100.00, status: 'completed', at: at(20, 12) },
-                       { ref: 'GM-V9MC3W', type: 'sale', game: 'valorant', title: 'Ascendant account · 30 skins', amount: 140.00, status: 'completed', at: at(24, 17) },
-                       { ref: 'GM-W4QT6E', type: 'withdrawal', method: 'PayPal', title: 'Withdrawal to PayPal', amount: -250.00, status: 'completed', at: at(27, 13) }
+                       { ref: 'GM-V7QK2D', type: 'sale', game: 'valorant', title: 'Immortal 2 account · 48 skins', amount: 42000, status: 'completed', at: at(1, 15) },
+                       { ref: 'GM-W3PX8N', type: 'withdrawal', method: 'PayPal', title: 'Cash out to PayPal', amount: -15000, status: 'processing', at: now - 3 * 3600e3 },
+                       { ref: 'GM-F9RN4T', type: 'purchase', game: 'fortnite', title: 'OG Renegade Raider account', amount: -8999, status: 'escrow', step: 1, at: at(2, 20) },
+                       { ref: 'GM-L4DM7H', type: 'sale', game: 'lol', title: 'Diamond IV · 120 champions', amount: 26000, status: 'escrow', step: 1, at: at(3, 18) },
+                       { ref: 'GMC-D2KC5A', type: 'deposit', method: 'Visa •••• 4242', title: 'Bought 5,500 GM Coins ($50 pack)', amount: 5500, status: 'completed', at: at(5, 9) },
+                       { ref: 'GM-C8GE3S', type: 'sale', game: 'csgo', title: 'Prime account · Global Elite', amount: 8200, status: 'escrow', step: 0, at: at(6, 22) },
+                       { ref: 'GM-O5TL9P', type: 'sale', game: 'overwatch', title: 'Top 500 · 35 legendary skins', amount: 17500, status: 'completed', at: at(9, 14) },
+                       { ref: 'GM-W6BN2R', type: 'withdrawal', method: 'Bank', title: 'Cash out to bank •••• 4821', amount: -30000, status: 'completed', at: at(12, 10) },
+                       { ref: 'GM-V2SK8J', type: 'purchase', game: 'valorant', title: 'Starter account · 12 skins', amount: -3500, status: 'completed', at: at(14, 19) },
+                       { ref: 'GM-F3GX7Y', type: 'sale', game: 'fortnite', title: 'Galaxy skin account', amount: 31000, status: 'completed', at: at(17, 16) },
+                       { ref: 'GMC-D7HP4Q', type: 'deposit', method: 'Visa •••• 4242', title: 'Bought 2,700 GM Coins ($25 pack)', amount: 2700, status: 'completed', at: at(20, 12) },
+                       { ref: 'GM-V9MC3W', type: 'sale', game: 'valorant', title: 'Ascendant account · 30 skins', amount: 14000, status: 'completed', at: at(24, 17) },
+                       { ref: 'GM-W4QT6E', type: 'withdrawal', method: 'PayPal', title: 'Cash out to PayPal', amount: -25000, status: 'completed', at: at(27, 13) }
                   ]
              };
         }
@@ -1362,25 +1379,26 @@
              let d;
              try { d = JSON.parse(localStorage.getItem(STORE)); } catch { d = null; }
              if (!d || !Array.isArray(d.tx)) d = sampleData();
+             if (d.earned == null) d.earned = 0;
              // Old withdrawals finish after 24 hours
              d.tx.forEach(t => { if (t.type === 'withdrawal' && t.status === 'processing' && Date.now() - t.at > DAY) t.status = 'completed'; });
              return d;
         }
         // Signed in: start empty and load the real wallet; signed out: the demo
         let LIVE = !!GM.user;
-        let data = LIVE ? { balance: 0, tx: [] } : demoData();
+        let data = LIVE ? { balance: 0, earned: 0, tx: [] } : demoData();
         const save = () => { if (!LIVE) try { localStorage.setItem(STORE, JSON.stringify(data)); } catch {} };
 
         /* ---------- signed in: real data from the backend ---------- */
         const METHOD = { paypal: 'PayPal', bank: 'Bank', crypto: 'Crypto' };
         async function loadLiveWallet() {
-             const [w, tx, orders] = await Promise.all([GM.get('wallets', 'select=balance'),
+             const [w, tx, orders] = await Promise.all([GM.get('wallets', 'select=balance,earned'),
                   GM.get('wallet_transactions', 'select=*&order=created_at.desc&limit=500'), GM.get('orders', 'select=*&order=created_at.desc&limit=200')]);
              const byId = Object.fromEntries(orders.map(o => [o.id, o]));
-             data = { balance: w[0] ? +w[0].balance : 0, tx: tx.map(t => {
-                  const o = byId[t.order_id], method = t.type === 'withdrawal' ? METHOD[t.label.split(' ').pop()] : t.type === 'deposit' ? 'Demo credit' : undefined;
+             data = { balance: w[0] ? +w[0].balance : 0, earned: w[0] ? +w[0].earned : 0, tx: tx.map(t => {
+                  const o = byId[t.order_id], method = t.type === 'withdrawal' ? METHOD[t.label.split(' ')[3]] : t.type === 'deposit' ? 'GM Coins pack' : undefined;
                   return { ref: t.ref, orderId: t.order_id, type: t.type, game: o && o.game, method, amount: +t.amount, status: t.status, at: Date.parse(t.created_at),
-                           title: o ? o.title : method && t.type === 'withdrawal' ? `Withdrawal to ${method}` : t.label, step: o ? (o.step > 2 ? 3 : o.step - 1) : 0 };
+                           title: o ? o.title : method && t.type === 'withdrawal' ? `Cash out to ${method}` : t.label, step: o ? (o.step > 2 ? 3 : o.step - 1) : 0 };
              }) };
         }
         // Run a backend action, reload, and say how it went
@@ -1404,7 +1422,7 @@
              });
         }
 
-        // Money moves out of "available" when you pay or withdraw, and in when a sale completes or you add funds
+        // Coins leave your balance when you pay or cash out, and arrive when a sale completes or you buy coins
         const affectsBalance = (t) => t.type === 'purchase' || t.type === 'withdrawal' || t.status === 'completed';
 
         // Escrow progress: the last finished step (0 Paid, 1 Delivered, 2 Confirmed, 3 Released)
@@ -1420,12 +1438,12 @@
              escrow: { label: 'In escrow', icon: 'fa-lock' },
              processing: { label: 'Processing', icon: 'fa-hourglass-half' }
         };
-        const TYPE_LABEL = { sale: 'Sale', purchase: 'Purchase', withdrawal: 'Withdrawal', deposit: 'Deposit' };
+        const TYPE_LABEL = { sale: 'Sale', purchase: 'Purchase', withdrawal: 'Cash out', deposit: 'Coins bought' };
         const dateLabel = (ts, opts = { month: 'short', day: 'numeric' }) => new Date(ts).toLocaleDateString('en-US', opts);
 
         function iconFor(t) {
              if (t.game) return `<span class="gicon" style="--logo-color:${GAMES[t.game].color}" title="${GAMES[t.game].name}"><svg aria-hidden="true"><use href="#logo-${t.game}"/></svg></span>`;
-             if (t.type === 'deposit') return `<span class="gicon" style="--logo-color:#b0b0ff"><i class="fab fa-cc-visa"></i></span>`;
+             if (t.type === 'deposit') return `<span class="gicon" style="--logo-color:#ffd166"><i class="fas fa-coins"></i></span>`;
              return t.method === 'PayPal'
                   ? `<span class="gicon" style="--logo-color:#3b9cff"><i class="fab fa-paypal"></i></span>`
                   : `<span class="gicon"><i class="fas fa-university"></i></span>`;
@@ -1538,10 +1556,7 @@
 
         function renderSummary() {
              const balEl = document.getElementById('bal-amount');
-             animateNumber(balEl, data.balance, v => {
-                  const [whole, cents] = fmt(v).split('.');
-                  balEl.innerHTML = `${whole}<span class="cents">.${cents}</span>`;
-             });
+             animateNumber(balEl, data.balance, v => { balEl.innerHTML = `${Math.round(v).toLocaleString('en-US')}<span class="cents"> GMC</span>`; });
              const recent = data.tx.filter(t => Date.now() - t.at <= 30 * DAY);
              const escrowIn = data.tx.filter(t => t.type === 'sale' && t.status === 'escrow').reduce((s, t) => s + t.amount, 0);
              const processing = data.tx.filter(t => t.type === 'withdrawal' && t.status === 'processing').reduce((s, t) => s - t.amount, 0);
@@ -1551,9 +1566,8 @@
              document.getElementById('stat-processing').textContent = fmt(processing);
              document.getElementById('stat-earned').textContent = fmt(earned);
              document.getElementById('stat-trades').textContent = String(trades);
-             document.getElementById('bal-sub').innerHTML = escrowIn > 0
-                  ? `Plus <strong>${fmt(escrowIn)}</strong> on its way from sales in escrow.`
-                  : 'Ready to withdraw or spend on GameMarket.';
+             document.getElementById('bal-sub').innerHTML = `Worth <strong>${usd(data.balance)}</strong> · <strong>${fmt(data.earned)}</strong> earned from sales can be cashed out.`
+                  + (escrowIn > 0 ? `<br>Plus <strong>${fmt(escrowIn)}</strong> on its way from sales in escrow.` : '');
         }
 
         /* ---------- balance history chart ---------- */
@@ -1572,7 +1586,7 @@
         }
 
         function niceTicks(min, max, count = 4) {
-             const span = Math.max(100, max - min);   // a flat or empty history still gets a readable $0–$100 scale
+             const span = Math.max(1000, max - min);   // a flat or empty history still gets a readable 0–1,000 coin scale
              const raw = span / count, pow = Math.pow(10, Math.floor(Math.log10(raw)));
              const step = [1, 2, 2.5, 5, 10].map(m => m * pow).find(s => s >= raw);
              const lo = Math.floor(min / step) * step, hi = Math.max(Math.ceil(max / step) * step, lo + step * count);
@@ -1594,7 +1608,7 @@
              const y0 = ticks[0], y1 = ticks[ticks.length - 1];
              const x = (i) => pad.l + (i / (pts.length - 1)) * (W - pad.l - pad.r);
              const y = (v) => pad.t + (1 - (v - y0) / (y1 - y0)) * (H - pad.t - pad.b);
-             const tickText = (v) => v >= 10000 ? `$${Math.round(v / 1000)}K` : `$${v.toLocaleString('en-US')}`;
+             const tickText = (v) => v >= 10000 ? `${Math.round(v / 1000)}K` : v.toLocaleString('en-US');
 
              const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
              const area = `${line}L${x(pts.length - 1).toFixed(1)},${H - pad.b}L${x(0).toFixed(1)},${H - pad.b}Z`;
@@ -1640,7 +1654,7 @@
              chart.querySelector('#hover-dot').setAttribute('cx', x(i));
              chart.querySelector('#hover-dot').setAttribute('cy', y(p.v));
              const change = prev ? p.v - prev.v : 0;
-             tip.innerHTML = `<small>${dateLabel(p.t, { weekday: 'short', month: 'short', day: 'numeric' })}</small><strong>${fmt(p.v)}</strong>${prev && Math.abs(change) >= 0.01 ? `<small>${change > 0 ? '+' : '−'}${fmt(Math.abs(change))} that day</small>` : ''}`;
+             tip.innerHTML = `<small>${dateLabel(p.t, { weekday: 'short', month: 'short', day: 'numeric' })}</small><strong>${fmt(p.v)}</strong>${prev && Math.abs(change) >= 1 ? `<small>${change > 0 ? '+' : '−'}${fmt(Math.abs(change))} that day</small>` : ''}`;
              const scale = chart.clientWidth / (chart.viewBox.baseVal.width || chart.clientWidth);
              tip.style.left = `${Math.min(Math.max(x(i) * scale, 70), chart.clientWidth - 70)}px`;
              tip.style.top = `${y(p.v) * scale}px`;
@@ -1761,8 +1775,8 @@
 
         /* ---------- export ---------- */
         document.getElementById('export-csv').addEventListener('click', () => {
-             const head = ['Reference', 'Date', 'Type', 'Description', 'Game or method', 'Status', 'Amount (USD)'];
-             const rows = data.tx.slice().sort((a, b) => b.at - a.at).map(t => [t.ref, new Date(t.at).toISOString(), TYPE_LABEL[t.type], t.title, t.game ? GAMES[t.game].name : t.method, STATUS[t.status].label, t.amount.toFixed(2)]);
+             const head = ['Reference', 'Date', 'Type', 'Description', 'Game or method', 'Status', 'Amount (GM Coins)'];
+             const rows = data.tx.slice().sort((a, b) => b.at - a.at).map(t => [t.ref, new Date(t.at).toISOString(), TYPE_LABEL[t.type], t.title, t.game ? GAMES[t.game].name : t.method, STATUS[t.status].label, t.amount]);
              const csv = [head, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
              const a = document.createElement('a');
              a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
@@ -1774,56 +1788,48 @@
              toast('Exported your transactions as a CSV file.');
         });
 
-        // Withdraw
+        // Cash out: coins earned from sales turn back into money (100 GMC = $1)
         const wdAmount = document.getElementById('wd-amount');
         function updateWithdraw() {
-             const v = Number(wdAmount.value) || 0;
-             document.getElementById('wd-available').textContent = fmt(data.balance);
+             const v = Math.floor(Number(wdAmount.value) || 0);
+             document.getElementById('wd-available').textContent = fmt(data.earned);
              document.getElementById('wd-sum').textContent = fmt(v);
+             document.getElementById('wd-usd').textContent = usd(v);
              document.getElementById('wd-after').textContent = fmt(Math.max(0, data.balance - v));
         }
         document.getElementById('open-withdraw').addEventListener('click', () => { wdAmount.value = ''; updateWithdraw(); openModal('withdraw-modal'); });
         wdAmount.addEventListener('input', () => { document.getElementById('wd-error').textContent = ''; updateWithdraw(); });
         document.querySelectorAll('#withdraw-modal [data-part]').forEach(b => b.addEventListener('click', () => {
-             wdAmount.value = (Math.floor(data.balance * Number(b.dataset.part) * 100) / 100).toFixed(2);
+             wdAmount.value = Math.floor(data.earned * Number(b.dataset.part));
              updateWithdraw();
         }));
         document.getElementById('withdraw-form').addEventListener('submit', (e) => {
              e.preventDefault();
-             const v = Math.round(Number(wdAmount.value) * 100) / 100;
+             const v = Math.floor(Number(wdAmount.value) || 0);
              const err = document.getElementById('wd-error');
-             if (!v || v < 10) { err.textContent = 'The minimum withdrawal is $10.00.'; return wdAmount.focus(); }
-             if (v > data.balance) { err.textContent = `You can withdraw up to ${fmt(data.balance)}.`; return wdAmount.focus(); }
+             if (v < 1000) { err.textContent = 'The minimum cash out is 1,000 GMC ($10.00).'; return wdAmount.focus(); }
+             if (v > data.earned) { err.textContent = `You can cash out up to ${fmt(data.earned)}: only coins earned from sales can be cashed out.`; return wdAmount.focus(); }
              const method = document.getElementById('wd-method').value;
-             if (LIVE) { closeModal(document.getElementById('withdraw-modal')); return liveAction(() => GM.rpc('request_withdrawal', { amount: v, method: method.toLowerCase() }), () => `Withdrawal of ${fmt(v)} requested. It usually arrives within 24 hours.`); }
-             const ref = makeRef();
-             data.balance = Math.round((data.balance - v) * 100) / 100;
-             data.tx.push({ ref, type: 'withdrawal', method, title: method === 'PayPal' ? 'Withdrawal to PayPal' : 'Withdrawal to bank •••• 4821', amount: -v, status: 'processing', at: Date.now() });
-             save();
              closeModal(document.getElementById('withdraw-modal'));
-             renderAll();
-             toast(`Withdrawal of ${fmt(v)} requested (${ref}). It usually arrives within 24 hours.`);
+             const done = () => `Cash out of ${fmt(v)} (${usd(v)}) requested. It usually arrives within 24 hours.`;
+             if (LIVE) return liveAction(() => GM.rpc('cash_out', { coins: v, method: method.toLowerCase() }), done);
+             data.balance -= v; data.earned -= v;
+             data.tx.push({ ref: makeRef(), type: 'withdrawal', method, title: method === 'PayPal' ? 'Cash out to PayPal' : 'Cash out to bank •••• 4821', amount: -v, status: 'processing', at: Date.now() });
+             save(); renderAll(); toast(done());
         });
 
-        // Add funds
-        const dpAmount = document.getElementById('dp-amount');
-        document.getElementById('open-deposit').addEventListener('click', () => { dpAmount.value = ''; openModal('deposit-modal'); });
-        dpAmount.addEventListener('input', () => { document.getElementById('dp-error').textContent = ''; });
-        document.querySelectorAll('#deposit-modal [data-amt]').forEach(b => b.addEventListener('click', () => { dpAmount.value = Number(b.dataset.amt).toFixed(2); }));
+        // Buy GM Coins: pick a pack
+        const pack = () => Number(document.querySelector('#deposit-form input[name="pack"]:checked').value);
+        document.getElementById('open-deposit').addEventListener('click', () => openModal('deposit-modal'));
         document.getElementById('deposit-form').addEventListener('submit', (e) => {
              e.preventDefault();
-             const v = Math.round(Number(dpAmount.value) * 100) / 100;
-             const err = document.getElementById('dp-error');
-             const max = LIVE ? 500 : 2000;
-             if (!v || v < 5 || v > max) { err.textContent = `Enter an amount between $5.00 and ${fmt(max)}.`; return dpAmount.focus(); }
-             if (LIVE) { closeModal(document.getElementById('deposit-modal')); return liveAction(() => GM.rpc('add_funds', { amount: v }), () => `${fmt(v)} demo credit added to your balance.`); }
-             const ref = makeRef();
-             data.balance = Math.round((data.balance + v) * 100) / 100;
-             data.tx.push({ ref, type: 'deposit', method: document.getElementById('dp-method').value, title: 'Added funds', amount: v, status: 'completed', at: Date.now() });
-             save();
+             const dollars = pack(), coins = PACKS[dollars];
              closeModal(document.getElementById('deposit-modal'));
-             renderAll();
-             toast(`${fmt(v)} added to your balance (${ref}).`);
+             const done = () => `${fmt(coins)} added to your balance (${usd(dollars * 100)} pack, demo: no card was charged).`;
+             if (LIVE) return liveAction(() => GM.rpc('buy_coins', { usd: dollars }), done);
+             data.balance += coins;
+             data.tx.push({ ref: 'GMC-' + makeRef().slice(3), type: 'deposit', method: document.getElementById('dp-method').value, title: `Bought ${fmt(coins).replace(' GMC', '')} GM Coins ($${dollars} pack)`, amount: coins, status: 'completed', at: Date.now() });
+             save(); renderAll(); toast(done());
         });
 
         document.getElementById('reset-demo').addEventListener('click', () => {
@@ -1844,7 +1850,7 @@
         async function liveRefresh() { await loadLiveWallet(); renderAll(); }
         const liveFallback = () => {};
 
-        initPage(renderAll, '.balance-card, .stat-tile, .panel');
+        initPage(() => { renderAll(); if (new URLSearchParams(location.search).get('buy') === 'coins') openModal('deposit-modal'); }, '.balance-card, .stat-tile, .panel');
     </script>
 </body>
 </html>
