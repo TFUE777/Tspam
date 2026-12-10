@@ -28,6 +28,7 @@
                 sendDefaultPii: false
             });
             Sentry.setTag('page', 'wallet');
+            try { const u = JSON.parse(localStorage.getItem('gm_session_v1')); if (u && u.user) Sentry.setUser({ id: u.user.id }); } catch (e) {}
         };
     </script>
     <script async src="https://browser.sentry-cdn.com/11.24.0/bundle.tracing.min.js" crossorigin="anonymous" onload="gmStartSentry()"></script>
@@ -1243,6 +1244,60 @@
     </div>
 
     <script>
+        /* ===== GameMarket backend client: Supabase Auth + database over plain fetch (no library) ===== */
+        const GM = (() => {
+             const API = 'https://bbfjacbexevmnirzauhj.supabase.co', KEY = 'sb_publishable_vYJ6svKO0PUjN5EWc_itfg_CXXXda1g', SK = 'gm_session_v1';
+             let s = null;
+             try { s = JSON.parse(localStorage.getItem(SK)); } catch {}
+             const keep = (v) => { s = v; try { v ? localStorage.setItem(SK, JSON.stringify(v)) : localStorage.removeItem(SK); } catch {} };
+             const start = (j) => j && j.access_token ? (keep({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + j.expires_in, user: j.user }), j.user) : null;
+             const fail = (text, extra) => Object.assign(new Error(text), extra);
+             let refreshing = null;
+             async function call(path, { method = 'GET', body, auth = true } = {}) {
+                  if (auth && s && s.expires_at * 1000 < Date.now() + 60e3) await (refreshing ||= refresh().finally(() => refreshing = null));
+                  let r;
+                  try {
+                       r = await fetch(API + path, { method, body: body && JSON.stringify(body),
+                            headers: { apikey: KEY, 'Content-Type': 'application/json', ...(auth && s ? { Authorization: 'Bearer ' + s.access_token } : {}) } });
+                  } catch { throw fail("Can't reach the GameMarket server right now. Check your connection and try again.", { offline: true }); }
+                  const j = r.status === 204 ? null : await r.json().catch(() => null);
+                  if (r.status === 401 && auth && s) { keep(null); throw fail('Your session ended. Please log in again.', { status: 401 }); }
+                  if (!r.ok) throw fail((j && (j.msg || j.message || j.error_description)) || `Request failed (${r.status})`, { status: r.status, code: j && (j.error_code || j.code) });
+                  return j;
+             }
+             async function refresh() {
+                  try { start(await call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh_token }, auth: false })); }
+                  catch (e) { if (!e.offline) keep(null); throw e; }
+             }
+             const back = () => /^https?:/.test(location.protocol) ? '?redirect_to=' + encodeURIComponent(location.origin + location.pathname) : '';
+             return {
+                  get user() { return s && s.user; },
+                  get name() { return s ? (s.user.user_metadata && s.user.user_metadata.username) || s.user.email.split('@')[0] : ''; },
+                  async signUp(email, password, username) {
+                       const j = await call('/auth/v1/signup' + back(), { method: 'POST', body: { email, password, data: { username } }, auth: false });
+                       return { user: start(j) || j.user || j, needsConfirm: !j.access_token };
+                  },
+                  signIn: async (email, password) => start(await call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password }, auth: false })),
+                  recover: (email) => call('/auth/v1/recover' + back(), { method: 'POST', body: { email }, auth: false }),
+                  async signOut() { try { await call('/auth/v1/logout', { method: 'POST' }); } catch {} keep(null); },
+                  // Links in confirmation / reset emails come back with tokens in the URL hash
+                  fromLink() {
+                       const h = new URLSearchParams(location.hash.slice(1));
+                       if (!h.get('access_token')) return h.get('error_description');
+                       start({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_at: +h.get('expires_at'), expires_in: +h.get('expires_in'), user: null });
+                       history.replaceState(null, '', location.pathname);
+                       return call('/auth/v1/user').then(u => { s.user = u; keep(s); return h.get('type') || 'login'; });
+                  },
+                  setPassword: (password) => call('/auth/v1/user', { method: 'PUT', body: { password } }).then(u => (s.user = u, keep(s), u)),
+                  // Login header for other requests (refreshes an old token first); empty when signed out
+                  async headers() { if (s && s.expires_at * 1000 < Date.now() + 60e3) await refresh().catch(() => {}); return s ? { Authorization: 'Bearer ' + s.access_token } : {}; },
+                  get: (table, query = '') => call(`/rest/v1/${table}?${query}`),
+                  rpc: (fn, args = {}) => call(`/rest/v1/rpc/${fn}`, { method: 'POST', body: args }),
+                  report(e, feature) { if (window.Sentry && !e.offline && !(e.status < 500)) Sentry.captureException(e, { tags: { feature } }); }
+             };
+        })();
+    </script>
+    <script>
         /* ===== Shared by the Wallet and Buy & Sell pages ===== */
         const SUPPORT_EMAIL = 'support@gamemarket.com';
         const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -1303,12 +1358,51 @@
              };
         }
 
-        let data;
-        try { data = JSON.parse(localStorage.getItem(STORE)); } catch { data = null; }
-        if (!data || !Array.isArray(data.tx)) data = sampleData();
-        // Old withdrawals finish after 24 hours
-        data.tx.forEach(t => { if (t.type === 'withdrawal' && t.status === 'processing' && Date.now() - t.at > DAY) t.status = 'completed'; });
-        const save = () => { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch {} };
+        function demoData() {
+             let d;
+             try { d = JSON.parse(localStorage.getItem(STORE)); } catch { d = null; }
+             if (!d || !Array.isArray(d.tx)) d = sampleData();
+             // Old withdrawals finish after 24 hours
+             d.tx.forEach(t => { if (t.type === 'withdrawal' && t.status === 'processing' && Date.now() - t.at > DAY) t.status = 'completed'; });
+             return d;
+        }
+        // Signed in: start empty and load the real wallet; signed out: the demo
+        let LIVE = !!GM.user;
+        let data = LIVE ? { balance: 0, tx: [] } : demoData();
+        const save = () => { if (!LIVE) try { localStorage.setItem(STORE, JSON.stringify(data)); } catch {} };
+
+        /* ---------- signed in: real data from the backend ---------- */
+        const METHOD = { paypal: 'PayPal', bank: 'Bank', crypto: 'Crypto' };
+        async function loadLiveWallet() {
+             const [w, tx, orders] = await Promise.all([GM.get('wallets', 'select=balance'),
+                  GM.get('wallet_transactions', 'select=*&order=created_at.desc&limit=500'), GM.get('orders', 'select=*&order=created_at.desc&limit=200')]);
+             const byId = Object.fromEntries(orders.map(o => [o.id, o]));
+             data = { balance: w[0] ? +w[0].balance : 0, tx: tx.map(t => {
+                  const o = byId[t.order_id], method = t.type === 'withdrawal' ? METHOD[t.label.split(' ').pop()] : t.type === 'deposit' ? 'Demo credit' : undefined;
+                  return { ref: t.ref, orderId: t.order_id, type: t.type, game: o && o.game, method, amount: +t.amount, status: t.status, at: Date.parse(t.created_at),
+                           title: o ? o.title : method && t.type === 'withdrawal' ? `Withdrawal to ${method}` : t.label, step: o ? (o.step > 2 ? 3 : o.step - 1) : 0 };
+             }) };
+        }
+        // Run a backend action, reload, and say how it went
+        async function liveAction(work, done) {
+             try { const r = await work(); await liveRefresh(); if (done) toast(done(r)); }
+             catch (e) { GM.report(e, 'backend'); toast(e.message); if (e.status === 401) gmNavigate('login.html?next=' + location.pathname.split('/').pop()); }
+        }
+        function startLive() {
+             const badge = document.querySelector('.demo-badge');
+             if (!badge || typeof liveRefresh !== 'function') return;   // pages without account data (login)
+             if (!LIVE) return badge.insertAdjacentHTML('beforeend', ' · <a href="login.html" style="color:var(--primary)">Log in</a> to use your real account.');
+             badge.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Loading your account…';
+             liveRefresh().then(() => {
+                  badge.innerHTML = `<i class="fas fa-circle-check" style="color:var(--primary)"></i> Live account · signed in as <strong>${escapeHtml(GM.name)}</strong>`;
+                  setInterval(() => liveRefresh().catch(() => {}), 20000);
+             }).catch((e) => {
+                  if (e.status === 401) return gmNavigate('login.html?next=' + location.pathname.split('/').pop());
+                  LIVE = false; data = demoData(); liveFallback(); renderAll();
+                  badge.innerHTML = '<i class="fas fa-circle-info"></i> Offline: showing demo data.';
+                  toast("Couldn't reach the GameMarket server, so you're seeing demo data.");
+             });
+        }
 
         // Money moves out of "available" when you pay or withdraw, and in when a sale completes or you add funds
         const affectsBalance = (t) => t.type === 'purchase' || t.type === 'withdrawal' || t.status === 'completed';
@@ -1370,12 +1464,16 @@
            =================================================== */
         function animatePageTransition(href) { gmNavigate(href); }
 
+        // Navbar button: Logout when signed in, Login when not
+        const navAuth = () => { document.getElementById('logout-btn').innerHTML = GM.user ? '<i class="fas fa-sign-out-alt"></i><span>Logout</span>' : '<i class="fas fa-sign-in-alt"></i><span>Login</span>'; };
+
         // Shared page setup: particles, menu, logout, Escape, scroll reveal. Each page passes its own first render.
         function initPage(onReady, revealSelector) {
           document.addEventListener('DOMContentLoaded', () => {
              createParticles();
              document.getElementById('year').textContent = new Date().getFullYear();
              onReady();
+             startLive();
 
              const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
              const navLinks = document.getElementById('nav-links');
@@ -1393,8 +1491,13 @@
 
              // Logout
              const logoutModal = document.getElementById('logout-modal');
-             document.getElementById('logout-btn').addEventListener('click', () => { logoutModal.classList.add('active'); document.getElementById('cancel-logout').focus(); });
-             document.getElementById('confirm-logout').addEventListener('click', () => { logoutModal.classList.remove('active'); animatePageTransition('login.html'); });
+             const logoutBtn = document.getElementById('logout-btn');
+             navAuth();
+             logoutBtn.addEventListener('click', () => {
+                  if (!GM.user) return gmNavigate('login.html');
+                  logoutModal.classList.add('active'); document.getElementById('cancel-logout').focus();
+             });
+             document.getElementById('confirm-logout').addEventListener('click', async () => { logoutModal.classList.remove('active'); await GM.signOut(); gmNavigate('login.html'); });
              document.getElementById('cancel-logout').addEventListener('click', () => logoutModal.classList.remove('active'));
              logoutModal.addEventListener('click', (e) => { if (e.target === logoutModal) logoutModal.classList.remove('active'); });
 
@@ -1469,10 +1572,10 @@
         }
 
         function niceTicks(min, max, count = 4) {
-             const span = Math.max(1, max - min);
+             const span = Math.max(100, max - min);   // a flat or empty history still gets a readable $0–$100 scale
              const raw = span / count, pow = Math.pow(10, Math.floor(Math.log10(raw)));
              const step = [1, 2, 2.5, 5, 10].map(m => m * pow).find(s => s >= raw);
-             const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+             const lo = Math.floor(min / step) * step, hi = Math.max(Math.ceil(max / step) * step, lo + step * count);
              const ticks = [];
              for (let v = lo; v <= hi + 1e-9; v += step) ticks.push(v);
              return ticks;
@@ -1521,7 +1624,7 @@
 
              document.getElementById('chart-tbody').innerHTML = pts.slice().reverse()
                   .map(p => `<tr><td>${dateLabel(p.t, { weekday: 'short', month: 'short', day: 'numeric' })}</td><td>${fmt(p.v)}</td></tr>`).join('');
-             document.getElementById('chart-sub').textContent = `Available balance at the end of each day, last ${range} days · sample data`;
+             document.getElementById('chart-sub').textContent = `Available balance at the end of each day, last ${range} days${LIVE ? "" : " · sample data"}`;
         }
 
         function showPoint(i) {
@@ -1692,6 +1795,7 @@
              if (!v || v < 10) { err.textContent = 'The minimum withdrawal is $10.00.'; return wdAmount.focus(); }
              if (v > data.balance) { err.textContent = `You can withdraw up to ${fmt(data.balance)}.`; return wdAmount.focus(); }
              const method = document.getElementById('wd-method').value;
+             if (LIVE) { closeModal(document.getElementById('withdraw-modal')); return liveAction(() => GM.rpc('request_withdrawal', { amount: v, method: method.toLowerCase() }), () => `Withdrawal of ${fmt(v)} requested. It usually arrives within 24 hours.`); }
              const ref = makeRef();
              data.balance = Math.round((data.balance - v) * 100) / 100;
              data.tx.push({ ref, type: 'withdrawal', method, title: method === 'PayPal' ? 'Withdrawal to PayPal' : 'Withdrawal to bank •••• 4821', amount: -v, status: 'processing', at: Date.now() });
@@ -1710,7 +1814,9 @@
              e.preventDefault();
              const v = Math.round(Number(dpAmount.value) * 100) / 100;
              const err = document.getElementById('dp-error');
-             if (!v || v < 5 || v > 2000) { err.textContent = 'Enter an amount between $5.00 and $2,000.00.'; return dpAmount.focus(); }
+             const max = LIVE ? 500 : 2000;
+             if (!v || v < 5 || v > max) { err.textContent = `Enter an amount between $5.00 and ${fmt(max)}.`; return dpAmount.focus(); }
+             if (LIVE) { closeModal(document.getElementById('deposit-modal')); return liveAction(() => GM.rpc('add_funds', { amount: v }), () => `${fmt(v)} demo credit added to your balance.`); }
              const ref = makeRef();
              data.balance = Math.round((data.balance + v) * 100) / 100;
              data.tx.push({ ref, type: 'deposit', method: document.getElementById('dp-method').value, title: 'Added funds', amount: v, status: 'completed', at: Date.now() });
@@ -1734,6 +1840,9 @@
              renderEscrow();
              renderTx();
         }
+
+        async function liveRefresh() { await loadLiveWallet(); renderAll(); }
+        const liveFallback = () => {};
 
         initPage(renderAll, '.balance-card, .stat-tile, .panel');
     </script>

@@ -31,6 +31,7 @@
                 sendDefaultPii: false
             });
             Sentry.setTag('page', 'home');
+            try { const u = JSON.parse(localStorage.getItem('gm_session_v1')); if (u && u.user) Sentry.setUser({ id: u.user.id }); } catch (e) {}
         };
     </script>
     <script async src="https://browser.sentry-cdn.com/11.24.0/bundle.tracing.min.js" crossorigin="anonymous" onload="gmStartSentry()"></script>
@@ -2064,6 +2065,60 @@
     <button class="back-to-top" id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
     <script>
+        /* ===== GameMarket backend client: Supabase Auth + database over plain fetch (no library) ===== */
+        const GM = (() => {
+             const API = 'https://bbfjacbexevmnirzauhj.supabase.co', KEY = 'sb_publishable_vYJ6svKO0PUjN5EWc_itfg_CXXXda1g', SK = 'gm_session_v1';
+             let s = null;
+             try { s = JSON.parse(localStorage.getItem(SK)); } catch {}
+             const keep = (v) => { s = v; try { v ? localStorage.setItem(SK, JSON.stringify(v)) : localStorage.removeItem(SK); } catch {} };
+             const start = (j) => j && j.access_token ? (keep({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + j.expires_in, user: j.user }), j.user) : null;
+             const fail = (text, extra) => Object.assign(new Error(text), extra);
+             let refreshing = null;
+             async function call(path, { method = 'GET', body, auth = true } = {}) {
+                  if (auth && s && s.expires_at * 1000 < Date.now() + 60e3) await (refreshing ||= refresh().finally(() => refreshing = null));
+                  let r;
+                  try {
+                       r = await fetch(API + path, { method, body: body && JSON.stringify(body),
+                            headers: { apikey: KEY, 'Content-Type': 'application/json', ...(auth && s ? { Authorization: 'Bearer ' + s.access_token } : {}) } });
+                  } catch { throw fail("Can't reach the GameMarket server right now. Check your connection and try again.", { offline: true }); }
+                  const j = r.status === 204 ? null : await r.json().catch(() => null);
+                  if (r.status === 401 && auth && s) { keep(null); throw fail('Your session ended. Please log in again.', { status: 401 }); }
+                  if (!r.ok) throw fail((j && (j.msg || j.message || j.error_description)) || `Request failed (${r.status})`, { status: r.status, code: j && (j.error_code || j.code) });
+                  return j;
+             }
+             async function refresh() {
+                  try { start(await call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh_token }, auth: false })); }
+                  catch (e) { if (!e.offline) keep(null); throw e; }
+             }
+             const back = () => /^https?:/.test(location.protocol) ? '?redirect_to=' + encodeURIComponent(location.origin + location.pathname) : '';
+             return {
+                  get user() { return s && s.user; },
+                  get name() { return s ? (s.user.user_metadata && s.user.user_metadata.username) || s.user.email.split('@')[0] : ''; },
+                  async signUp(email, password, username) {
+                       const j = await call('/auth/v1/signup' + back(), { method: 'POST', body: { email, password, data: { username } }, auth: false });
+                       return { user: start(j) || j.user || j, needsConfirm: !j.access_token };
+                  },
+                  signIn: async (email, password) => start(await call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password }, auth: false })),
+                  recover: (email) => call('/auth/v1/recover' + back(), { method: 'POST', body: { email }, auth: false }),
+                  async signOut() { try { await call('/auth/v1/logout', { method: 'POST' }); } catch {} keep(null); },
+                  // Links in confirmation / reset emails come back with tokens in the URL hash
+                  fromLink() {
+                       const h = new URLSearchParams(location.hash.slice(1));
+                       if (!h.get('access_token')) return h.get('error_description');
+                       start({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_at: +h.get('expires_at'), expires_in: +h.get('expires_in'), user: null });
+                       history.replaceState(null, '', location.pathname);
+                       return call('/auth/v1/user').then(u => { s.user = u; keep(s); return h.get('type') || 'login'; });
+                  },
+                  setPassword: (password) => call('/auth/v1/user', { method: 'PUT', body: { password } }).then(u => (s.user = u, keep(s), u)),
+                  // Login header for other requests (refreshes an old token first); empty when signed out
+                  async headers() { if (s && s.expires_at * 1000 < Date.now() + 60e3) await refresh().catch(() => {}); return s ? { Authorization: 'Bearer ' + s.access_token } : {}; },
+                  get: (table, query = '') => call(`/rest/v1/${table}?${query}`),
+                  rpc: (fn, args = {}) => call(`/rest/v1/rpc/${fn}`, { method: 'POST', body: args }),
+                  report(e, feature) { if (window.Sentry && !e.offline && !(e.status < 500)) Sentry.captureException(e, { tags: { feature } }); }
+             };
+        })();
+    </script>
+    <script>
         // Game catalogue used by the tabs, the detail panel, the logo strip and the footer
         const GAMES = {
             valorant: {
@@ -2146,6 +2201,11 @@
 
         // Auth Button
         const authBtn = document.getElementById('auth-btn');
+        if (authBtn && GM.user) {   // signed in: the button shows your name and opens your account
+              authBtn.innerHTML = '<i class="fas fa-user-circle"></i><span></span>';
+              authBtn.querySelector('span').textContent = GM.name;
+              authBtn.title = 'Your account';
+        }
         if (authBtn) {
               authBtn.addEventListener('click', (e) => {
                     e.preventDefault();
